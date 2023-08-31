@@ -1,0 +1,26 @@
+<?php
+
+namespace SpearGen\Client\Requests\Models;
+
+use DateTime;
+use Saloon\Enums\Method;
+use Saloon\Http\Request;
+
+/**
+ * listModels
+ */
+class ListModels extends Request
+{
+	protected Method $method = Method::GET;
+
+
+	public function resolveEndpoint(): string
+	{
+		return "/api/v1/models";
+	}
+
+
+	public function __construct()
+	{
+	}
+}

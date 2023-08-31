@@ -1,0 +1,33 @@
+{
+    "name": "tipofthespearco/tots-gen-client",
+    "description": "API Client for SpearGen",
+    "autoload": {
+        "psr-4": {
+            "SpearGen\\Client\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Stephen Rushing",
+            "email": "stephenr85@gmail.com"
+        }
+    ],
+    "require": {
+        "saloonphp/saloon": "^2.0",
+        "tipofthespearco/tots-gen-client": "@dev"
+    },
+    "extra": {
+        "providers": [
+            "SpearGen\\Client\\PackageServiceProvider"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "packages/*/*",
+            "options": {
+                "symlink": true
+            }
+        }
+    ]
+}

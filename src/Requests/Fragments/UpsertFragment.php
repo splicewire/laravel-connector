@@ -1,0 +1,30 @@
+<?php
+
+namespace SpearGen\Client\Requests\Fragments;
+
+use DateTime;
+use Saloon\Contracts\Body\HasBody;
+use Saloon\Enums\Method;
+use Saloon\Http\Request;
+use Saloon\Traits\Body\HasJsonBody;
+
+/**
+ * upsertFragment
+ */
+class UpsertFragment extends Request implements HasBody
+{
+	use HasJsonBody;
+
+	protected Method $method = Method::POST;
+
+
+	public function resolveEndpoint(): string
+	{
+		return "/api/v1/fragments";
+	}
+
+
+	public function __construct()
+	{
+	}
+}
