@@ -14,20 +14,12 @@
     ],
     "require": {
         "saloonphp/saloon": "^2.0",
-        "tipofthespearco/tots-gen-client": "@dev"
+        "saloonphp/cache-plugin": "^2.0",
+        "saloonphp/rate-limit-plugin": "^0.1.2"
     },
     "extra": {
         "providers": [
             "SpearGen\\Client\\PackageServiceProvider"
         ]
-    },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "packages/*/*",
-            "options": {
-                "symlink": true
-            }
-        }
-    ]
+    }
 }

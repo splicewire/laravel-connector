@@ -3,19 +3,15 @@
 namespace SpearGen\Client\Requests\Chat;
 
 use DateTime;
-use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * updateAChatMessage
+ * deleteChatMessage
  */
-class UpdateAchatMessage extends Request implements HasBody
+class DeleteChatMessage extends Request
 {
-	use HasJsonBody;
-
-	protected Method $method = Method::POST;
+	protected Method $method = Method::DELETE;
 
 
 	public function resolveEndpoint(): string

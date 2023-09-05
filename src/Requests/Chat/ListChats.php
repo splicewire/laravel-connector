@@ -3,19 +3,18 @@
 namespace SpearGen\Client\Requests\Chat;
 
 use DateTime;
-use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
-use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * createAChat
+ * listChats
+ *
+ * Filter according to
+ * [eloquent-filters](https://github.com/mehdi-fathi/eloquent-filter#Simple-Examples)
  */
-class CreateAchat extends Request implements HasBody
+class ListChats extends Request
 {
-	use HasJsonBody;
-
-	protected Method $method = Method::POST;
+	protected Method $method = Method::GET;
 
 
 	public function resolveEndpoint(): string

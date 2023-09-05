@@ -1,6 +1,6 @@
 <?php
 
-namespace SpearGen\Client\Requests\Auth;
+namespace SpearGen\Client\Requests\Fragments;
 
 use DateTime;
 use Saloon\Contracts\Body\HasBody;
@@ -9,9 +9,9 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * getAccessToken
+ * createFragment
  */
-class GetAccessToken extends Request implements HasBody
+class CreateFragment extends Request implements HasBody
 {
 	use HasJsonBody;
 
@@ -20,7 +20,7 @@ class GetAccessToken extends Request implements HasBody
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/login";
+		return "/api/v1/fragments";
 	}
 
 

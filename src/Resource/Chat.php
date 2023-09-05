@@ -3,67 +3,64 @@
 namespace SpearGen\Client\Resource;
 
 use Saloon\Contracts\Response;
-use SpearGen\Client\Requests\Chat\CreateAchat;
-use SpearGen\Client\Requests\Chat\DeleteAchat;
-use SpearGen\Client\Requests\Chat\DeleteAchatMessage;
+use SpearGen\Client\Requests\Chat\ChatMessageCompletion;
+use SpearGen\Client\Requests\Chat\CreateChat;
+use SpearGen\Client\Requests\Chat\DeleteChat;
+use SpearGen\Client\Requests\Chat\DeleteChatMessage;
 use SpearGen\Client\Requests\Chat\DeleteChatMessages;
-use SpearGen\Client\Requests\Chat\GenerateAchatMessageResponseIfYouPostAnAssistantMessageItWillRegenerateTheMessageUsingTheThreadUpToThePreviousUserMessage;
-use SpearGen\Client\Requests\Chat\GetAchat;
-use SpearGen\Client\Requests\Chat\ListChatsFilterAccordingToeloquentFiltershttpsgithubcommehdiFathieloquentFilterSimpleExamples;
-use SpearGen\Client\Requests\Chat\UpdateAchat;
-use SpearGen\Client\Requests\Chat\UpdateAchatMessage;
+use SpearGen\Client\Requests\Chat\GetChat;
+use SpearGen\Client\Requests\Chat\ListChats;
+use SpearGen\Client\Requests\Chat\UpdateChat;
+use SpearGen\Client\Requests\Chat\UpdateChatMessage;
 use SpearGen\Client\Resource;
 
 class Chat extends Resource
 {
-	public function listChatsFilterAccordingToeloquentFiltershttpsgithubcommehdiFathieloquentFilterSimpleExamples(
-	): Response
+	public function listChats(): Response
 	{
-		return $this->connector->send(new ListChatsFilterAccordingToeloquentFiltershttpsgithubcommehdiFathieloquentFilterSimpleExamples());
+		return $this->connector->send(new ListChats());
 	}
 
 
-	public function createAchat(): Response
+	public function createChat(): Response
 	{
-		return $this->connector->send(new CreateAchat());
-	}
-
-
-	/**
-	 * @param string $id The ID of the chat.
-	 */
-	public function getAchat(string $id): Response
-	{
-		return $this->connector->send(new GetAchat($id));
+		return $this->connector->send(new CreateChat());
 	}
 
 
 	/**
 	 * @param string $id The ID of the chat.
 	 */
-	public function updateAchat(string $id): Response
+	public function getChat(string $id): Response
 	{
-		return $this->connector->send(new UpdateAchat($id));
+		return $this->connector->send(new GetChat($id));
 	}
 
 
 	/**
 	 * @param string $id The ID of the chat.
 	 */
-	public function deleteAchat(string $id): Response
+	public function updateChat(string $id): Response
 	{
-		return $this->connector->send(new DeleteAchat($id));
+		return $this->connector->send(new UpdateChat($id));
 	}
 
 
 	/**
 	 * @param string $id The ID of the chat.
 	 */
-	public function generateAchatMessageResponseIfYouPostAnAssistantMessageItWillRegenerateTheMessageUsingTheThreadUpToThePreviousUserMessage(
-		string $id,
-	): Response
+	public function deleteChat(string $id): Response
 	{
-		return $this->connector->send(new GenerateAchatMessageResponseIfYouPostAnAssistantMessageItWillRegenerateTheMessageUsingTheThreadUpToThePreviousUserMessage($id));
+		return $this->connector->send(new DeleteChat($id));
+	}
+
+
+	/**
+	 * @param string $id The ID of the chat.
+	 */
+	public function chatMessageCompletion(string $id): Response
+	{
+		return $this->connector->send(new ChatMessageCompletion($id));
 	}
 
 
@@ -79,17 +76,17 @@ class Chat extends Resource
 	/**
 	 * @param string $id The ID of the chat message.
 	 */
-	public function updateAchatMessage(string $id): Response
+	public function updateChatMessage(string $id): Response
 	{
-		return $this->connector->send(new UpdateAchatMessage($id));
+		return $this->connector->send(new UpdateChatMessage($id));
 	}
 
 
 	/**
 	 * @param string $id The ID of the chat message.
 	 */
-	public function deleteAchatMessage(string $id): Response
+	public function deleteChatMessage(string $id): Response
 	{
-		return $this->connector->send(new DeleteAchatMessage($id));
+		return $this->connector->send(new DeleteChatMessage($id));
 	}
 }

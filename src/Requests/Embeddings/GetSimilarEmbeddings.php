@@ -7,9 +7,11 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * similarEmbeddingsFindEmbeddingsSimilarToAnInput
+ * getSimilarEmbeddings
+ *
+ * Find embeddings similar to an input.
  */
-class SimilarEmbeddingsFindEmbeddingsSimilarToAnInput extends Request
+class GetSimilarEmbeddings extends Request
 {
 	protected Method $method = Method::GET;
 

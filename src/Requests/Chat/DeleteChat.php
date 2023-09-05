@@ -7,21 +7,21 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * deleteAChatMessage
+ * deleteChat
  */
-class DeleteAchatMessage extends Request
+class DeleteChat extends Request
 {
 	protected Method $method = Method::DELETE;
 
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/chat-messages/{$this->id}";
+		return "/api/v1/chats/{$this->id}";
 	}
 
 
 	/**
-	 * @param string $id The ID of the chat message.
+	 * @param string $id The ID of the chat.
 	 */
 	public function __construct(
 		protected string $id,

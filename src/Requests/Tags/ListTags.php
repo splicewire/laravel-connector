@@ -7,8 +7,9 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * listTagsGetAListOfFilteredTags
+ * listTags
  *
+ * Get a list of filtered tags.
  * Filter according to
  * [eloquent-filters](https://github.com/mehdi-fathi/eloquent-filter#Simple-Examples). Using the name
  * parameter will use a
@@ -18,7 +19,7 @@ use Saloon\Http\Request;
  * descending order. ?name:diff=value&name_diff[>]=3 will also filter where the string difference is
  * greather than X.
  */
-class ListTagsGetAlistOfFilteredTags extends Request
+class ListTags extends Request
 {
 	protected Method $method = Method::GET;
 

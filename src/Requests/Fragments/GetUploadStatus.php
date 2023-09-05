@@ -1,27 +1,27 @@
 <?php
 
-namespace SpearGen\Client\Requests\Chat;
+namespace SpearGen\Client\Requests\Fragments;
 
 use DateTime;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * getAChat
+ * getUploadStatus
  */
-class GetAchat extends Request
+class GetUploadStatus extends Request
 {
 	protected Method $method = Method::GET;
 
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/chats/{$this->id}";
+		return "/api/v1/fragments/upload/{$this->id}";
 	}
 
 
 	/**
-	 * @param string $id The ID of the chat.
+	 * @param string $id The ID of the upload.
 	 */
 	public function __construct(
 		protected string $id,

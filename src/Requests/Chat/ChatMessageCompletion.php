@@ -9,9 +9,12 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * generateAChatMessageResponseIfYouPostAnAssistantMessageItWillRegenerateTheMessageUsingTheThreadUpToThePreviousUserMessage
+ * chatMessageCompletion
+ *
+ * If you post an assistant message, it will regenerate the message using the thread up to the previous
+ * user message.
  */
-class GenerateAchatMessageResponseIfYouPostAnAssistantMessageItWillRegenerateTheMessageUsingTheThreadUpToThePreviousUserMessage extends Request implements HasBody
+class ChatMessageCompletion extends Request implements HasBody
 {
 	use HasJsonBody;
 

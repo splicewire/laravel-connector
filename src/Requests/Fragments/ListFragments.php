@@ -7,9 +7,12 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * listFragmentsReferToeloquentFilterDocumentationhttpsgithubcommehdiFathieloquentFilterForFilteringParameters
+ * listFragments
+ *
+ * Refer to [eloquent-filter documentation](https://github.com/mehdi-fathi/eloquent-filter) for
+ * filtering parameters.
  */
-class ListFragmentsReferToeloquentFilterDocumentationhttpsgithubcommehdiFathieloquentFilterForFilteringParameters extends Request
+class ListFragments extends Request
 {
 	protected Method $method = Method::GET;
 

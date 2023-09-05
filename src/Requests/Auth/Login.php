@@ -1,6 +1,6 @@
 <?php
 
-namespace SpearGen\Client\Requests\Embeddings;
+namespace SpearGen\Client\Requests\Auth;
 
 use DateTime;
 use Saloon\Contracts\Body\HasBody;
@@ -9,9 +9,9 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * upsertEmbeddingCreateOrUpdateAnEmbedding
+ * login
  */
-class UpsertEmbeddingCreateOrUpdateAnEmbedding extends Request implements HasBody
+class Login extends Request implements HasBody
 {
 	use HasJsonBody;
 
@@ -20,7 +20,7 @@ class UpsertEmbeddingCreateOrUpdateAnEmbedding extends Request implements HasBod
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/embeddings";
+		return "/api/v1/login";
 	}
 
 

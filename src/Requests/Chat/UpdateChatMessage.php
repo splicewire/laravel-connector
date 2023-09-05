@@ -9,9 +9,9 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * updateAChat
+ * updateChatMessage
  */
-class UpdateAchat extends Request implements HasBody
+class UpdateChatMessage extends Request implements HasBody
 {
 	use HasJsonBody;
 
@@ -20,12 +20,12 @@ class UpdateAchat extends Request implements HasBody
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/chats/{$this->id}";
+		return "/api/v1/chat-messages/{$this->id}";
 	}
 
 
 	/**
-	 * @param string $id The ID of the chat.
+	 * @param string $id The ID of the chat message.
 	 */
 	public function __construct(
 		protected string $id,

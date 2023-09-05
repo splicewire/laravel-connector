@@ -1,6 +1,6 @@
 <?php
 
-namespace SpearGen\Client\Requests\Fragments;
+namespace SpearGen\Client\Requests\Chat;
 
 use DateTime;
 use Saloon\Contracts\Body\HasBody;
@@ -9,9 +9,9 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * importFragmentsFromSpreadsheetExcelCSV
+ * createChat
  */
-class ImportFragmentsFromSpreadsheetExcelCsv extends Request implements HasBody
+class CreateChat extends Request implements HasBody
 {
 	use HasJsonBody;
 
@@ -20,7 +20,7 @@ class ImportFragmentsFromSpreadsheetExcelCsv extends Request implements HasBody
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/fragments/upload";
+		return "/api/v1/chats";
 	}
 
 

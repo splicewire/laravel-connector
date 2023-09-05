@@ -9,9 +9,9 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * upsertFragment
+ * updateFragment
  */
-class UpsertFragment extends Request implements HasBody
+class UpdateFragment extends Request implements HasBody
 {
 	use HasJsonBody;
 
@@ -20,11 +20,15 @@ class UpsertFragment extends Request implements HasBody
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/fragments";
+		return "/api/v1/fragments/{$this->id}";
 	}
 
 
-	public function __construct()
-	{
+	/**
+	 * @param string $id The ID of the fragment.
+	 */
+	public function __construct(
+		protected string $id,
+	) {
 	}
 }

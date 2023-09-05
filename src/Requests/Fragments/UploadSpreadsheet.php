@@ -1,6 +1,6 @@
 <?php
 
-namespace SpearGen\Client\Requests\Notion;
+namespace SpearGen\Client\Requests\Fragments;
 
 use DateTime;
 use Saloon\Contracts\Body\HasBody;
@@ -9,9 +9,11 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * createAFragment
+ * uploadSpreadsheet
+ *
+ * Import Fragments from Spreadsheet (Excel, CSV)
  */
-class CreateAfragment extends Request implements HasBody
+class UploadSpreadsheet extends Request implements HasBody
 {
 	use HasJsonBody;
 
@@ -20,7 +22,7 @@ class CreateAfragment extends Request implements HasBody
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/notion/fragment";
+		return "/api/v1/fragments/upload";
 	}
 
 

@@ -7,9 +7,12 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * listSilosFilterAccordingToeloquentFiltershttpsgithubcommehdiFathieloquentFilterSimpleExamples
+ * listSilos
+ *
+ * Filter according to
+ * [eloquent-filters](https://github.com/mehdi-fathi/eloquent-filter#Simple-Examples)
  */
-class ListSilosFilterAccordingToeloquentFiltershttpsgithubcommehdiFathieloquentFilterSimpleExamples extends Request
+class ListSilos extends Request
 {
 	protected Method $method = Method::GET;
 
