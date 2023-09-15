@@ -33,7 +33,7 @@ class SpearGenConnector extends GeneratedConnector
         $this->password = $password;
 
         $login = Cache::remember("$baseUrl:$user", now()->addMinutes(120), fn() => $this->login());
-        $this->withTokenAuth(data_get($this->login(), 'data.access_token'));
+        $this->withTokenAuth(data_get($login, 'data.access_token'));
     }
 
     public function resolveBaseUrl(): string
@@ -45,6 +45,14 @@ class SpearGenConnector extends GeneratedConnector
     {
         return [
             'verify' => false,
+        ];
+    }
+
+    protected function defaultHeaders(): array
+    {
+        return [
+            'Content-Type' => 'application/json',
+            'Accept' => 'application/json',
         ];
     }
 
