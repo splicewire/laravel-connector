@@ -1,6 +1,6 @@
 <?php
 
-namespace SpearGen\Client\Requests\Auth;
+namespace Splicewire\Client\Requests\Auth;
 
 use DateTime;
 use Saloon\Contracts\Body\HasBody;

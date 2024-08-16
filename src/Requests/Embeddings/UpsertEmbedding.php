@@ -1,6 +1,6 @@
 <?php
 
-namespace SpearGen\Client\Requests\Embeddings;
+namespace Splicewire\Client\Requests\Embeddings;
 
 use DateTime;
 use Saloon\Contracts\Body\HasBody;

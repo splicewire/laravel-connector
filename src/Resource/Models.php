@@ -1,10 +1,10 @@
 <?php
 
-namespace SpearGen\Client\Resource;
+namespace Splicewire\Client\Resource;
 
 use Saloon\Contracts\Response;
-use SpearGen\Client\Requests\Models\ListModels;
-use SpearGen\Client\Resource;
+use Splicewire\Client\Requests\Models\ListModels;
+use Splicewire\Client\Resource;
 
 class Models extends Resource
 {

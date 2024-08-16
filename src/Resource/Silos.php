@@ -1,10 +1,10 @@
 <?php
 
-namespace SpearGen\Client\Resource;
+namespace Splicewire\Client\Resource;
 
 use Saloon\Contracts\Response;
-use SpearGen\Client\Requests\Silos\ListSilos;
-use SpearGen\Client\Resource;
+use Splicewire\Client\Requests\Silos\ListSilos;
+use Splicewire\Client\Resource;
 
 class Silos extends Resource
 {

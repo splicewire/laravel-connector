@@ -1,11 +1,11 @@
 <?php
 
-namespace SpearGen\Client\Resource;
+namespace Splicewire\Client\Resource;
 
 use Saloon\Contracts\Response;
-use SpearGen\Client\Requests\Embeddings\GetSimilarEmbeddings;
-use SpearGen\Client\Requests\Embeddings\UpsertEmbedding;
-use SpearGen\Client\Resource;
+use Splicewire\Client\Requests\Embeddings\GetSimilarEmbeddings;
+use Splicewire\Client\Requests\Embeddings\UpsertEmbedding;
+use Splicewire\Client\Resource;
 
 class Embeddings extends Resource
 {

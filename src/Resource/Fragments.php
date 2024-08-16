@@ -1,16 +1,16 @@
 <?php
 
-namespace SpearGen\Client\Resource;
+namespace Splicewire\Client\Resource;
 
 use Saloon\Contracts\Response;
-use SpearGen\Client\Requests\Fragments\CreateFragment;
-use SpearGen\Client\Requests\Fragments\DeleteFragment;
-use SpearGen\Client\Requests\Fragments\GetFragment;
-use SpearGen\Client\Requests\Fragments\GetUploadStatus;
-use SpearGen\Client\Requests\Fragments\ListFragments;
-use SpearGen\Client\Requests\Fragments\UpdateFragment;
-use SpearGen\Client\Requests\Fragments\UploadSpreadsheet;
-use SpearGen\Client\Resource;
+use Splicewire\Client\Requests\Fragments\CreateFragment;
+use Splicewire\Client\Requests\Fragments\DeleteFragment;
+use Splicewire\Client\Requests\Fragments\GetFragment;
+use Splicewire\Client\Requests\Fragments\GetUploadStatus;
+use Splicewire\Client\Requests\Fragments\ListFragments;
+use Splicewire\Client\Requests\Fragments\UpdateFragment;
+use Splicewire\Client\Requests\Fragments\UploadSpreadsheet;
+use Splicewire\Client\Resource;
 
 class Fragments extends Resource
 {

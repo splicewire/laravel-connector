@@ -1,6 +1,6 @@
 <?php
 
-namespace SpearGen\Client\Requests\Models;
+namespace Splicewire\Client\Requests\Models;
 
 use DateTime;
 use Saloon\Enums\Method;

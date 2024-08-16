@@ -1,6 +1,6 @@
 <?php
 
-namespace SpearGen\Client;
+namespace Splicewire\Client;
 
 use Saloon\Http\Connector;
 

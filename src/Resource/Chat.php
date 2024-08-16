@@ -1,18 +1,18 @@
 <?php
 
-namespace SpearGen\Client\Resource;
+namespace Splicewire\Client\Resource;
 
 use Saloon\Contracts\Response;
-use SpearGen\Client\Requests\Chat\ChatMessageCompletion;
-use SpearGen\Client\Requests\Chat\CreateChat;
-use SpearGen\Client\Requests\Chat\DeleteChat;
-use SpearGen\Client\Requests\Chat\DeleteChatMessage;
-use SpearGen\Client\Requests\Chat\DeleteChatMessages;
-use SpearGen\Client\Requests\Chat\GetChat;
-use SpearGen\Client\Requests\Chat\ListChats;
-use SpearGen\Client\Requests\Chat\UpdateChat;
-use SpearGen\Client\Requests\Chat\UpdateChatMessage;
-use SpearGen\Client\Resource;
+use Splicewire\Client\Requests\Chat\ChatMessageCompletion;
+use Splicewire\Client\Requests\Chat\CreateChat;
+use Splicewire\Client\Requests\Chat\DeleteChat;
+use Splicewire\Client\Requests\Chat\DeleteChatMessage;
+use Splicewire\Client\Requests\Chat\DeleteChatMessages;
+use Splicewire\Client\Requests\Chat\GetChat;
+use Splicewire\Client\Requests\Chat\ListChats;
+use Splicewire\Client\Requests\Chat\UpdateChat;
+use Splicewire\Client\Requests\Chat\UpdateChatMessage;
+use Splicewire\Client\Resource;
 
 class Chat extends Resource
 {

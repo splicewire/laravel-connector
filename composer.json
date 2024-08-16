@@ -1,9 +1,9 @@
 {
-    "name": "tipofthespearco/tots-gen-client",
-    "description": "API Client for SpearGen",
+    "name": "rushing/splicewire-client",
+    "description": "API Client for Splicewire",
     "autoload": {
         "psr-4": {
-            "SpearGen\\Client\\": "src/"
+            "Splicewire\\Client\\": "src/"
         }
     },
     "authors": [
@@ -19,7 +19,7 @@
     },
     "extra": {
         "providers": [
-            "SpearGen\\Client\\PackageServiceProvider"
+            "Splicewire\\Client\\PackageServiceProvider"
         ]
     }
 }

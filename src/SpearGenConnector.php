@@ -1,16 +1,16 @@
 <?php
-namespace SpearGen\Client;
+namespace Splicewire\Client;
 
 // use Saloon\Http\Connector;
 use Illuminate\Support\Facades\Cache;
 use Saloon\RateLimitPlugin\Limit;
 use Saloon\RateLimitPlugin\Traits\HasRateLimits;
-use SpearGen\Client\Requests\Auth\Login;
+use Splicewire\Client\Requests\Auth\Login;
 use Saloon\RateLimitPlugin\Contracts\RateLimitStore;
 use Saloon\RateLimitPlugin\Stores\LaravelCacheStore;
 
 // https://docs.saloon.dev/the-basics/connectors
-class SpearGenConnector extends GeneratedConnector
+class SplicewireConnector extends GeneratedConnector
 {
     use HasRateLimits;
 
@@ -21,7 +21,7 @@ class SpearGenConnector extends GeneratedConnector
     protected $loginData;
 
      /**
-     * SpearGenClient constructor.
+     * SplicewireClient constructor.
      * @param string $url
      * @param string $uri
      * @param string $method
@@ -59,7 +59,7 @@ class SpearGenConnector extends GeneratedConnector
     protected function defaultQuery(): array
     {
         return [
-            'XDEBUG_SESSION_START' => 'SPEARGENCONNECTOR',
+            'XDEBUG_SESSION_START' => 'SPLICEWIRECONNECTOR',
         ];
     }
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace SpearGen\Client\Requests\Chat;
+namespace Splicewire\Client\Requests\Chat;
 
 use DateTime;
 use Saloon\Enums\Method;

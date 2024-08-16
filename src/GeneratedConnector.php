@@ -1,18 +1,18 @@
 <?php
 
-namespace SpearGen\Client;
+namespace Splicewire\Client;
 
 use Saloon\Http\Connector;
-use SpearGen\Client\Resource\Auth;
-use SpearGen\Client\Resource\Chat;
-use SpearGen\Client\Resource\Embeddings;
-use SpearGen\Client\Resource\Fragments;
-use SpearGen\Client\Resource\Models;
-use SpearGen\Client\Resource\Silos;
-use SpearGen\Client\Resource\Tags;
+use Splicewire\Client\Resource\Auth;
+use Splicewire\Client\Resource\Chat;
+use Splicewire\Client\Resource\Embeddings;
+use Splicewire\Client\Resource\Fragments;
+use Splicewire\Client\Resource\Models;
+use Splicewire\Client\Resource\Silos;
+use Splicewire\Client\Resource\Tags;
 
 /**
- * SpearGen
+ * Splicewire
  */
 class GeneratedConnector extends Connector
 {

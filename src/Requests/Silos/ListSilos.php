@@ -1,6 +1,6 @@
 <?php
 
-namespace SpearGen\Client\Requests\Silos;
+namespace Splicewire\Client\Requests\Silos;
 
 use DateTime;
 use Saloon\Enums\Method;
