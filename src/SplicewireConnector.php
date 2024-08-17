@@ -2,7 +2,10 @@
 namespace Splicewire\Client;
 
 // use Saloon\Http\Connector;
-use Illuminate\Support\Facades\Cache;
+
+use Carbon\Carbon;
+use Illuminate\Cache\CacheManager;
+use Illuminate\Contracts\Cache\Repository;
 use Saloon\RateLimitPlugin\Limit;
 use Saloon\RateLimitPlugin\Traits\HasRateLimits;
 use Splicewire\Client\Requests\Auth\Login;
@@ -14,9 +17,6 @@ class SplicewireConnector extends GeneratedConnector
 {
     use HasRateLimits;
 
-    protected $baseUrl;
-    protected $user;
-    protected $password;
     protected $httpClient;
     protected $loginData;
 
@@ -26,13 +26,12 @@ class SplicewireConnector extends GeneratedConnector
      * @param string $uri
      * @param string $method
      */
-    public function __construct(string $baseUrl, string $user, string $password)
+    public function __construct(protected string $baseUrl, protected string $user, protected string $password, public Repository $cache)
     {
         $this->baseUrl = $baseUrl;
         $this->user = $user;
         $this->password = $password;
-
-        $login = Cache::remember("$baseUrl:$user", now()->addMinutes(120), fn() => $this->login());
+        $login = $this->cache->remember("$baseUrl:$user", Carbon::now()->addMinutes(120), fn() => $this->login());
         $this->withTokenAuth(data_get($login, 'data.access_token'));
     }
 
@@ -73,7 +72,7 @@ class SplicewireConnector extends GeneratedConnector
 
     protected function resolveRateLimitStore(): RateLimitStore
     {
-        return new LaravelCacheStore(Cache::store());
+        return new LaravelCacheStore($this->cache);
     }
 
     public function login()
@@ -86,5 +85,11 @@ class SplicewireConnector extends GeneratedConnector
         $response = $this->send($request);
 
         return $response->json();
+    }
+
+    public function getStoredAuthToken(string $user = null)
+    {
+        if(!$user) $user  = $this->user;
+        return $this->cache->get("$this->baseUrl:$user");
     }
 }

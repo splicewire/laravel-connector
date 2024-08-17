@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="/Users/stephen/Workspaces/app.splicewire.com/splicewire-sync/packages/rushing/splicewire-client/phpunit.xml.dist" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.004372">
+    <testsuite name="Spatie Test Suite" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.004372">
+      <testsuite name="Tests\ConnectionTest" file="tests/ConnectionTest.php" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.004372">
+        <testcase name="SplicewireConnector can get auth token" file="tests/ConnectionTest.php::SplicewireConnector can get auth token" class="Tests\ConnectionTest" classname="Tests.ConnectionTest" assertions="2" time="0.004372"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>
