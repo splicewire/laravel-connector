@@ -22,7 +22,7 @@ class UploadSpreadsheet extends Request implements HasBody
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/fragments/upload";
+		return "/api/v1/file-fragments/upload";
 	}
 
 

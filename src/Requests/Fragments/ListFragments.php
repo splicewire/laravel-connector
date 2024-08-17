@@ -9,8 +9,9 @@ use Saloon\Http\Request;
 /**
  * listFragments
  *
- * Refer to [eloquent-filter documentation](https://github.com/mehdi-fathi/eloquent-filter) for
- * filtering parameters.
+ * Refer to [query builder
+ * documentation](https://spatie.be/docs/laravel-query-builder/v5/features/filtering) for filtering and
+ * sorting parameters.
  */
 class ListFragments extends Request
 {

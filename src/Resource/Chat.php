@@ -5,6 +5,7 @@ namespace Splicewire\Client\Resource;
 use Saloon\Contracts\Response;
 use Splicewire\Client\Requests\Chat\ChatMessageCompletion;
 use Splicewire\Client\Requests\Chat\CreateChat;
+use Splicewire\Client\Requests\Chat\CreateChatMessage;
 use Splicewire\Client\Requests\Chat\DeleteChat;
 use Splicewire\Client\Requests\Chat\DeleteChatMessage;
 use Splicewire\Client\Requests\Chat\DeleteChatMessages;
@@ -70,6 +71,12 @@ class Chat extends Resource
 	public function deleteChatMessages(string $id): Response
 	{
 		return $this->connector->send(new DeleteChatMessages($id));
+	}
+
+
+	public function createChatMessage(): Response
+	{
+		return $this->connector->send(new CreateChatMessage());
 	}
 
 

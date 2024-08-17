@@ -66,4 +66,13 @@ class Fragments extends Resource
 	{
 		return $this->connector->send(new CreateFragment());
 	}
+
+
+	/**
+	 * @todo Fix duplicated method name
+	 */
+	public function uploadSpreadsheetDuplicate1(): Response
+	{
+		return $this->connector->send(new UploadSpreadsheet());
+	}
 }

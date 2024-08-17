@@ -6,19 +6,21 @@ use Saloon\Http\Connector;
 use Splicewire\Client\Resource\Auth;
 use Splicewire\Client\Resource\Chat;
 use Splicewire\Client\Resource\Embeddings;
+use Splicewire\Client\Resource\Endpoints;
 use Splicewire\Client\Resource\Fragments;
+use Splicewire\Client\Resource\Media;
 use Splicewire\Client\Resource\Models;
 use Splicewire\Client\Resource\Silos;
 use Splicewire\Client\Resource\Tags;
 
 /**
- * Splicewire
+ * splicewire
  */
 class GeneratedConnector extends Connector
 {
 	public function resolveBaseUrl(): string
 	{
-		return 'http://gen.localhost.com';
+		return 'https://app.splicewire.test';
 	}
 
 
@@ -40,9 +42,21 @@ class GeneratedConnector extends Connector
 	}
 
 
+	public function endpoints(): Endpoints
+	{
+		return new Endpoints($this);
+	}
+
+
 	public function fragments(): Fragments
 	{
 		return new Fragments($this);
+	}
+
+
+	public function media(): Media
+	{
+		return new Media($this);
 	}
 
 
