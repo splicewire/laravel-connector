@@ -24,7 +24,7 @@
         "illuminate/cache": "^10.0|^11.21",
         "nesbot/carbon": "^2.72|^3.8",
         "saloonphp/saloon": "^3.10",
-        "saloonphp/cache-plugin": ">=3",
+        "saloonphp/cache-plugin": ">=2",
         "saloonphp/rate-limit-plugin": ">=2"
     },
     "extra": {
