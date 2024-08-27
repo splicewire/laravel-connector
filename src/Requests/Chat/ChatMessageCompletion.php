@@ -10,9 +10,6 @@ use Saloon\Traits\Body\HasJsonBody;
 
 /**
  * chatMessageCompletion
- *
- * If you post an assistant message, it will regenerate the message using the thread up to the previous
- * user message.
  */
 class ChatMessageCompletion extends Request implements HasBody
 {
@@ -23,7 +20,7 @@ class ChatMessageCompletion extends Request implements HasBody
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/chats/{$this->id}/completions-orig";
+		return "/api/v1/chats/{$this->id}/completions";
 	}
 
 

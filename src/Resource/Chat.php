@@ -4,6 +4,7 @@ namespace Splicewire\Client\Resource;
 
 use Saloon\Contracts\Response;
 use Splicewire\Client\Requests\Chat\ChatMessageCompletion;
+use Splicewire\Client\Requests\Chat\ChatMessageCompletionOriginal;
 use Splicewire\Client\Requests\Chat\CreateChat;
 use Splicewire\Client\Requests\Chat\CreateChatMessage;
 use Splicewire\Client\Requests\Chat\DeleteChat;
@@ -59,9 +60,9 @@ class Chat extends Resource
 	/**
 	 * @param string $id The ID of the chat.
 	 */
-	public function chatMessageCompletion(string $id): Response
+	public function chatMessageCompletionOriginal(string $id): Response
 	{
-		return $this->connector->send(new ChatMessageCompletion($id));
+		return $this->connector->send(new ChatMessageCompletionOriginal($id));
 	}
 
 
@@ -71,6 +72,25 @@ class Chat extends Resource
 	public function deleteChatMessages(string $id): Response
 	{
 		return $this->connector->send(new DeleteChatMessages($id));
+	}
+
+
+	/**
+	 * @param string $id The ID of the chat.
+	 */
+	public function chatMessageCompletion(string $id): Response
+	{
+		return $this->connector->send(new ChatMessageCompletion($id));
+	}
+
+
+	/**
+	 * @todo Fix duplicated method name
+	 * @param string $id The ID of the chat.
+	 */
+	public function chatMessageCompletionDuplicate1(string $id): Response
+	{
+		return $this->connector->send(new ChatMessageCompletion($id));
 	}
 
 
