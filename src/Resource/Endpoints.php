@@ -2,7 +2,7 @@
 
 namespace Splicewire\Client\Resource;
 
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 use Splicewire\Client\Requests\Endpoints\ChatMessageAssistantCompletion;
 use Splicewire\Client\Resource;
 

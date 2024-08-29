@@ -2,7 +2,7 @@
 
 namespace Splicewire\Client\Resource;
 
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 use Splicewire\Client\Requests\Auth\Login;
 use Splicewire\Client\Resource;
 

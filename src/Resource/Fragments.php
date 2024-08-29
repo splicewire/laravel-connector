@@ -2,7 +2,7 @@
 
 namespace Splicewire\Client\Resource;
 
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 use Splicewire\Client\Requests\Fragments\CreateFragment;
 use Splicewire\Client\Requests\Fragments\DeleteFragment;
 use Splicewire\Client\Requests\Fragments\GetFragment;

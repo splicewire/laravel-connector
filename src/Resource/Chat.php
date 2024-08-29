@@ -2,7 +2,7 @@
 
 namespace Splicewire\Client\Resource;
 
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 use Splicewire\Client\Requests\Chat\ChatMessageCompletion;
 use Splicewire\Client\Requests\Chat\ChatMessageCompletionOriginal;
 use Splicewire\Client\Requests\Chat\CreateChat;

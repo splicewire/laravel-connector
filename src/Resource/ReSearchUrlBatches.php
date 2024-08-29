@@ -2,7 +2,7 @@
 
 namespace Splicewire\Client\Resource;
 
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 use Splicewire\Client\Requests\ReSearchUrlBatches\CreateUrlBatch;
 use Splicewire\Client\Requests\ReSearchUrlBatches\DeleteUrlBatch;
 use Splicewire\Client\Requests\ReSearchUrlBatches\GetUrlBatch;
