@@ -3,60 +3,60 @@
 namespace Splicewire\Client\Resource;
 
 use Saloon\Contracts\Response;
-use Splicewire\Client\Requests\ReSearchUrlBatches\CreateReSearchUrlBatch;
-use Splicewire\Client\Requests\ReSearchUrlBatches\DeleteReSearchUrlBatch;
-use Splicewire\Client\Requests\ReSearchUrlBatches\GetReSearchUrlBatch;
-use Splicewire\Client\Requests\ReSearchUrlBatches\ListBatches;
-use Splicewire\Client\Requests\ReSearchUrlBatches\RunReSearchUrlBatch;
-use Splicewire\Client\Requests\ReSearchUrlBatches\UpdateReSearchUrlBatch;
+use Splicewire\Client\Requests\ReSearchUrlBatches\CreateUrlBatch;
+use Splicewire\Client\Requests\ReSearchUrlBatches\DeleteUrlBatch;
+use Splicewire\Client\Requests\ReSearchUrlBatches\GetUrlBatch;
+use Splicewire\Client\Requests\ReSearchUrlBatches\ListUrlBatches;
+use Splicewire\Client\Requests\ReSearchUrlBatches\RunUrlBatch;
+use Splicewire\Client\Requests\ReSearchUrlBatches\UpdateUrlBatch;
 use Splicewire\Client\Resource;
 
 class ReSearchUrlBatches extends Resource
 {
-	public function listBatches(): Response
+	public function listUrlBatches(): Response
 	{
-		return $this->connector->send(new ListBatches());
+		return $this->connector->send(new ListUrlBatches());
 	}
 
 
-	public function createReSearchUrlBatch(): Response
+	public function createUrlBatch(): Response
 	{
-		return $this->connector->send(new CreateReSearchUrlBatch());
-	}
-
-
-	/**
-	 * @param string $id The ID of the url batch.
-	 */
-	public function getReSearchUrlBatch(string $id): Response
-	{
-		return $this->connector->send(new GetReSearchUrlBatch($id));
+		return $this->connector->send(new CreateUrlBatch());
 	}
 
 
 	/**
 	 * @param string $id The ID of the url batch.
 	 */
-	public function updateReSearchUrlBatch(string $id): Response
+	public function getUrlBatch(string $id): Response
 	{
-		return $this->connector->send(new UpdateReSearchUrlBatch($id));
+		return $this->connector->send(new GetUrlBatch($id));
 	}
 
 
 	/**
 	 * @param string $id The ID of the url batch.
 	 */
-	public function deleteReSearchUrlBatch(string $id): Response
+	public function updateUrlBatch(string $id): Response
 	{
-		return $this->connector->send(new DeleteReSearchUrlBatch($id));
+		return $this->connector->send(new UpdateUrlBatch($id));
 	}
 
 
 	/**
 	 * @param string $id The ID of the url batch.
 	 */
-	public function runReSearchUrlBatch(string $id): Response
+	public function deleteUrlBatch(string $id): Response
 	{
-		return $this->connector->send(new RunReSearchUrlBatch($id));
+		return $this->connector->send(new DeleteUrlBatch($id));
+	}
+
+
+	/**
+	 * @param string $id The ID of the url batch.
+	 */
+	public function runUrlBatch(string $id): Response
+	{
+		return $this->connector->send(new RunUrlBatch($id));
 	}
 }
