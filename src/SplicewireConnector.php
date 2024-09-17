@@ -75,6 +75,11 @@ class SplicewireConnector extends GeneratedConnector
         return new LaravelCacheStore($this->cache);
     }
 
+    public function enableRateLimiting($bool = true)
+    {
+        $this->rateLimitingEnabled = $bool;
+    }
+
     public function login()
     {
         $request = new Login();
