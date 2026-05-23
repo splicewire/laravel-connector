@@ -28,9 +28,11 @@
         "saloonphp/rate-limit-plugin": ">=2"
     },
     "extra": {
-        "providers": [
-            "Splicewire\\Client\\PackageServiceProvider"
-        ]
+        "laravel": {
+            "providers": [
+                "Splicewire\\Client\\PackageServiceProvider"
+            ]
+        }
     },
     "require-dev": {
         "pestphp/pest": "^2.35.1",

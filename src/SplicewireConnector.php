@@ -28,10 +28,34 @@ class SplicewireConnector extends GeneratedConnector
      */
     public function __construct(protected string $baseUrl, protected string $user, protected string $password, public Repository $cache)
     {
-        $this->baseUrl = $baseUrl;
-        $this->user = $user;
-        $this->password = $password;
-        $login = $this->cache->remember("$baseUrl:$user", Carbon::now()->addMinutes(120), fn() => $this->login());
+        // Authentication is deferred until the first request via send().
+    }
+
+    /**
+     * Authenticate lazily before sending requests.
+     */
+    public function send(\Saloon\Contracts\Request $request, ?\Saloon\Http\MockClient $mockClient = null, ?callable $handleRetry = null): \Saloon\Http\Response
+    {
+        $this->ensureAuthenticated();
+
+        return parent::send($request, $mockClient, $handleRetry);
+    }
+
+    /**
+     * Ensure the connector is authenticated, logging in if needed.
+     */
+    protected function ensureAuthenticated(): void
+    {
+        if ($this->getAuthenticator()) {
+            return;
+        }
+
+        $login = $this->cache->remember(
+            "$this->baseUrl:$this->user",
+            Carbon::now()->addMinutes(120),
+            fn () => $this->login()
+        );
+
         $this->withTokenAuth(data_get($login, 'data.access_token'));
     }
 
