@@ -34,7 +34,7 @@ class SplicewireConnector extends GeneratedConnector
     /**
      * Authenticate lazily before sending requests.
      */
-    public function send(\Saloon\Contracts\Request $request, ?\Saloon\Http\MockClient $mockClient = null, ?callable $handleRetry = null): \Saloon\Http\Response
+    public function send(\Saloon\Http\Request $request, ?\Saloon\Http\Faking\MockClient $mockClient = null, ?callable $handleRetry = null): \Saloon\Http\Response
     {
         $this->ensureAuthenticated();
 
