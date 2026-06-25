@@ -3,11 +3,20 @@
 use Splicewire\Client\SplicewireConnector;
 use Illuminate\Cache\Repository;
 
-$cache = new Repository(new \Illuminate\Cache\ArrayStore());
-$splicewire = new SplicewireConnector(env('SPLICEWIRE_URL'), env('SPLICEWIRE_USER'), env('SPLICEWIRE_PASSWORD'), $cache);
-$authToken = $splicewire->getStoredAuthToken();
+// Live integration test — only runs when real credentials are present in .env.
+test('SplicewireConnector can get auth token', function () {
+    $url = env('SPLICEWIRE_URL') ?? env('SPLICEWIRE_BASE_URL');
+    $user = env('SPLICEWIRE_USER');
+    $password = env('SPLICEWIRE_PASSWORD');
 
-test('SplicewireConnector can get auth token', function () use ($authToken) {
+    if (! $url || ! $user || ! $password) {
+        $this->markTestSkipped('Live Splicewire credentials not configured (.env).');
+    }
+
+    $cache = new Repository(new \Illuminate\Cache\ArrayStore());
+    $splicewire = new SplicewireConnector($url, $user, $password, $cache);
+    $authToken = $splicewire->getStoredAuthToken();
+
     expect($authToken['status'])->toBe('success');
     expect($authToken['data']['access_token'])->toBeString();
 });

@@ -3,6 +3,8 @@
 namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
+use Splicewire\Client\Data\Composition;
+use Splicewire\Client\Data\ExportResult;
 use Splicewire\Client\Requests\Compositions\ExportComposition;
 use Splicewire\Client\Requests\Compositions\GetComposition;
 use Splicewire\Client\Requests\Compositions\PublishComposition;
@@ -13,6 +15,14 @@ class Compositions extends Resource
 	public function getComposition(string $id): Response
 	{
 		return $this->connector->send(new GetComposition($id));
+	}
+
+	/**
+	 * Typed view over the `{data: {...}}` envelope.
+	 */
+	public function get(string $id): Composition
+	{
+		return Composition::fromResponse($this->getComposition($id));
 	}
 
 	public function publishComposition(string $id, string $format = 'html'): Response
@@ -27,4 +37,19 @@ class Compositions extends Resource
 	{
 		return $this->connector->send(new ExportComposition($id, $format));
 	}
+
+	/**
+	 * Typed export — the raw deliverable body paired with its content type.
+	 */
+	public function export(string $id, string $format = 'html'): ExportResult
+	{
+		return ExportResult::fromResponse($this->exportComposition($id, $format));
+	}
+
+	/*
+	 * TODO(antenna read API): there is no page/site published-read endpoint on the
+	 * Splicewire tenant API yet (no pages()/sites() resource). A BFF/relay layer +
+	 * published-read client are blocked on splicewire-app shipping the page/site CMS
+	 * read API. Do not add pages()/sites() here until that exists.
+	 */
 }
