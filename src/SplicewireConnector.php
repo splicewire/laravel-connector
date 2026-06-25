@@ -26,9 +26,11 @@ class SplicewireConnector extends GeneratedConnector
      * @param string $uri
      * @param string $method
      */
-    public function __construct(protected string $baseUrl, protected string $user, protected string $password, public Repository $cache)
+    public function __construct(protected string $baseUrl, protected string $user, protected string $password, public Repository $cache, ?string $token = null)
     {
-        // Authentication is deferred until the first request via send().
+        if ($token) {
+            $this->withTokenAuth($token);
+        }
     }
 
     /**
@@ -111,7 +113,7 @@ class SplicewireConnector extends GeneratedConnector
             'email' => $this->user,
             'password' => $this->password,
         ]);
-        $response = $this->send($request);
+        $response = parent::send($request);
 
         return $response->json();
     }
