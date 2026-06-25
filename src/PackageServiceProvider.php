@@ -11,10 +11,11 @@ class PackageServiceProvider extends ServiceProvider
     {
         $this->app->singleton(SplicewireConnector::class, function ($app) {
             return new SplicewireConnector(
-                baseUrl: config('services.splicewire.base_url', env('SPLICEWIRE_API_URL', '')),
-                user: config('services.splicewire.user', env('SPLICEWIRE_API_USER', '')),
-                password: config('services.splicewire.password', env('SPLICEWIRE_API_PASSWORD', '')),
+                baseUrl: config('services.splicewire.url', env('SPLICEWIRE_URL', '')),
+                user: config('services.splicewire.user', env('SPLICEWIRE_USER', '')),
+                password: config('services.splicewire.password', env('SPLICEWIRE_PASSWORD', '')),
                 cache: $app->make(Repository::class),
+                token: config('services.splicewire.token', env('SPLICEWIRE_API_TOKEN')),
             );
         });
     }
