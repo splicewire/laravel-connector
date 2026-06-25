@@ -5,6 +5,7 @@ namespace Splicewire\Client\Resource;
 use Saloon\Http\Response;
 use Splicewire\Client\Data\Composition;
 use Splicewire\Client\Data\ExportResult;
+use Splicewire\Client\Data\StructuredExport;
 use Splicewire\Client\Requests\Compositions\ExportComposition;
 use Splicewire\Client\Requests\Compositions\GetComposition;
 use Splicewire\Client\Requests\Compositions\PublishComposition;
@@ -44,6 +45,16 @@ class Compositions extends Resource
 	public function export(string $id, string $format = 'html'): ExportResult
 	{
 		return ExportResult::fromResponse($this->exportComposition($id, $format));
+	}
+
+	/**
+	 * Typed structured export (ADR-0041): the filled schema as JSON — the
+	 * host-supplied generation schema echoed back alongside the generated
+	 * `{type, fields, groundingTokens}` nodes the antenna renders itself.
+	 */
+	public function exportStructured(string $id): StructuredExport
+	{
+		return StructuredExport::fromResponse($this->exportComposition($id, 'structured'));
 	}
 
 	/*

@@ -19,7 +19,10 @@ class GenerateComposition extends Request implements HasBody
 
 	/**
 	 * @param string $ideaId The Idea to promote.
-	 * @param array{brief_id?: string, context_scope_id?: string, provider?: string, model?: string, pause?: bool, publish?: bool} $options
+	 * @param array{brief_id?: string, context_scope_id?: string, provider?: string, model?: string, pause?: bool, publish?: bool, grounding?: array<string, mixed>, schema?: array<string, mixed>} $options
+	 *        `grounding` pushes an inline grounding snapshot; `schema` pushes an inline generation
+	 *        schema (ADR-0041 / ADR-0039 Rung 3) that overrides the profile's static grammar for this
+	 *        run, generating profile-blind into structured data (`export?format=structured`).
 	 */
 	public function __construct(
 		protected string $ideaId,

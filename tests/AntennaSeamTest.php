@@ -5,6 +5,7 @@ use Splicewire\Client\Data\ExportResult;
 use Splicewire\Client\Data\GroundingQuery;
 use Splicewire\Client\Data\GroundingSnapshot;
 use Splicewire\Client\Data\PublishNotification;
+use Splicewire\Client\Data\StructuredExport;
 use Splicewire\Client\Webhook\SplicewireWebhook;
 
 test('webhook verify is constant-time and rejects mismatches', function () {
@@ -74,4 +75,29 @@ test('export result pairs raw body with content type', function () {
 
     expect($r->contentType)->toBe('text/html');
     expect($r->body)->toBe('<h1>doc</h1>');
+});
+
+test('structured export decodes the filled schema and normalizes nodes', function () {
+    $export = StructuredExport::fromArray([
+        'schema' => ['properties' => ['soulUrge' => [], 'lifePath' => []]],
+        'nodes' => [
+            ['type' => 'soulUrge', 'fields' => ['number' => 7], 'groundingTokens' => ['fact:soul-7']],
+            ['type' => 'lifePath'], // missing fields/groundingTokens default to []
+        ],
+    ]);
+
+    expect($export->schema['properties'])->toHaveKeys(['soulUrge', 'lifePath'])
+        ->and($export->nodes)->toHaveCount(2)
+        ->and($export->node('soulUrge')['fields'])->toBe(['number' => 7])
+        ->and($export->node('soulUrge')['groundingTokens'])->toBe(['fact:soul-7'])
+        ->and($export->node('lifePath')['fields'])->toBe([])
+        ->and($export->node('lifePath')['groundingTokens'])->toBe([])
+        ->and($export->node('missing'))->toBeNull();
+});
+
+test('structured export tolerates an empty/garbage payload', function () {
+    $export = StructuredExport::fromArray([]);
+
+    expect($export->schema)->toBeNull()
+        ->and($export->nodes)->toBe([]);
 });
