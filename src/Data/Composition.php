@@ -18,12 +18,19 @@ final class Composition
     /**
      * @param  array<string, mixed>  $attributes  the raw `data` record.
      */
+    /**
+     * @param  array<string, mixed>  $attributes  the raw `data` record.
+     * @param  float|null  $costUsd  this generation's LLM cost-of-goods in USD (issue 06).
+     * @param  array<string, float>  $costByMeter  cost-of-goods broken down per Meter.
+     */
     public function __construct(
         public readonly string $id,
         public readonly ?string $status = null,
         public readonly ?string $profile = null,
         public readonly ?string $title = null,
         public readonly array $attributes = [],
+        public readonly ?float $costUsd = null,
+        public readonly array $costByMeter = [],
     ) {
     }
 
@@ -38,6 +45,12 @@ final class Composition
             profile: isset($data['profile']) ? (string) $data['profile'] : null,
             title: isset($data['title']) ? (string) $data['title'] : null,
             attributes: $data,
+            // The server stamps cost on the generate response under either the
+            // snake-cased model shape (cost_usd) or the camelCased DTO shape (costUsd).
+            costUsd: isset($data['cost_usd']) ? (float) $data['cost_usd']
+                : (isset($data['costUsd']) ? (float) $data['costUsd'] : null),
+            costByMeter: is_array($data['cost_by_meter'] ?? null) ? $data['cost_by_meter']
+                : (is_array($data['costByMeter'] ?? null) ? $data['costByMeter'] : []),
         );
     }
 

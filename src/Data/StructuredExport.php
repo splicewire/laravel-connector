@@ -21,10 +21,14 @@ final class StructuredExport
     /**
      * @param  array<string, mixed>|null  $schema  the host-supplied generation schema, echoed back.
      * @param  array<int, array{type: ?string, fields: array<string, mixed>, groundingTokens: array<int, string>, path: string}>  $nodes
+     * @param  float|null  $costUsd  this generation's LLM cost-of-goods in USD (issue 06).
+     * @param  array<string, float>  $costByMeter  cost-of-goods broken down per Meter.
      */
     public function __construct(
         public readonly ?array $schema,
         public readonly array $nodes,
+        public readonly ?float $costUsd = null,
+        public readonly array $costByMeter = [],
     ) {
     }
 
@@ -50,6 +54,8 @@ final class StructuredExport
         return new self(
             schema: is_array($data['schema'] ?? null) ? $data['schema'] : null,
             nodes: $nodes,
+            costUsd: isset($data['cost_usd']) ? (float) $data['cost_usd'] : null,
+            costByMeter: is_array($data['cost_by_meter'] ?? null) ? $data['cost_by_meter'] : [],
         );
     }
 
