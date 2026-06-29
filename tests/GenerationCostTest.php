@@ -3,7 +3,7 @@
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Splicewire\Client\Data\Composition;
-use Splicewire\Client\Data\StructuredExport;
+use Rushing\CompositionSpineData\Io\StructuredExport;
 use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\Studio\GenerateComposition;
 

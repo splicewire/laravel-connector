@@ -5,7 +5,7 @@ use Splicewire\Client\Data\ExportResult;
 use Splicewire\Client\Data\GroundingQuery;
 use Splicewire\Client\Data\GroundingSnapshot;
 use Splicewire\Client\Data\PublishNotification;
-use Splicewire\Client\Data\StructuredExport;
+use Rushing\CompositionSpineData\Io\StructuredExport;
 use Splicewire\Client\Webhook\SplicewireWebhook;
 
 test('webhook verify is constant-time and rejects mismatches', function () {

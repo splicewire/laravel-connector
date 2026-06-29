@@ -3,9 +3,9 @@
 namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
+use Rushing\CompositionSpineData\Io\StructuredExport;
 use Splicewire\Client\Data\Composition;
 use Splicewire\Client\Data\ExportResult;
-use Splicewire\Client\Data\StructuredExport;
 use Splicewire\Client\Requests\Compositions\ExportComposition;
 use Splicewire\Client\Requests\Compositions\GetComposition;
 use Splicewire\Client\Requests\Compositions\PublishComposition;
@@ -54,7 +54,10 @@ class Compositions extends Resource
 	 */
 	public function exportStructured(string $id): StructuredExport
 	{
-		return StructuredExport::fromResponse($this->exportComposition($id, 'structured'));
+		$response = $this->exportComposition($id, 'structured');
+		$decoded = json_decode($response->body(), true);
+
+		return StructuredExport::fromArray(is_array($decoded) ? $decoded : []);
 	}
 
 	/*
