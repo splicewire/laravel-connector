@@ -20,7 +20,7 @@ final class StructuredExport
 {
     /**
      * @param  array<string, mixed>|null  $schema  the host-supplied generation schema, echoed back.
-     * @param  array<int, array{type: ?string, fields: array<string, mixed>, groundingTokens: array<int, string>}>  $nodes
+     * @param  array<int, array{type: ?string, fields: array<string, mixed>, groundingTokens: array<int, string>, path: string}>  $nodes
      */
     public function __construct(
         public readonly ?array $schema,
@@ -33,11 +33,19 @@ final class StructuredExport
      */
     public static function fromArray(array $data): self
     {
-        $nodes = array_values(array_map(static fn (array $node): array => [
-            'type' => isset($node['type']) ? (string) $node['type'] : null,
-            'fields' => is_array($node['fields'] ?? null) ? $node['fields'] : [],
-            'groundingTokens' => is_array($node['groundingTokens'] ?? null) ? array_values($node['groundingTokens']) : [],
-        ], is_array($data['nodes'] ?? null) ? $data['nodes'] : []));
+        $rawNodes = is_array($data['nodes'] ?? null) ? array_values($data['nodes']) : [];
+
+        $nodes = [];
+        foreach ($rawNodes as $index => $node) {
+            $nodes[] = [
+                'type' => isset($node['type']) ? (string) $node['type'] : null,
+                'fields' => is_array($node['fields'] ?? null) ? $node['fields'] : [],
+                'groundingTokens' => is_array($node['groundingTokens'] ?? null) ? array_values($node['groundingTokens']) : [],
+                // Older servers may not stamp a path; fall back to the flat index so
+                // tree() still yields a flat forest rather than dropping the node.
+                'path' => isset($node['path']) ? (string) $node['path'] : (string) $index,
+            ];
+        }
 
         return new self(
             schema: is_array($data['schema'] ?? null) ? $data['schema'] : null,
@@ -70,5 +78,17 @@ final class StructuredExport
         }
 
         return null;
+    }
+
+    /**
+     * Reconstruct the recursive antenna grid: the forest of root {@see StructuredNode}s
+     * with descendants nested under them by dotted `path`. A flat (depth-1) export
+     * yields one root per node; a recursive outline yields the full tree.
+     *
+     * @return array<int, StructuredNode>
+     */
+    public function tree(): array
+    {
+        return StructuredNode::tree($this->nodes);
     }
 }

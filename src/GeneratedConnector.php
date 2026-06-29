@@ -12,6 +12,7 @@ use Splicewire\Client\Resource\Media;
 use Splicewire\Client\Resource\Models;
 use Splicewire\Client\Resource\ReSearch;
 use Splicewire\Client\Resource\ReSearchUrlBatches;
+use Splicewire\Client\Resource\Schemas;
 use Splicewire\Client\Resource\Silos;
 use Splicewire\Client\Resource\Studio;
 use Splicewire\Client\Resource\Tags;
@@ -48,6 +49,12 @@ class GeneratedConnector extends Connector
 	public function compositions(): Compositions
 	{
 		return new Compositions($this);
+	}
+
+
+	public function schemas(): Schemas
+	{
+		return new Schemas($this);
 	}
 
 
