@@ -1,0 +1,83 @@
+<?php
+
+use Saloon\Http\Faking\MockClient;
+use Saloon\Http\Faking\MockResponse;
+use Splicewire\Client\Data\Tenant;
+use Splicewire\Client\GeneratedConnector;
+use Splicewire\Client\Requests\Tenants\CreateTenant;
+use Splicewire\Client\Requests\Tenants\ListChildTenants;
+use Splicewire\Client\Requests\Tenants\ShowTenant;
+
+function brokerConnector(array $mock): GeneratedConnector
+{
+    $connector = new GeneratedConnector;
+    // The satellite's tenant:provision service token authenticates the admin surface.
+    $connector->withTokenAuth('service-token');
+    $connector->withMockClient(new MockClient($mock));
+
+    return $connector;
+}
+
+test('tenants()->create provisions a brokered child and returns a typed 202 record', function () {
+    $connector = brokerConnector([
+        CreateTenant::class => MockResponse::make([
+            'data' => [
+                'id' => 'acme-shop',
+                'slug' => 'acme-shop',
+                'provisioning_status' => 'pending',
+                'parent_tenant_id' => 'acme',
+            ],
+        ], 202),
+    ]);
+
+    $tenant = $connector->tenants()->create(['slug' => 'shop', 'callback_url' => 'https://acme.test/hook']);
+
+    expect($tenant)->toBeInstanceOf(Tenant::class)
+        ->and($tenant->id)->toBe('acme-shop')
+        ->and($tenant->parentTenantId)->toBe('acme')
+        ->and($tenant->status)->toBe('pending')
+        ->and($tenant->isActive())->toBeFalse();
+
+    $connector->getMockClient()->assertSent(function ($request): bool {
+        return $request instanceof CreateTenant
+            && $request->body()->all()['slug'] === 'shop';
+    });
+
+    // The service token authenticates the admin surface (applied at send time).
+    expect($connector->getMockClient()->getLastPendingRequest()->headers()->get('Authorization'))
+        ->toBe('Bearer service-token');
+});
+
+test('tenants()->show reports a brokered child current status', function () {
+    $connector = brokerConnector([
+        ShowTenant::class => MockResponse::make([
+            'data' => ['id' => 'acme-shop', 'slug' => 'acme-shop', 'provisioning_status' => 'active'],
+        ], 200),
+    ]);
+
+    $tenant = $connector->tenants()->show('acme-shop');
+
+    expect($tenant->isActive())->toBeTrue()
+        ->and($tenant->slug)->toBe('acme-shop');
+});
+
+test('tenants()->listChildren returns the brokered children as typed records', function () {
+    $connector = brokerConnector([
+        ListChildTenants::class => MockResponse::make([
+            'data' => [
+                ['id' => 'acme-shop', 'slug' => 'acme-shop', 'parent_tenant_id' => 'acme', 'provisioning_status' => 'active'],
+                ['id' => 'acme-cafe', 'slug' => 'acme-cafe', 'parent_tenant_id' => 'acme', 'provisioning_status' => 'pending'],
+            ],
+        ], 200),
+    ]);
+
+    $children = $connector->tenants()->listChildren('acme');
+
+    expect($children)->toHaveCount(2)
+        ->and($children[0])->toBeInstanceOf(Tenant::class)
+        ->and($children[0]->id)->toBe('acme-shop')
+        ->and($children[1]->parentTenantId)->toBe('acme');
+
+    $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof ListChildTenants
+        && $request->resolveEndpoint() === '/api/admin/tenants/acme/children');
+});

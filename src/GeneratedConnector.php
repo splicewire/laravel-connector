@@ -16,6 +16,7 @@ use Splicewire\Client\Resource\Schemas;
 use Splicewire\Client\Resource\Silos;
 use Splicewire\Client\Resource\Studio;
 use Splicewire\Client\Resource\Tags;
+use Splicewire\Client\Resource\TenantBroker;
 
 /**
  * splicewire
@@ -103,5 +104,11 @@ class GeneratedConnector extends Connector
 	public function tags(): Tags
 	{
 		return new Tags($this);
+	}
+
+
+	public function tenants(): TenantBroker
+	{
+		return new TenantBroker($this);
 	}
 }
