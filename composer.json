@@ -30,15 +30,22 @@
     },
     "repositories": [
         {
-            "type": "path",
-            "url": "../laravel-data-schemas"
+            "type": "git",
+            "url": "https://github.com/stephenr85/laravel-composition-spine-data.git"
         },
         {
-            "type": "path",
-            "url": "../../packages/rushing/laravel-composition-spine-data"
+            "type": "git",
+            "url": "https://github.com/stephenr85/laravel-data-schemas.git"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/stephenr85/laravel-popcorn.git"
         }
     ],
     "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        },
         "laravel": {
             "providers": [
                 "Splicewire\\Client\\PackageServiceProvider"
