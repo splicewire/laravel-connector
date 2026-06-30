@@ -70,6 +70,11 @@ class SplicewireConnector extends GeneratedConnector
     {
         return [
             'verify' => false,
+            // Generation is synchronous and can fan out into many LLM calls (a model-decided,
+            // multi-section article with embeds), so the request can legitimately run well past
+            // Saloon's 30s default. Allow a long ceiling; override via SPLICEWIRE_HTTP_TIMEOUT.
+            'timeout' => (int) env('SPLICEWIRE_HTTP_TIMEOUT', 180),
+            'connect_timeout' => 10,
         ];
     }
 
@@ -83,9 +88,14 @@ class SplicewireConnector extends GeneratedConnector
 
     protected function defaultQuery(): array
     {
-        return [
-            'XDEBUG_SESSION_START' => 'SPLICEWIRECONNECTOR',
-        ];
+        // Only trigger a platform-side Xdebug session when explicitly debugging. Sending it on every
+        // call forces Xdebug on the platform (and stalls when no debugger is listening), which made
+        // multi-call generation time out. Opt in via SPLICEWIRE_XDEBUG=1.
+        if (filter_var(env('SPLICEWIRE_XDEBUG', false), FILTER_VALIDATE_BOOL)) {
+            return ['XDEBUG_SESSION_START' => 'SPLICEWIRECONNECTOR'];
+        }
+
+        return [];
     }
 
     protected function resolveLimits(): array
