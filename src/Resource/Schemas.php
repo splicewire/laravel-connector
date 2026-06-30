@@ -6,6 +6,7 @@ use Saloon\Http\Response;
 use Splicewire\Client\Data\SchemaDescriptor;
 use Splicewire\Client\Requests\Schemas\GetSchema;
 use Splicewire\Client\Requests\Schemas\LatestSchema;
+use Splicewire\Client\Requests\Schemas\RegisterSchema;
 use Splicewire\Client\Requests\Schemas\SchemaVersions;
 use Splicewire\Client\Resource;
 
@@ -60,5 +61,31 @@ class Schemas extends Resource
 	public function get(string $id): SchemaDescriptor
 	{
 		return SchemaDescriptor::fromResponse($this->getResponse($id));
+	}
+
+	/**
+	 * Register (freeze) a versioned generation schema into the tenant registry — the WRITE
+	 * half of the schema-spine (ADR-0039 Rung 2). A satellite promotes its inline schema to a
+	 * registered, versioned one once, then references it by `schema_ref` on subsequent generates.
+	 * The schema MUST carry an absolute versioned `$id`. Idempotent for an identical re-post;
+	 * a changed shape under the same `$id` is rejected server-side (409).
+	 *
+	 * @param array<string, mixed> $schema The full JSON Schema document (carrying its `$id`).
+	 */
+	public function storeResponse(array $schema): Response
+	{
+		return $this->connector->send(new RegisterSchema($schema));
+	}
+
+	/**
+	 * Register a versioned schema and return its absolute `$id` (echoed back by the server).
+	 *
+	 * @param array<string, mixed> $schema The full JSON Schema document (carrying its `$id`).
+	 */
+	public function store(array $schema): string
+	{
+		$id = $this->storeResponse($schema)->json('data.$id');
+
+		return is_string($id) ? $id : (string) ($schema['$id'] ?? '');
 	}
 }

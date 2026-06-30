@@ -8,7 +8,9 @@ use Rushing\CompositionSpineData\Io\StructuredNode;
 use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\Schemas\GetSchema;
 use Splicewire\Client\Requests\Schemas\LatestSchema;
+use Splicewire\Client\Requests\Schemas\RegisterSchema;
 use Splicewire\Client\Requests\Schemas\SchemaVersions;
+use Saloon\Http\Request;
 
 test('tree() reconstructs a multi-level grid from node paths', function () {
     $export = StructuredExport::fromArray([
@@ -101,4 +103,27 @@ test('schemas()->get returns a single schema by absolute id', function () {
     expect($descriptor->id)->toBe('numero/person-reading/1')
         ->and($descriptor->version)->toBeNull()
         ->and($descriptor->document['properties'])->toHaveKey('soulUrge');
+});
+
+test('schemas()->store registers a versioned schema and returns the $id', function () {
+    $mock = new MockClient([
+        RegisterSchema::class => MockResponse::make([
+            'data' => ['$id' => 'thingsontv/tv-article/4'],
+            'message' => 'Schema version frozen; instance migration enqueued.',
+        ], 201),
+    ]);
+
+    $connector = new GeneratedConnector();
+    $connector->withMockClient($mock);
+
+    $schema = ['$id' => 'thingsontv/tv-article/4', 'type' => 'object', 'properties' => ['outline' => []]];
+    $id = $connector->schemas()->store($schema);
+
+    expect($id)->toBe('thingsontv/tv-article/4');
+
+    // The POST body wraps the full schema document under `schema`, as the server's store() expects.
+    $mock->assertSent(function (Request $request) use ($schema): bool {
+        return $request instanceof RegisterSchema
+            && ($request->body()?->all()['schema'] ?? null) === $schema;
+    });
 });
