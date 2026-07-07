@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
@@ -13,7 +11,7 @@ use Saloon\Http\Response;
  * Only the fields the generate/publish/export flow actually returns are surfaced
  * as properties; the full record is kept in {@see $attributes} for anything else.
  */
-final class Composition
+class Composition
 {
     /**
      * @param  array<string, mixed>  $attributes  the raw `data` record.
@@ -24,13 +22,13 @@ final class Composition
      * @param  array<string, float>  $costByMeter  cost-of-goods broken down per Meter.
      */
     public function __construct(
-        public readonly string $id,
-        public readonly ?string $status = null,
-        public readonly ?string $profile = null,
-        public readonly ?string $title = null,
-        public readonly array $attributes = [],
-        public readonly ?float $costUsd = null,
-        public readonly array $costByMeter = [],
+        public string $id,
+        public ?string $status = null,
+        public ?string $profile = null,
+        public ?string $title = null,
+        public array $attributes = [],
+        public ?float $costUsd = null,
+        public array $costByMeter = [],
     ) {
     }
 

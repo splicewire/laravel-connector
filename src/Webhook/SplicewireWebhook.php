@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Splicewire\Client\Webhook;
 
 use Splicewire\Client\Data\GroundingQuery;
@@ -22,7 +20,7 @@ use Splicewire\Client\Data\PublishNotification;
  *
  * Dependency-light by design — no Laravel/Saloon imports; takes plain strings/arrays.
  */
-final class SplicewireWebhook
+class SplicewireWebhook
 {
     /**
      * Constant-time verification of the inbound webhook bearer token against the

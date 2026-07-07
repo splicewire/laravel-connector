@@ -17,12 +17,10 @@ class UpdateFragment extends Request implements HasBody
 
 	protected Method $method = Method::POST;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/fragments/{$this->id}";
 	}
-
 
 	/**
 	 * @param string $id The ID of the fragment.

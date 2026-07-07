@@ -18,12 +18,10 @@ class ReSearchUrlBatches extends Resource
 		return $this->connector->send(new ListUrlBatches());
 	}
 
-
 	public function createUrlBatch(): Response
 	{
 		return $this->connector->send(new CreateUrlBatch());
 	}
-
 
 	/**
 	 * @param string $id The ID of the url batch.
@@ -33,7 +31,6 @@ class ReSearchUrlBatches extends Resource
 		return $this->connector->send(new GetUrlBatch($id));
 	}
 
-
 	/**
 	 * @param string $id The ID of the url batch.
 	 */
@@ -42,7 +39,6 @@ class ReSearchUrlBatches extends Resource
 		return $this->connector->send(new UpdateUrlBatch($id));
 	}
 
-
 	/**
 	 * @param string $id The ID of the url batch.
 	 */
@@ -50,7 +46,6 @@ class ReSearchUrlBatches extends Resource
 	{
 		return $this->connector->send(new DeleteUrlBatch($id));
 	}
-
 
 	/**
 	 * @param string $id The ID of the url batch.

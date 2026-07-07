@@ -14,7 +14,6 @@ class Embeddings extends Resource
 		return $this->connector->send(new UpsertEmbedding());
 	}
 
-
 	public function getSimilarEmbeddings(): Response
 	{
 		return $this->connector->send(new GetSimilarEmbeddings());

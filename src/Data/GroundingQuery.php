@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Splicewire\Client\Data;
 
 /**
@@ -11,14 +9,14 @@ namespace Splicewire\Client\Data;
  * else (e.g. `ref`) is preserved in {@see $attributes} so an antenna can read
  * arbitrary selectors without this DTO modelling every vertical's shape.
  */
-final class GroundingQuery
+class GroundingQuery
 {
     /**
      * @param  array<string, mixed>  $attributes  the full raw query (incl. `type`).
      */
     public function __construct(
-        public readonly string $type,
-        public readonly array $attributes = [],
+        public string $type,
+        public array $attributes = [],
     ) {
     }
 

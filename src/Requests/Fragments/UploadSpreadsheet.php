@@ -19,12 +19,10 @@ class UploadSpreadsheet extends Request implements HasBody
 
 	protected Method $method = Method::POST;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/file-fragments/upload";
 	}
-
 
 	public function __construct()
 	{

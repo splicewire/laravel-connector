@@ -28,84 +28,70 @@ class GeneratedConnector extends Connector
 		return 'https://app.splicewire.test';
 	}
 
-
 	public function auth(): Auth
 	{
 		return new Auth($this);
 	}
-
 
 	public function chat(): Chat
 	{
 		return new Chat($this);
 	}
 
-
 	public function studio(): Studio
 	{
 		return new Studio($this);
 	}
-
 
 	public function compositions(): Compositions
 	{
 		return new Compositions($this);
 	}
 
-
 	public function schemas(): Schemas
 	{
 		return new Schemas($this);
 	}
-
 
 	public function embeddings(): Embeddings
 	{
 		return new Embeddings($this);
 	}
 
-
 	public function fragments(): Fragments
 	{
 		return new Fragments($this);
 	}
-
 
 	public function media(): Media
 	{
 		return new Media($this);
 	}
 
-
 	public function models(): Models
 	{
 		return new Models($this);
 	}
-
 
 	public function reSearch(): ReSearch
 	{
 		return new ReSearch($this);
 	}
 
-
 	public function reSearchUrlBatches(): ReSearchUrlBatches
 	{
 		return new ReSearchUrlBatches($this);
 	}
-
 
 	public function silos(): Silos
 	{
 		return new Silos($this);
 	}
 
-
 	public function tags(): Tags
 	{
 		return new Tags($this);
 	}
-
 
 	public function tenants(): TenantBroker
 	{

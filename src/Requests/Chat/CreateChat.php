@@ -17,12 +17,10 @@ class CreateChat extends Request implements HasBody
 
 	protected Method $method = Method::POST;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/chats";
 	}
-
 
 	public function __construct()
 	{

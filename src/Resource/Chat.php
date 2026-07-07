@@ -23,12 +23,10 @@ class Chat extends Resource
 		return $this->connector->send(new ListChats());
 	}
 
-
 	public function createChat(): Response
 	{
 		return $this->connector->send(new CreateChat());
 	}
-
 
 	/**
 	 * @param string $id The ID of the chat.
@@ -38,7 +36,6 @@ class Chat extends Resource
 		return $this->connector->send(new GetChat($id));
 	}
 
-
 	/**
 	 * @param string $id The ID of the chat.
 	 */
@@ -46,7 +43,6 @@ class Chat extends Resource
 	{
 		return $this->connector->send(new UpdateChat($id));
 	}
-
 
 	/**
 	 * @param string $id The ID of the chat.
@@ -56,7 +52,6 @@ class Chat extends Resource
 		return $this->connector->send(new DeleteChat($id));
 	}
 
-
 	/**
 	 * @param string $id The ID of the chat.
 	 */
@@ -64,7 +59,6 @@ class Chat extends Resource
 	{
 		return $this->connector->send(new ChatMessageCompletionOriginal($id));
 	}
-
 
 	/**
 	 * @param string $id The ID of the chat.
@@ -74,7 +68,6 @@ class Chat extends Resource
 		return $this->connector->send(new DeleteChatMessages($id));
 	}
 
-
 	/**
 	 * @param string $id The ID of the chat.
 	 */
@@ -82,7 +75,6 @@ class Chat extends Resource
 	{
 		return $this->connector->send(new ChatMessageCompletion($id));
 	}
-
 
 	/**
 	 * @todo Fix duplicated method name
@@ -93,12 +85,10 @@ class Chat extends Resource
 		return $this->connector->send(new ChatMessageCompletion($id));
 	}
 
-
 	public function createChatMessage(): Response
 	{
 		return $this->connector->send(new CreateChatMessage());
 	}
-
 
 	/**
 	 * @param string $id The ID of the chat message.
@@ -107,7 +97,6 @@ class Chat extends Resource
 	{
 		return $this->connector->send(new UpdateChatMessage($id));
 	}
-
 
 	/**
 	 * @param string $id The ID of the chat message.

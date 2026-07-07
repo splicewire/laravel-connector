@@ -17,12 +17,10 @@ class UpdateChatMessage extends Request implements HasBody
 
 	protected Method $method = Method::POST;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/chat-messages/{$this->id}";
 	}
-
 
 	/**
 	 * @param string $id The ID of the chat message.

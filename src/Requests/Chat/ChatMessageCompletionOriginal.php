@@ -20,12 +20,10 @@ class ChatMessageCompletionOriginal extends Request implements HasBody
 
 	protected Method $method = Method::POST;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/chats/{$this->id}/completions-orig";
 	}
-
 
 	/**
 	 * @param string $id The ID of the chat.

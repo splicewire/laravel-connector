@@ -13,12 +13,10 @@ class GetAmediaItemsContents extends Request
 {
 	protected Method $method = Method::GET;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/media/{$this->id}/content";
 	}
-
 
 	/**
 	 * @param string $id The ID of the medium.

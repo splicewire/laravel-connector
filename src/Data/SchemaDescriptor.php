@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
@@ -16,15 +14,15 @@ use Saloon\Http\Response;
  * document — {@see self::fromArray()} normalizes both into this shape (an exact
  * lookup leaves `$id`/`version` derived from the document where present).
  */
-final class SchemaDescriptor
+class SchemaDescriptor
 {
 	/**
 	 * @param  array<string, mixed>  $document  the frozen JSON Schema artifact.
 	 */
 	public function __construct(
-		public readonly string $id,
-		public readonly ?int $version,
-		public readonly array $document,
+		public string $id,
+		public ?int $version,
+		public array $document,
 	) {
 	}
 

@@ -16,7 +16,6 @@ class Endpoints extends Resource
 		return $this->connector->send(new ChatMessageAssistantCompletion($id));
 	}
 
-
 	/**
 	 * @todo Fix duplicated method name
 	 * @param string $id The ID of the chat.

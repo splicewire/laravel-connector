@@ -17,12 +17,10 @@ class CreateReSearchUrlBatch extends Request implements HasBody
 
 	protected Method $method = Method::POST;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/research/url-batches";
 	}
-
 
 	public function __construct()
 	{

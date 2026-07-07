@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Splicewire\Client\Data;
 
 /**
@@ -9,13 +7,13 @@ namespace Splicewire\Client\Data;
  * `['type' => [{token, ...}, ...], ...]` shape the interpreter drains. A remotely
  * pulled snapshot is interchangeable with a local or inline-pushed one.
  */
-final class GroundingSnapshot
+class GroundingSnapshot
 {
     /**
      * @param  array<string, array<int, array<string, mixed>>>  $groups
      */
     public function __construct(
-        public readonly array $groups = [],
+        public array $groups = [],
     ) {
     }
 

@@ -17,12 +17,10 @@ class UpdateReSearchUrlBatch extends Request implements HasBody
 
 	protected Method $method = Method::POST;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/research/url-batches/{$this->id}";
 	}
-
 
 	/**
 	 * @param string $id The ID of the url batch.

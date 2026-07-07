@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
@@ -11,11 +9,11 @@ use Saloon\Http\Response;
  * a RAW deliverable body, not a JSON envelope. This small DTO pairs that body with
  * its content type so consumers don't have to reach into the underlying response.
  */
-final class ExportResult
+class ExportResult
 {
     public function __construct(
-        public readonly string $contentType,
-        public readonly string $body,
+        public string $contentType,
+        public string $body,
     ) {
     }
 

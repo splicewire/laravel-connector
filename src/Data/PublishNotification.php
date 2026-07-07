@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Splicewire\Client\Data;
 
 /**
@@ -11,17 +9,17 @@ namespace Splicewire\Client\Data;
  * Mirrors the export payload shape: an id + status + the raw deliverable body and
  * its content type. Unmodelled fields are preserved in {@see $attributes}.
  */
-final class PublishNotification
+class PublishNotification
 {
     /**
      * @param  array<string, mixed>  $attributes  the full raw payload.
      */
     public function __construct(
-        public readonly string $compositionId,
-        public readonly ?string $status = null,
-        public readonly ?string $contentType = null,
-        public readonly ?string $body = null,
-        public readonly array $attributes = [],
+        public string $compositionId,
+        public ?string $status = null,
+        public ?string $contentType = null,
+        public ?string $body = null,
+        public array $attributes = [],
     ) {
     }
 

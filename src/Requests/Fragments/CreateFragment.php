@@ -17,12 +17,10 @@ class CreateFragment extends Request implements HasBody
 
 	protected Method $method = Method::POST;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/fragments";
 	}
-
 
 	public function __construct()
 	{

@@ -16,12 +16,10 @@ class ListBatches extends Request
 {
 	protected Method $method = Method::GET;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/research/url-batches";
 	}
-
 
 	public function __construct()
 	{

@@ -19,7 +19,6 @@ class Fragments extends Resource
 		return $this->connector->send(new UploadSpreadsheet());
 	}
 
-
 	/**
 	 * @param string $id The ID of the upload.
 	 */
@@ -27,7 +26,6 @@ class Fragments extends Resource
 	{
 		return $this->connector->send(new GetUploadStatus($id));
 	}
-
 
 	/**
 	 * @param string $id The ID of the fragment.
@@ -37,7 +35,6 @@ class Fragments extends Resource
 		return $this->connector->send(new GetFragment($id));
 	}
 
-
 	/**
 	 * @param string $id The ID of the fragment.
 	 */
@@ -45,7 +42,6 @@ class Fragments extends Resource
 	{
 		return $this->connector->send(new UpdateFragment($id));
 	}
-
 
 	/**
 	 * @param string $id The ID of the fragment.
@@ -55,18 +51,15 @@ class Fragments extends Resource
 		return $this->connector->send(new DeleteFragment($id));
 	}
 
-
 	public function listFragments(): Response
 	{
 		return $this->connector->send(new ListFragments());
 	}
 
-
 	public function createFragment(): Response
 	{
 		return $this->connector->send(new CreateFragment());
 	}
-
 
 	/**
 	 * @todo Fix duplicated method name

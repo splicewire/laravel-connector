@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
@@ -12,18 +10,18 @@ use Saloon\Http\Response;
  * ordinary tenant attributed to a broker via `parent_tenant_id` (ADR-0043); only the
  * fields the provision/track flow needs are surfaced — the rest stays in {@see $attributes}.
  */
-final class Tenant
+class Tenant
 {
     /**
      * @param  array<string, mixed>  $attributes  the raw `data` record.
      */
     public function __construct(
-        public readonly string $id,
-        public readonly string $slug,
-        public readonly ?string $status = null,
-        public readonly ?string $parentTenantId = null,
-        public readonly ?string $host = null,
-        public readonly array $attributes = [],
+        public string $id,
+        public string $slug,
+        public ?string $status = null,
+        public ?string $parentTenantId = null,
+        public ?string $host = null,
+        public array $attributes = [],
     ) {}
 
     /**

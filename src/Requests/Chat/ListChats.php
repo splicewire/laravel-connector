@@ -16,12 +16,10 @@ class ListChats extends Request
 {
 	protected Method $method = Method::GET;
 
-
 	public function resolveEndpoint(): string
 	{
 		return "/api/v1/chats";
 	}
-
 
 	public function __construct()
 	{
