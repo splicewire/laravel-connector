@@ -1,24 +1,23 @@
 <?php
 
-namespace Splicewire\Client\Requests\Chat;
+namespace Splicewire\Client\Requests\Thread;
 
-use DateTime;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * listChats
+ * listThreads
  *
  * Filter according to
  * [eloquent-filters](https://github.com/mehdi-fathi/eloquent-filter#Simple-Examples)
  */
-class ListChats extends Request
+class ListThreads extends Request
 {
 	protected Method $method = Method::GET;
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/chats";
+		return "/api/v1/threads";
 	}
 
 	public function __construct()

@@ -1,17 +1,16 @@
 <?php
 
-namespace Splicewire\Client\Requests\Chat;
+namespace Splicewire\Client\Requests\Thread;
 
-use DateTime;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * createChatMessage
+ * createThread
  */
-class CreateChatMessage extends Request implements HasBody
+class CreateThread extends Request implements HasBody
 {
 	use HasJsonBody;
 
@@ -19,7 +18,7 @@ class CreateChatMessage extends Request implements HasBody
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/chat-messages";
+		return "/api/v1/threads";
 	}
 
 	public function __construct()

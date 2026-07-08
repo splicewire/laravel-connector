@@ -1,25 +1,24 @@
 <?php
 
-namespace Splicewire\Client\Requests\Chat;
+namespace Splicewire\Client\Requests\Thread;
 
-use DateTime;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * deleteChat
+ * deleteThreadMessage
  */
-class DeleteChat extends Request
+class DeleteThreadMessage extends Request
 {
 	protected Method $method = Method::DELETE;
 
 	public function resolveEndpoint(): string
 	{
-		return "/api/v1/chats/{$this->id}";
+		return "/api/v1/thread-messages/{$this->id}";
 	}
 
 	/**
-	 * @param string $id The ID of the chat.
+	 * @param string $id The ID of the thread message.
 	 */
 	public function __construct(
 		protected string $id,

@@ -4,7 +4,6 @@ namespace Splicewire\Client;
 
 use Saloon\Http\Connector;
 use Splicewire\Client\Resource\Auth;
-use Splicewire\Client\Resource\Chat;
 use Splicewire\Client\Resource\Compositions;
 use Splicewire\Client\Resource\Embeddings;
 use Splicewire\Client\Resource\Fragments;
@@ -17,6 +16,7 @@ use Splicewire\Client\Resource\Silos;
 use Splicewire\Client\Resource\Studio;
 use Splicewire\Client\Resource\Tags;
 use Splicewire\Client\Resource\TenantBroker;
+use Splicewire\Client\Resource\Thread;
 
 /**
  * splicewire
@@ -33,9 +33,9 @@ class GeneratedConnector extends Connector
 		return new Auth($this);
 	}
 
-	public function chat(): Chat
+	public function thread(): Thread
 	{
-		return new Chat($this);
+		return new Thread($this);
 	}
 
 	public function studio(): Studio
