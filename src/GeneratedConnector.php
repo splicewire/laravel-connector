@@ -9,8 +9,6 @@ use Splicewire\Client\Resource\Embeddings;
 use Splicewire\Client\Resource\Fragments;
 use Splicewire\Client\Resource\Media;
 use Splicewire\Client\Resource\Models;
-use Splicewire\Client\Resource\ReSearch;
-use Splicewire\Client\Resource\ReSearchUrlBatches;
 use Splicewire\Client\Resource\Schemas;
 use Splicewire\Client\Resource\Silos;
 use Splicewire\Client\Resource\Studio;
@@ -71,16 +69,6 @@ class GeneratedConnector extends Connector
 	public function models(): Models
 	{
 		return new Models($this);
-	}
-
-	public function reSearch(): ReSearch
-	{
-		return new ReSearch($this);
-	}
-
-	public function reSearchUrlBatches(): ReSearchUrlBatches
-	{
-		return new ReSearchUrlBatches($this);
 	}
 
 	public function silos(): Silos

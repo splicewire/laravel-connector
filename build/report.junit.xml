@@ -1,9 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testsuites>
-  <testsuite name="/Users/stephen/Workspaces/app.splicewire.com/splicewire-sync/packages/rushing/splicewire-client/phpunit.xml.dist" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.005479">
-    <testsuite name="Splicewire Test Suite" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.005479">
-      <testsuite name="Tests\ConnectionTest" file="tests/ConnectionTest.php" tests="1" assertions="2" errors="0" failures="0" skipped="0" time="0.005479">
-        <testcase name="SplicewireConnector can get auth token" file="tests/ConnectionTest.php::SplicewireConnector can get auth token" class="Tests\ConnectionTest" classname="Tests.ConnectionTest" assertions="2" time="0.005479"/>
+  <testsuite name="/Users/stephen/Workspaces/laravel/packages/rushing/splicewire-client/phpunit.xml.dist" tests="22" assertions="53" errors="5" failures="0" skipped="1" time="0.076620">
+    <testsuite name="Splicewire Test Suite" tests="22" assertions="53" errors="5" failures="0" skipped="1" time="0.076620">
+      <testsuite name="Tests\AntennaSeamTest" file="tests/AntennaSeamTest.php" tests="9" assertions="24" errors="2" failures="0" skipped="0" time="0.011589">
+        <testcase name="structured export tolerates an empty/garbage payload" file="tests/AntennaSeamTest.php::structured export tolerates an empty/garbage payload" class="Tests\AntennaSeamTest" classname="Tests.AntennaSeamTest" assertions="0" time="0.006254">
+          <error type="Error">structured export tolerates an empty/garbage payloadError: Class "Rushing\CompositionSpineData\Io\StructuredExport" not found
+at tests/AntennaSeamTest.php:99</error>
+        </testcase>
+        <testcase name="webhook verify is constant-time and rejects mismatches" file="tests/AntennaSeamTest.php::webhook verify is constant-time and rejects mismatches" class="Tests\AntennaSeamTest" classname="Tests.AntennaSeamTest" assertions="5" time="0.003254"/>
+        <testcase name="export result pairs raw body with content type" file="tests/AntennaSeamTest.php::export result pairs raw body with content type" class="Tests\AntennaSeamTest" classname="Tests.AntennaSeamTest" assertions="2" time="0.000489"/>
+        <testcase name="grounding query parses {type, ...} and exposes selectors" file="tests/AntennaSeamTest.php::grounding query parses {type, ...} and exposes selectors" class="Tests\AntennaSeamTest" classname="Tests.AntennaSeamTest" assertions="4" time="0.000364"/>
+        <testcase name="publish notification parses id, status and deliverable" file="tests/AntennaSeamTest.php::publish notification parses id, status and deliverable" class="Tests\AntennaSeamTest" classname="Tests.AntennaSeamTest" assertions="5" time="0.000239"/>
+        <testcase name="grounding query defaults type when absent" file="tests/AntennaSeamTest.php::grounding query defaults type when absent" class="Tests\AntennaSeamTest" classname="Tests.AntennaSeamTest" assertions="1" time="0.000094"/>
+        <testcase name="grounding snapshot builds the grouped response shape" file="tests/AntennaSeamTest.php::grounding snapshot builds the grouped response shape" class="Tests\AntennaSeamTest" classname="Tests.AntennaSeamTest" assertions="2" time="0.000316"/>
+        <testcase name="structured export decodes the filled schema and normalizes nodes" file="tests/AntennaSeamTest.php::structured export decodes the filled schema and normalizes nodes" class="Tests\AntennaSeamTest" classname="Tests.AntennaSeamTest" assertions="0" time="0.000380">
+          <error type="Error">structured export decodes the filled schema and normalizes nodesError: Class "Rushing\CompositionSpineData\Io\StructuredExport" not found
+at tests/AntennaSeamTest.php:81</error>
+        </testcase>
+        <testcase name="composition DTO unwraps fields and status helpers" file="tests/AntennaSeamTest.php::composition DTO unwraps fields and status helpers" class="Tests\AntennaSeamTest" classname="Tests.AntennaSeamTest" assertions="5" time="0.000201"/>
+      </testsuite>
+      <testsuite name="Tests\GenerationCostTest" file="tests/GenerationCostTest.php" tests="3" assertions="5" errors="1" failures="0" skipped="0" time="0.033727">
+        <testcase name="the Composition DTO surfaces the generation cost-of-goods from the generate response" file="tests/GenerationCostTest.php::the Composition DTO surfaces the generation cost-of-goods from the generate response" class="Tests\GenerationCostTest" classname="Tests.GenerationCostTest" assertions="3" time="0.033037"/>
+        <testcase name="cost fields default safely when the server reports no cost" file="tests/GenerationCostTest.php::cost fields default safely when the server reports no cost" class="Tests\GenerationCostTest" classname="Tests.GenerationCostTest" assertions="2" time="0.000278"/>
+        <testcase name="the StructuredExport DTO surfaces cost alongside the filled nodes" file="tests/GenerationCostTest.php::the StructuredExport DTO surfaces cost alongside the filled nodes" class="Tests\GenerationCostTest" classname="Tests.GenerationCostTest" assertions="0" time="0.000412">
+          <error type="Error">the StructuredExport DTO surfaces cost alongside the filled nodesError: Class "Rushing\CompositionSpineData\Io\StructuredExport" not found
+at tests/GenerationCostTest.php:31</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\SchemaAndTreeTest" file="tests/SchemaAndTreeTest.php" tests="6" assertions="10" errors="2" failures="0" skipped="0" time="0.013603">
+        <testcase name="schemas()-&gt;latest returns a typed descriptor from the registry" file="tests/SchemaAndTreeTest.php::schemas()-&gt;latest returns a typed descriptor from the registry" class="Tests\SchemaAndTreeTest" classname="Tests.SchemaAndTreeTest" assertions="4" time="0.008110"/>
+        <testcase name="schemas()-&gt;get returns a single schema by absolute id" file="tests/SchemaAndTreeTest.php::schemas()-&gt;get returns a single schema by absolute id" class="Tests\SchemaAndTreeTest" classname="Tests.SchemaAndTreeTest" assertions="3" time="0.000867"/>
+        <testcase name="schemas()-&gt;versions returns the ascending version integers" file="tests/SchemaAndTreeTest.php::schemas()-&gt;versions returns the ascending version integers" class="Tests\SchemaAndTreeTest" classname="Tests.SchemaAndTreeTest" assertions="1" time="0.000443"/>
+        <testcase name="schemas()-&gt;store registers a versioned schema and returns the $id" file="tests/SchemaAndTreeTest.php::schemas()-&gt;store registers a versioned schema and returns the $id" class="Tests\SchemaAndTreeTest" classname="Tests.SchemaAndTreeTest" assertions="2" time="0.000447"/>
+        <testcase name="tree() yields a flat forest for a depth-1 export and tolerates missing paths" file="tests/SchemaAndTreeTest.php::tree() yields a flat forest for a depth-1 export and tolerates missing paths" class="Tests\SchemaAndTreeTest" classname="Tests.SchemaAndTreeTest" assertions="0" time="0.001839">
+          <error type="Error">tree() yields a flat forest for a depth-1 export and tolerates missing pathsError: Class "Rushing\CompositionSpineData\Io\StructuredExport" not found
+at tests/SchemaAndTreeTest.php:42</error>
+        </testcase>
+        <testcase name="tree() reconstructs a multi-level grid from node paths" file="tests/SchemaAndTreeTest.php::tree() reconstructs a multi-level grid from node paths" class="Tests\SchemaAndTreeTest" classname="Tests.SchemaAndTreeTest" assertions="0" time="0.001896">
+          <error type="Error">tree() reconstructs a multi-level grid from node pathsError: Class "Rushing\CompositionSpineData\Io\StructuredExport" not found
+at tests/SchemaAndTreeTest.php:16</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\ConnectionTest" file="tests/ConnectionTest.php" tests="1" assertions="0" errors="0" failures="0" skipped="1" time="0.009732">
+        <testcase name="SplicewireConnector can get auth token" file="tests/ConnectionTest.php::SplicewireConnector can get auth token" class="Tests\ConnectionTest" classname="Tests.ConnectionTest" assertions="0" time="0.009732">
+          <skipped/>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\TenantBrokerTest" file="tests/TenantBrokerTest.php" tests="3" assertions="14" errors="0" failures="0" skipped="0" time="0.007969">
+        <testcase name="tenants()-&gt;listChildren returns the brokered children as typed records" file="tests/TenantBrokerTest.php::tenants()-&gt;listChildren returns the brokered children as typed records" class="Tests\TenantBrokerTest" classname="Tests.TenantBrokerTest" assertions="5" time="0.006965"/>
+        <testcase name="tenants()-&gt;create provisions a brokered child and returns a typed 202 record" file="tests/TenantBrokerTest.php::tenants()-&gt;create provisions a brokered child and returns a typed 202 record" class="Tests\TenantBrokerTest" classname="Tests.TenantBrokerTest" assertions="7" time="0.000662"/>
+        <testcase name="tenants()-&gt;show reports a brokered child current status" file="tests/TenantBrokerTest.php::tenants()-&gt;show reports a brokered child current status" class="Tests\TenantBrokerTest" classname="Tests.TenantBrokerTest" assertions="2" time="0.000342"/>
       </testsuite>
     </testsuite>
   </testsuite>
