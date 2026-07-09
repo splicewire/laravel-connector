@@ -7,6 +7,7 @@ use Splicewire\Client\Resource\Auth;
 use Splicewire\Client\Resource\Compositions;
 use Splicewire\Client\Resource\Embeddings;
 use Splicewire\Client\Resource\Fragments;
+use Splicewire\Client\Resource\Intake;
 use Splicewire\Client\Resource\Media;
 use Splicewire\Client\Resource\Models;
 use Splicewire\Client\Resource\Schemas;
@@ -84,5 +85,10 @@ class GeneratedConnector extends Connector
 	public function tenants(): TenantBroker
 	{
 		return new TenantBroker($this);
+	}
+
+	public function intake(): Intake
+	{
+		return new Intake($this);
 	}
 }
