@@ -32,11 +32,13 @@ class Tenant
         return new self(
             id: (string) ($data['id'] ?? ''),
             slug: (string) ($data['slug'] ?? ($data['id'] ?? '')),
-            status: isset($data['provisioning_status'])
-                ? (string) $data['provisioning_status']
+            status: isset($data['provisioningStatus'])
+                ? (string) $data['provisioningStatus']
                 : (isset($data['status']) ? (string) $data['status'] : null),
-            parentTenantId: isset($data['parent_tenant_id']) ? (string) $data['parent_tenant_id'] : null,
-            host: isset($data['host']) ? (string) $data['host'] : null,
+            parentTenantId: isset($data['parentTenantId']) ? (string) $data['parentTenantId'] : null,
+            host: isset($data['primaryHost'])
+                ? (string) $data['primaryHost']
+                : (isset($data['host']) ? (string) $data['host'] : null),
             attributes: $data,
         );
     }

@@ -24,8 +24,8 @@ test('tenants()->create provisions a brokered child and returns a typed 202 reco
             'data' => [
                 'id' => 'acme-shop',
                 'slug' => 'acme-shop',
-                'provisioning_status' => 'pending',
-                'parent_tenant_id' => 'acme',
+                'provisioningStatus' => 'pending',
+                'parentTenantId' => 'acme',
             ],
         ], 202),
     ]);
@@ -51,7 +51,7 @@ test('tenants()->create provisions a brokered child and returns a typed 202 reco
 test('tenants()->show reports a brokered child current status', function () {
     $connector = brokerConnector([
         ShowTenant::class => MockResponse::make([
-            'data' => ['id' => 'acme-shop', 'slug' => 'acme-shop', 'provisioning_status' => 'active'],
+            'data' => ['id' => 'acme-shop', 'slug' => 'acme-shop', 'provisioningStatus' => 'active'],
         ], 200),
     ]);
 
@@ -65,8 +65,8 @@ test('tenants()->listChildren returns the brokered children as typed records', f
     $connector = brokerConnector([
         ListChildTenants::class => MockResponse::make([
             'data' => [
-                ['id' => 'acme-shop', 'slug' => 'acme-shop', 'parent_tenant_id' => 'acme', 'provisioning_status' => 'active'],
-                ['id' => 'acme-cafe', 'slug' => 'acme-cafe', 'parent_tenant_id' => 'acme', 'provisioning_status' => 'pending'],
+                ['id' => 'acme-shop', 'slug' => 'acme-shop', 'parentTenantId' => 'acme', 'provisioningStatus' => 'active'],
+                ['id' => 'acme-cafe', 'slug' => 'acme-cafe', 'parentTenantId' => 'acme', 'provisioningStatus' => 'pending'],
             ],
         ], 200),
     ]);
@@ -80,4 +80,33 @@ test('tenants()->listChildren returns the brokered children as typed records', f
 
     $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof ListChildTenants
         && $request->resolveEndpoint() === '/api/admin/tenants/acme/children');
+});
+
+test('a full server-shaped tenant envelope deserializes into an active typed record', function () {
+    // Mirrors the real `TenantData` output (camelCase, `output => null` in the platform's
+    // config/data.php): `provisioningStatus`, `parentTenantId`, `primaryHost`. The platform's
+    // own contract test guards that the live response keeps these keys, so this stays honest.
+    $connector = brokerConnector([
+        ShowTenant::class => MockResponse::make([
+            'data' => [
+                'id' => 'acme-shop',
+                'slug' => 'acme-shop',
+                'name' => 'Acme Shop',
+                'provisioningStatus' => 'active',
+                'parentTenantId' => 'acme',
+                'ownerEmail' => null,
+                'primaryHost' => 'acme-shop.app.splicewire.test',
+                'isSuspended' => false,
+                'isBusy' => false,
+                'entitlements' => [],
+                'domains' => [],
+            ],
+        ], 200),
+    ]);
+
+    $tenant = $connector->tenants()->show('acme-shop');
+
+    expect($tenant->isActive())->toBeTrue()
+        ->and($tenant->parentTenantId)->toBe('acme')
+        ->and($tenant->host)->toBe('acme-shop.app.splicewire.test');
 });
