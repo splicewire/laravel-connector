@@ -5,6 +5,7 @@ namespace Splicewire\Client;
 use Saloon\Http\Connector;
 use Splicewire\Client\Resource\Auth;
 use Splicewire\Client\Resource\Compositions;
+use Splicewire\Client\Resource\ContextScopes;
 use Splicewire\Client\Resource\Embeddings;
 use Splicewire\Client\Resource\Fragments;
 use Splicewire\Client\Resource\Intake;
@@ -75,6 +76,11 @@ class GeneratedConnector extends Connector
 	public function silos(): Silos
 	{
 		return new Silos($this);
+	}
+
+	public function contextScopes(): ContextScopes
+	{
+		return new ContextScopes($this);
 	}
 
 	public function tags(): Tags

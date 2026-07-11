@@ -15,7 +15,12 @@ use Saloon\Traits\Body\HasJsonBody;
  * (ADR-0041 / ADR-0039 Rung 3) that overrides the profile's static grammar for this run, generating
  * profile-blind into structured data (`export?format=structured`). `fact_policy` selects how the model
  * may source facts for prose: "strict" (default, write only from the grounding snapshot) or "editorial"
- * (draw on own subject knowledge for prose while commercial slots stay grounded + host-rehydrated).
+* (draw on own subject knowledge for prose while commercial slots stay grounded + host-rehydrated).
+ *
+ * Grounding can also come from the platform's OWN corpus instead of an inline `grounding` push:
+ * `context_scope_id` names a saved ContextScope (reusable), and `grounding_ref`
+ * ({silos?, tags?, query?, limit?}) selects Fragments ad-hoc for a one-off run. Platform precedence,
+ * highest to lowest: `context_scope_id` › `grounding_webhook` › `grounding_ref` › inline `grounding`.
  */
 class GenerateComposition extends Request implements HasBody
 {
@@ -25,7 +30,7 @@ class GenerateComposition extends Request implements HasBody
 
     /**
      * @param  string  $ideaId  The Idea to promote.
-     * @param  array{brief_id?: string, context_scope_id?: string, provider?: string, model?: string, pause?: bool, publish?: bool, grounding?: array<string, mixed>, schema?: array<string, mixed>, fact_policy?: string}  $options
+     * @param  array{brief_id?: string, context_scope_id?: string, grounding_ref?: array{silos?: array<int, string>, tags?: array<int, string>, query?: string, limit?: int}, provider?: string, model?: string, pause?: bool, publish?: bool, grounding?: array<string, mixed>, schema?: array<string, mixed>, fact_policy?: string}  $options
      */
     public function __construct(
         protected string $ideaId,

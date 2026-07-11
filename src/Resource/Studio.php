@@ -27,7 +27,7 @@ class Studio extends Resource
 	}
 
 	/**
-	 * @param array{brief_id?: string, context_scope_id?: string, provider?: string, model?: string, pause?: bool, publish?: bool} $options
+	 * @param array{brief_id?: string, context_scope_id?: string, grounding_ref?: array{silos?: array<int, string>, tags?: array<int, string>, query?: string, limit?: int}, provider?: string, model?: string, pause?: bool, publish?: bool} $options
 	 */
 	public function generateComposition(string $ideaId, array $options = []): Response
 	{
