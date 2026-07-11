@@ -20,6 +20,8 @@ class Composition
      * @param  array<string, mixed>  $attributes  the raw `data` record.
      * @param  float|null  $costUsd  this generation's LLM cost-of-goods in USD (issue 06).
      * @param  array<string, float>  $costByMeter  cost-of-goods broken down per Meter.
+     * @param  string|null  $renderStatus  whole-composition render lifecycle: pending|completed|failed; null when never rendered.
+     * @param  array<string, mixed>|null  $render  render detail: `{artifact: {target_url}, stems, mixed_stems, completed_at}` on success, `{error, detail, failed_at}` on failure.
      */
     public function __construct(
         public string $id,
@@ -29,6 +31,8 @@ class Composition
         public array $attributes = [],
         public ?float $costUsd = null,
         public array $costByMeter = [],
+        public ?string $renderStatus = null,
+        public ?array $render = null,
     ) {
     }
 
@@ -49,6 +53,9 @@ class Composition
                 : (isset($data['costUsd']) ? (float) $data['costUsd'] : null),
             costByMeter: is_array($data['cost_by_meter'] ?? null) ? $data['cost_by_meter']
                 : (is_array($data['costByMeter'] ?? null) ? $data['costByMeter'] : []),
+            renderStatus: isset($data['renderStatus']) ? (string) $data['renderStatus']
+                : (isset($data['render_status']) ? (string) $data['render_status'] : null),
+            render: is_array($data['render'] ?? null) ? $data['render'] : null,
         );
     }
 

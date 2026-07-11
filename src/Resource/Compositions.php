@@ -6,9 +6,12 @@ use Saloon\Http\Response;
 use Rushing\CompositionSpineData\Io\StructuredExport;
 use Splicewire\Client\Data\Composition;
 use Splicewire\Client\Data\ExportResult;
+use Splicewire\Client\Requests\Compositions\CreateComposition;
 use Splicewire\Client\Requests\Compositions\ExportComposition;
 use Splicewire\Client\Requests\Compositions\GetComposition;
 use Splicewire\Client\Requests\Compositions\PublishComposition;
+use Splicewire\Client\Requests\Compositions\TriggerRender;
+use Splicewire\Client\Requests\Compositions\UpdateComposition;
 use Splicewire\Client\Resource;
 
 class Compositions extends Resource
@@ -24,6 +27,75 @@ class Compositions extends Resource
 	public function get(string $id): Composition
 	{
 		return Composition::fromResponse($this->getComposition($id));
+	}
+
+	/**
+	 * Create a Composition — `{profile, title, status?, slots?, metadata?, order?,
+	 * cells?}`; inline cells ride the profile's intake composer (typed through the
+	 * host Kind registry, upserted by canonical cell_key).
+	 *
+	 * @param array<string, mixed> $payload
+	 */
+	public function createComposition(array $payload): Response
+	{
+		return $this->connector->send(new CreateComposition($payload));
+	}
+
+	/**
+	 * Typed create over the `{data: {...}}` envelope.
+	 *
+	 * @param array<string, mixed> $payload
+	 */
+	public function create(array $payload): Composition
+	{
+		return Composition::fromResponse($this->createComposition($payload));
+	}
+
+	/**
+	 * Update a Composition over the same profile-blind body as create.
+	 *
+	 * @param array<string, mixed> $payload
+	 */
+	public function updateComposition(string $id, array $payload): Response
+	{
+		return $this->connector->send(new UpdateComposition($id, $payload));
+	}
+
+	/**
+	 * Typed update over the `{data: {...}}` envelope.
+	 *
+	 * @param array<string, mixed> $payload
+	 */
+	public function update(string $id, array $payload): Composition
+	{
+		return Composition::fromResponse($this->updateComposition($id, $payload));
+	}
+
+	/**
+	 * Trigger the whole-composition generative render (async).
+	 */
+	public function triggerRenderComposition(string $id): Response
+	{
+		return $this->connector->send(new TriggerRender($id));
+	}
+
+	/**
+	 * Typed render trigger — returns immediately with `renderStatus: "pending"`;
+	 * poll {@see render()} (or ride the webhook sync-down) for the terminal state.
+	 */
+	public function triggerRender(string $id): Composition
+	{
+		return Composition::fromResponse($this->triggerRenderComposition($id));
+	}
+
+	/**
+	 * Read the render state/result — the same composition read as {@see get()};
+	 * the caller reads `renderStatus` (pending|completed|failed) and `render`
+	 * (artifact + stems on success, error detail on failure) off the DTO.
+	 */
+	public function render(string $id): Composition
+	{
+		return $this->get($id);
 	}
 
 	public function publishComposition(string $id, string $format = 'html'): Response
