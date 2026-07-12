@@ -1,5 +1,5 @@
 {
-    "name": "rushing/splicewire-client",
+    "name": "splicewire/client",
     "description": "API Client for Splicewire",
     "autoload": {
         "psr-4": {
@@ -24,7 +24,7 @@
     "require": {
         "illuminate/cache": "^10.0|^11.21|^12.0|^13.0",
         "nesbot/carbon": "^2.72|^3.8",
-        "rushing/laravel-composition-spine-data": "*",
+        "splicewire/laravel-composition-spine-data": "*",
         "saloonphp/saloon": "^3.0",
         "saloonphp/cache-plugin": ">=2",
         "saloonphp/rate-limit-plugin": ">=2"
@@ -32,7 +32,7 @@
     "repositories": [
         {
             "type": "git",
-            "url": "https://github.com/stephenr85/laravel-composition-spine-data.git"
+            "url": "https://github.com/splicewire/laravel-composition-spine-data.git"
         },
         {
             "type": "git",
