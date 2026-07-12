@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "778baa6abf1e90f7bc0112eb4ff82840",
+    "content-hash": "ceeae7408a812bc7fa26918a7139d8fc",
     "packages": [
         {
             "name": "carbonphp/carbon-doctrine-types",
@@ -2366,79 +2366,11 @@
             "time": "2019-03-08T08:55:37+00:00"
         },
         {
-            "name": "rushing/laravel-data-schemas",
-            "version": "v1.1.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/stephenr85/laravel-data-schemas.git",
-                "reference": "dc5f4647d3ee12a7b1de11e3161e130977c141a9"
-            },
-            "require": {
-                "illuminate/console": "^11.0|^12.0|^13.0",
-                "illuminate/support": "^11.0|^12.0|^13.0",
-                "opis/json-schema": "^2.3",
-                "php": "^8.2",
-                "rushing/laravel-popcorn": "dev-main",
-                "spatie/laravel-data": "^4.0|^5.0",
-                "symfony/finder": "^6.0|^7.0|^8.0"
-            },
-            "require-dev": {
-                "laravel/pint": "^1.0",
-                "orchestra/testbench": "^9.0|^10.0|^11.0",
-                "phpunit/phpunit": "^11.0|^12.0"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Rushing\\LaravelDataSchemas\\LaravelDataSchemasServiceProvider"
-                    ]
-                },
-                "branch-alias": {
-                    "dev-main": "1.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Rushing\\LaravelDataSchemas\\": "src/"
-                }
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "Rushing\\LaravelDataSchemas\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "pint": [
-                    "@php -d memory_limit=512M vendor/bin/pint"
-                ]
-            },
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Stephen Rushing",
-                    "email": "stephen@rushing.dev"
-                }
-            ],
-            "description": "Generate JSON Schemas from Laravel Data objects with validation attributes",
-            "keywords": [
-                "json-schema",
-                "laravel",
-                "laravel-data",
-                "schema-generation",
-                "spatie",
-                "validation"
-            ],
-            "time": "2026-07-10T05:58:14+00:00"
-        },
-        {
             "name": "rushing/laravel-popcorn",
             "version": "dev-main",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/stephenr85/laravel-popcorn.git",
+            "dist": {
+                "type": "path",
+                "url": "../../rushing/laravel-popcorn",
                 "reference": "0fb8d57e21faddc432c0036ab7f493e59c354c0f"
             },
             "require": {
@@ -2451,7 +2383,6 @@
                 "orchestra/testbench": "^9.0",
                 "pestphp/pest": "^3.0"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -2493,7 +2424,10 @@
                 "registry",
                 "strategy"
             ],
-            "time": "2026-07-07T16:27:04+00:00"
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "saloonphp/cache-plugin",
@@ -2676,6 +2610,77 @@
                 }
             ],
             "time": "2026-03-02T22:04:13+00:00"
+        },
+        {
+            "name": "schemastud/laravel-data-schemas",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../../schemastud/laravel-data-schemas",
+                "reference": "04962eabbf6ff90435ce5ae4fd84561d0471fc79"
+            },
+            "require": {
+                "illuminate/console": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "opis/json-schema": "^2.3",
+                "php": "^8.2",
+                "rushing/laravel-popcorn": "dev-main",
+                "spatie/laravel-data": "^4.0|^5.0",
+                "symfony/finder": "^6.0|^7.0|^8.0"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.0",
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Schemastud\\DataSchemas\\LaravelDataSchemasServiceProvider"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Schemastud\\DataSchemas\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Schemastud\\DataSchemas\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "pint": [
+                    "@php -d memory_limit=512M vendor/bin/pint"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Stephen Rushing",
+                    "email": "stephen@rushing.dev"
+                }
+            ],
+            "description": "Generate JSON Schemas from Laravel Data objects with validation attributes",
+            "keywords": [
+                "json-schema",
+                "laravel",
+                "laravel-data",
+                "schema-generation",
+                "spatie",
+                "validation"
+            ],
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "spatie/laravel-data",
@@ -2904,15 +2909,15 @@
         {
             "name": "splicewire/laravel-composition-spine-data",
             "version": "dev-main",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/splicewire/laravel-composition-spine-data.git",
-                "reference": "26fcda2217a2895445be473a189ce6b6a56340de"
+            "dist": {
+                "type": "path",
+                "url": "../laravel-composition-spine-data",
+                "reference": "120a81cbc176ed390bb7deb083b87df55be874be"
             },
             "require": {
                 "illuminate/support": "^11.0|^12.0|^13.0",
                 "php": "^8.2",
-                "rushing/laravel-data-schemas": "*",
+                "schemastud/laravel-data-schemas": "*",
                 "spatie/laravel-data": "^4.0|^5.0"
             },
             "require-dev": {
@@ -2921,12 +2926,11 @@
                 "pestphp/pest": "^3.0",
                 "wikimedia/composer-merge-plugin": "^2.1"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
                     "providers": [
-                        "Rushing\\CompositionSpineData\\CompositionSpineDataServiceProvider"
+                        "Splicewire\\CompositionSpineData\\CompositionSpineDataServiceProvider"
                     ]
                 },
                 "branch-alias": {
@@ -2940,12 +2944,12 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Rushing\\CompositionSpineData\\": "src/"
+                    "Splicewire\\CompositionSpineData\\": "src/"
                 }
             },
             "autoload-dev": {
                 "psr-4": {
-                    "Rushing\\CompositionSpineData\\Tests\\": "tests/"
+                    "Splicewire\\CompositionSpineData\\Tests\\": "tests/"
                 }
             },
             "scripts": {
@@ -2960,7 +2964,10 @@
                 "proprietary"
             ],
             "description": "The composition spine's shared Data/DTO + schema authoring vocabulary: generation attributes, the data-schemas projection strategy, the angle layer, the BeatGrammar projector, and the structured-export I/O DTOs with 1:1 hydration. The heavy composition engine stays private; this is the surface satellites and the client share without it.",
-            "time": "2026-07-12T05:21:44+00:00"
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "symfony/clock",
