@@ -51,17 +51,24 @@
             "providers": [
                 "Splicewire\\Client\\PackageServiceProvider"
             ]
+        },
+        "merge-plugin": {
+            "include": [
+                "composer.local.json"
+            ]
         }
     },
     "require-dev": {
         "laravel/pint": "^1.0",
         "pestphp/pest": "^2.35.1",
-        "vlucas/phpdotenv": "^5.6.1"
+        "vlucas/phpdotenv": "^5.6.1",
+        "wikimedia/composer-merge-plugin": "^2.1"
     },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
-            "pestphp/pest-plugin": true
+            "pestphp/pest-plugin": true,
+            "wikimedia/composer-merge-plugin": true
         }
     },
     "minimum-stability": "dev",
