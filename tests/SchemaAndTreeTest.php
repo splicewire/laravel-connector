@@ -3,8 +3,8 @@
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Splicewire\Client\Data\SchemaDescriptor;
-use Rushing\CompositionSpineData\Io\StructuredExport;
-use Rushing\CompositionSpineData\Io\StructuredNode;
+use Splicewire\CompositionSpineData\Io\StructuredExport;
+use Splicewire\CompositionSpineData\Io\StructuredNode;
 use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\Schemas\GetSchema;
 use Splicewire\Client\Requests\Schemas\LatestSchema;

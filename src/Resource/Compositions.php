@@ -3,7 +3,7 @@
 namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
-use Rushing\CompositionSpineData\Io\StructuredExport;
+use Splicewire\CompositionSpineData\Io\StructuredExport;
 use Splicewire\Client\Data\Composition;
 use Splicewire\Client\Data\ExportResult;
 use Splicewire\Client\Requests\Compositions\CreateComposition;
