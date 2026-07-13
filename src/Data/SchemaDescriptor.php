@@ -16,40 +16,39 @@ use Saloon\Http\Response;
  */
 class SchemaDescriptor
 {
-	/**
-	 * @param  array<string, mixed>  $document  the frozen JSON Schema artifact.
-	 */
-	public function __construct(
-		public string $id,
-		public ?int $version,
-		public array $document,
-	) {
-	}
+    /**
+     * @param  array<string, mixed>  $document  the frozen JSON Schema artifact.
+     */
+    public function __construct(
+        public string $id,
+        public ?int $version,
+        public array $document,
+    ) {}
 
-	/**
-	 * @param  array<string, mixed>  $data  the unwrapped `data` record.
-	 */
-	public static function fromArray(array $data): self
-	{
-		// `latest` wraps as {$id, version, schema}; `show` returns the bare schema doc.
-		$document = is_array($data['schema'] ?? null) ? $data['schema'] : $data;
-		$id = $data['$id'] ?? ($document['$id'] ?? '');
-		$version = $data['version'] ?? null;
+    /**
+     * @param  array<string, mixed>  $data  the unwrapped `data` record.
+     */
+    public static function fromArray(array $data): self
+    {
+        // `latest` wraps as {$id, version, schema}; `show` returns the bare schema doc.
+        $document = is_array($data['schema'] ?? null) ? $data['schema'] : $data;
+        $id = $data['$id'] ?? ($document['$id'] ?? '');
+        $version = $data['version'] ?? null;
 
-		return new self(
-			id: (string) $id,
-			version: $version === null ? null : (int) $version,
-			document: is_array($document) ? $document : [],
-		);
-	}
+        return new self(
+            id: (string) $id,
+            version: $version === null ? null : (int) $version,
+            document: is_array($document) ? $document : [],
+        );
+    }
 
-	/**
-	 * Build from a Saloon response, unwrapping the `{data: {...}}` envelope.
-	 */
-	public static function fromResponse(Response $response): self
-	{
-		$data = $response->json('data');
+    /**
+     * Build from a Saloon response, unwrapping the `{data: {...}}` envelope.
+     */
+    public static function fromResponse(Response $response): self
+    {
+        $data = $response->json('data');
 
-		return self::fromArray(is_array($data) ? $data : []);
-	}
+        return self::fromArray(is_array($data) ? $data : []);
+    }
 }

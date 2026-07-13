@@ -20,8 +20,7 @@ class PublishNotification
         public ?string $contentType = null,
         public ?string $body = null,
         public array $attributes = [],
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array<string, mixed>  $payload

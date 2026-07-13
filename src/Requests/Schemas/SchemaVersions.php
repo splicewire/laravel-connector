@@ -11,15 +11,14 @@ use Saloon\Http\Request;
  */
 class SchemaVersions extends Request
 {
-	protected Method $method = Method::GET;
+    protected Method $method = Method::GET;
 
-	public function __construct(
-		protected string $stem,
-	) {
-	}
+    public function __construct(
+        protected string $stem,
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return '/api/v1/schema-registry/'.ltrim($this->stem, '/').'/versions';
-	}
+    public function resolveEndpoint(): string
+    {
+        return '/api/v1/schema-registry/'.ltrim($this->stem, '/').'/versions';
+    }
 }

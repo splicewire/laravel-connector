@@ -24,83 +24,83 @@ use Splicewire\Client\Resource\Thread;
  */
 class GeneratedConnector extends Connector
 {
-	public function resolveBaseUrl(): string
-	{
-		return 'https://app.splicewire.test';
-	}
+    public function resolveBaseUrl(): string
+    {
+        return 'https://app.splicewire.test';
+    }
 
-	public function auth(): Auth
-	{
-		return new Auth($this);
-	}
+    public function auth(): Auth
+    {
+        return new Auth($this);
+    }
 
-	public function thread(): Thread
-	{
-		return new Thread($this);
-	}
+    public function thread(): Thread
+    {
+        return new Thread($this);
+    }
 
-	public function studio(): Studio
-	{
-		return new Studio($this);
-	}
+    public function studio(): Studio
+    {
+        return new Studio($this);
+    }
 
-	public function compositions(): Compositions
-	{
-		return new Compositions($this);
-	}
+    public function compositions(): Compositions
+    {
+        return new Compositions($this);
+    }
 
-	public function schemas(): Schemas
-	{
-		return new Schemas($this);
-	}
+    public function schemas(): Schemas
+    {
+        return new Schemas($this);
+    }
 
-	public function embeddings(): Embeddings
-	{
-		return new Embeddings($this);
-	}
+    public function embeddings(): Embeddings
+    {
+        return new Embeddings($this);
+    }
 
-	public function fragments(): Fragments
-	{
-		return new Fragments($this);
-	}
+    public function fragments(): Fragments
+    {
+        return new Fragments($this);
+    }
 
-	public function media(): Media
-	{
-		return new Media($this);
-	}
+    public function media(): Media
+    {
+        return new Media($this);
+    }
 
-	public function models(): Models
-	{
-		return new Models($this);
-	}
+    public function models(): Models
+    {
+        return new Models($this);
+    }
 
-	public function silos(): Silos
-	{
-		return new Silos($this);
-	}
+    public function silos(): Silos
+    {
+        return new Silos($this);
+    }
 
-	public function contextScopes(): ContextScopes
-	{
-		return new ContextScopes($this);
-	}
+    public function contextScopes(): ContextScopes
+    {
+        return new ContextScopes($this);
+    }
 
-	public function tags(): Tags
-	{
-		return new Tags($this);
-	}
+    public function tags(): Tags
+    {
+        return new Tags($this);
+    }
 
-	public function tenants(): TenantBroker
-	{
-		return new TenantBroker($this);
-	}
+    public function tenants(): TenantBroker
+    {
+        return new TenantBroker($this);
+    }
 
-	public function intake(): Intake
-	{
-		return new Intake($this);
-	}
+    public function intake(): Intake
+    {
+        return new Intake($this);
+    }
 
-	public function grounding(): Grounding
-	{
-		return new Grounding($this);
-	}
+    public function grounding(): Grounding
+    {
+        return new Grounding($this);
+    }
 }

@@ -14,18 +14,17 @@ use Saloon\Http\Request;
  */
 class TriggerRender extends Request
 {
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	/**
-	 * @param string $id The Composition id.
-	 */
-	public function __construct(
-		protected string $id,
-	) {
-	}
+    /**
+     * @param  string  $id  The Composition id.
+     */
+    public function __construct(
+        protected string $id,
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/compositions/{$this->id}/render";
-	}
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/compositions/{$this->id}/render";
+    }
 }

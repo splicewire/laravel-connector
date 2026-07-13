@@ -10,18 +10,17 @@ use Saloon\Http\Request;
  */
 class DeleteThreadMessage extends Request
 {
-	protected Method $method = Method::DELETE;
+    protected Method $method = Method::DELETE;
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/thread-messages/{$this->id}";
-	}
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/thread-messages/{$this->id}";
+    }
 
-	/**
-	 * @param string $id The ID of the thread message.
-	 */
-	public function __construct(
-		protected string $id,
-	) {
-	}
+    /**
+     * @param  string  $id  The ID of the thread message.
+     */
+    public function __construct(
+        protected string $id,
+    ) {}
 }

@@ -1,16 +1,19 @@
 <?php
+
 namespace Splicewire\Client;
 
 // use Saloon\Http\Connector;
 
 use Carbon\Carbon;
-use Illuminate\Cache\CacheManager;
 use Illuminate\Contracts\Cache\Repository;
+use Saloon\Http\Faking\MockClient;
+use Saloon\Http\Request;
+use Saloon\Http\Response;
+use Saloon\RateLimitPlugin\Contracts\RateLimitStore;
 use Saloon\RateLimitPlugin\Limit;
+use Saloon\RateLimitPlugin\Stores\LaravelCacheStore;
 use Saloon\RateLimitPlugin\Traits\HasRateLimits;
 use Splicewire\Client\Requests\Auth\Login;
-use Saloon\RateLimitPlugin\Contracts\RateLimitStore;
-use Saloon\RateLimitPlugin\Stores\LaravelCacheStore;
 
 // https://docs.saloon.dev/the-basics/connectors
 class SplicewireConnector extends GeneratedConnector
@@ -18,13 +21,15 @@ class SplicewireConnector extends GeneratedConnector
     use HasRateLimits;
 
     protected $httpClient;
+
     protected $loginData;
 
-     /**
+    /**
      * SplicewireClient constructor.
-     * @param string $url
-     * @param string $uri
-     * @param string $method
+     *
+     * @param  string  $url
+     * @param  string  $uri
+     * @param  string  $method
      */
     public function __construct(protected string $baseUrl, protected string $user, protected string $password, public Repository $cache, ?string $token = null)
     {
@@ -36,7 +41,7 @@ class SplicewireConnector extends GeneratedConnector
     /**
      * Authenticate lazily before sending requests.
      */
-    public function send(\Saloon\Http\Request $request, ?\Saloon\Http\Faking\MockClient $mockClient = null, ?callable $handleRetry = null): \Saloon\Http\Response
+    public function send(Request $request, ?MockClient $mockClient = null, ?callable $handleRetry = null): Response
     {
         $this->ensureAuthenticated();
 
@@ -118,7 +123,7 @@ class SplicewireConnector extends GeneratedConnector
 
     public function login()
     {
-        $request = new Login();
+        $request = new Login;
         $request->body()->merge([
             'email' => $this->user,
             'password' => $this->password,
@@ -128,9 +133,12 @@ class SplicewireConnector extends GeneratedConnector
         return $response->json();
     }
 
-    public function getStoredAuthToken(string $user = null)
+    public function getStoredAuthToken(?string $user = null)
     {
-        if(!$user) $user  = $this->user;
+        if (! $user) {
+            $user = $this->user;
+        }
+
         return $this->cache->get("$this->baseUrl:$user");
     }
 }

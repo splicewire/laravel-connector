@@ -2,7 +2,6 @@
 
 namespace Splicewire\Client\Requests\Embeddings;
 
-use DateTime;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
@@ -15,16 +14,14 @@ use Saloon\Traits\Body\HasJsonBody;
  */
 class UpsertEmbedding extends Request implements HasBody
 {
-	use HasJsonBody;
+    use HasJsonBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/embeddings";
-	}
+    public function resolveEndpoint(): string
+    {
+        return '/api/v1/embeddings';
+    }
 
-	public function __construct()
-	{
-	}
+    public function __construct() {}
 }

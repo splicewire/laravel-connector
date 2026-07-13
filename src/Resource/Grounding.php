@@ -15,25 +15,25 @@ use Splicewire\Client\Resource;
  */
 class Grounding extends Resource
 {
-	/**
-	 * Analyze a grounding source-set for cross-source coherence (raw response).
-	 *
-	 * @param  array<int, array<string, mixed>>  $sources  the ordered grounding source-set
-	 * @param  array{dimension: string, token: string, source: string, concept?: string, provenance?: string, state_key?: string}  $config
-	 */
-	public function coherence(array $sources, array $config): Response
-	{
-		return $this->connector->send(new AnalyzeCoherence($sources, $config));
-	}
+    /**
+     * Analyze a grounding source-set for cross-source coherence (raw response).
+     *
+     * @param  array<int, array<string, mixed>>  $sources  the ordered grounding source-set
+     * @param  array{dimension: string, token: string, source: string, concept?: string, provenance?: string, state_key?: string}  $config
+     */
+    public function coherence(array $sources, array $config): Response
+    {
+        return $this->connector->send(new AnalyzeCoherence($sources, $config));
+    }
 
-	/**
-	 * Analyze a grounding source-set for cross-source coherence, typed.
-	 *
-	 * @param  array<int, array<string, mixed>>  $sources
-	 * @param  array{dimension: string, token: string, source: string, concept?: string, provenance?: string, state_key?: string}  $config
-	 */
-	public function analyzeCoherence(array $sources, array $config): CoherenceAnalysis
-	{
-		return CoherenceAnalysis::fromResponse($this->coherence($sources, $config));
-	}
+    /**
+     * Analyze a grounding source-set for cross-source coherence, typed.
+     *
+     * @param  array<int, array<string, mixed>>  $sources
+     * @param  array{dimension: string, token: string, source: string, concept?: string, provenance?: string, state_key?: string}  $config
+     */
+    public function analyzeCoherence(array $sources, array $config): CoherenceAnalysis
+    {
+        return CoherenceAnalysis::fromResponse($this->coherence($sources, $config));
+    }
 }

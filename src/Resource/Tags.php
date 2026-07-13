@@ -8,8 +8,8 @@ use Splicewire\Client\Resource;
 
 class Tags extends Resource
 {
-	public function listTags(): Response
-	{
-		return $this->connector->send(new ListTags());
-	}
+    public function listTags(): Response
+    {
+        return $this->connector->send(new ListTags);
+    }
 }

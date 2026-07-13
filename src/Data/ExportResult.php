@@ -14,8 +14,7 @@ class ExportResult
     public function __construct(
         public string $contentType,
         public string $body,
-    ) {
-    }
+    ) {}
 
     /**
      * Build from a Saloon response, reading the raw body and its Content-Type header.

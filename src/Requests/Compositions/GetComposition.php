@@ -10,18 +10,17 @@ use Saloon\Http\Request;
  */
 class GetComposition extends Request
 {
-	protected Method $method = Method::GET;
+    protected Method $method = Method::GET;
 
-	/**
-	 * @param string $id The Composition id.
-	 */
-	public function __construct(
-		protected string $id,
-	) {
-	}
+    /**
+     * @param  string  $id  The Composition id.
+     */
+    public function __construct(
+        protected string $id,
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/compositions/{$this->id}";
-	}
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/compositions/{$this->id}";
+    }
 }

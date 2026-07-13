@@ -16,21 +16,21 @@ use Splicewire\Client\Resource;
  */
 class ContextScopes extends Resource
 {
-	public function listContextScopes(): Response
-	{
-		return $this->connector->send(new ListContextScopes());
-	}
+    public function listContextScopes(): Response
+    {
+        return $this->connector->send(new ListContextScopes);
+    }
 
-	public function getContextScope(string $id): Response
-	{
-		return $this->connector->send(new GetContextScope($id));
-	}
+    public function getContextScope(string $id): Response
+    {
+        return $this->connector->send(new GetContextScope($id));
+    }
 
-	/**
-	 * @param  array{name?: string, silos?: array<int, mixed>, tags?: array<int, mixed>, input?: string, fragments?: array<int, mixed>}	 $attributes
-	 */
-	public function createContextScope(array $attributes = []): Response
-	{
-		return $this->connector->send(new CreateContextScope($attributes));
-	}
+    /**
+     * @param  array{name?: string, silos?: array<int, mixed>, tags?: array<int, mixed>, input?: string, fragments?: array<int, mixed>}  $attributes
+     */
+    public function createContextScope(array $attributes = []): Response
+    {
+        return $this->connector->send(new CreateContextScope($attributes));
+    }
 }

@@ -15,24 +15,24 @@ use Saloon\Traits\Body\HasJsonBody;
  */
 class CreateContextScope extends Request implements HasBody
 {
-	use HasJsonBody;
+    use HasJsonBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	/**
-	 * @param  array{name?: string, silos?: array<int, mixed>, tags?: array<int, mixed>, input?: string, fragments?: array<int, mixed>}	 $attributes
-	 */
-	public function __construct(
-		protected array $attributes = [],
-	) {}
+    /**
+     * @param  array{name?: string, silos?: array<int, mixed>, tags?: array<int, mixed>, input?: string, fragments?: array<int, mixed>}  $attributes
+     */
+    public function __construct(
+        protected array $attributes = [],
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return '/api/v1/context-scopes';
-	}
+    public function resolveEndpoint(): string
+    {
+        return '/api/v1/context-scopes';
+    }
 
-	protected function defaultBody(): array
-	{
-		return $this->attributes;
-	}
+    protected function defaultBody(): array
+    {
+        return $this->attributes;
+    }
 }

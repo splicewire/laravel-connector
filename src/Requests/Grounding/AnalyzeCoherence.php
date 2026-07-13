@@ -20,33 +20,32 @@ use Saloon\Traits\Body\HasJsonBody;
  */
 class AnalyzeCoherence extends Request implements HasBody
 {
-	use HasJsonBody;
+    use HasJsonBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	/**
-	 * `$coherenceConfig` (not `$config`) because Saloon's base Request reserves a `$config`
-	 * property (its per-request ArrayStore) — a promoted `$config` here would fatally redeclare it.
-	 *
-	 * @param  array<int, array<string, mixed>>  $sources  the ordered grounding source-set
-	 * @param  array{dimension: string, token: string, source: string, concept?: string, provenance?: string, state_key?: string}  $coherenceConfig
-	 */
-	public function __construct(
-		protected array $sources,
-		protected array $coherenceConfig,
-	) {
-	}
+    /**
+     * `$coherenceConfig` (not `$config`) because Saloon's base Request reserves a `$config`
+     * property (its per-request ArrayStore) — a promoted `$config` here would fatally redeclare it.
+     *
+     * @param  array<int, array<string, mixed>>  $sources  the ordered grounding source-set
+     * @param  array{dimension: string, token: string, source: string, concept?: string, provenance?: string, state_key?: string}  $coherenceConfig
+     */
+    public function __construct(
+        protected array $sources,
+        protected array $coherenceConfig,
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return '/api/v1/grounding/coherence';
-	}
+    public function resolveEndpoint(): string
+    {
+        return '/api/v1/grounding/coherence';
+    }
 
-	protected function defaultBody(): array
-	{
-		return [
-			'sources' => $this->sources,
-			'config' => $this->coherenceConfig,
-		];
-	}
+    protected function defaultBody(): array
+    {
+        return [
+            'sources' => $this->sources,
+            'config' => $this->coherenceConfig,
+        ];
+    }
 }

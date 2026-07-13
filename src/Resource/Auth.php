@@ -8,8 +8,8 @@ use Splicewire\Client\Resource;
 
 class Auth extends Resource
 {
-	public function login(): Response
-	{
-		return $this->connector->send(new Login());
-	}
+    public function login(): Response
+    {
+        return $this->connector->send(new Login);
+    }
 }

@@ -3,9 +3,9 @@
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Splicewire\Client\Data\Composition;
-use Splicewire\CompositionSpineData\Io\StructuredExport;
 use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\Studio\GenerateComposition;
+use Splicewire\CompositionSpineData\Io\StructuredExport;
 
 test('the Composition DTO surfaces the generation cost-of-goods from the generate response', function () {
     $connector = new GeneratedConnector;

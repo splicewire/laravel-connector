@@ -1,5 +1,7 @@
 <?php
 
+use Splicewire\Client\Tests\TestCase;
+
 /*
 |--------------------------------------------------------------------------
 | Test Case
@@ -10,7 +12,7 @@
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__.'/../');
 $dotenv->safeLoad();
 
-uses(\Splicewire\Client\Tests\TestCase::class)->in('.');
+uses(TestCase::class)->in('.');
 
 /*
 |--------------------------------------------------------------------------

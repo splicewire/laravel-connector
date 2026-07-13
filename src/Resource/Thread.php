@@ -17,74 +17,74 @@ use Splicewire\Client\Resource;
 
 class Thread extends Resource
 {
-	public function listThreads(): Response
-	{
-		return $this->connector->send(new ListThreads());
-	}
+    public function listThreads(): Response
+    {
+        return $this->connector->send(new ListThreads);
+    }
 
-	public function createThread(): Response
-	{
-		return $this->connector->send(new CreateThread());
-	}
+    public function createThread(): Response
+    {
+        return $this->connector->send(new CreateThread);
+    }
 
-	/**
-	 * @param string $id The ID of the thread.
-	 */
-	public function getThread(string $id): Response
-	{
-		return $this->connector->send(new GetThread($id));
-	}
+    /**
+     * @param  string  $id  The ID of the thread.
+     */
+    public function getThread(string $id): Response
+    {
+        return $this->connector->send(new GetThread($id));
+    }
 
-	/**
-	 * @param string $id The ID of the thread.
-	 */
-	public function updateThread(string $id): Response
-	{
-		return $this->connector->send(new UpdateThread($id));
-	}
+    /**
+     * @param  string  $id  The ID of the thread.
+     */
+    public function updateThread(string $id): Response
+    {
+        return $this->connector->send(new UpdateThread($id));
+    }
 
-	/**
-	 * @param string $id The ID of the thread.
-	 */
-	public function deleteThread(string $id): Response
-	{
-		return $this->connector->send(new DeleteThread($id));
-	}
+    /**
+     * @param  string  $id  The ID of the thread.
+     */
+    public function deleteThread(string $id): Response
+    {
+        return $this->connector->send(new DeleteThread($id));
+    }
 
-	/**
-	 * @param string $id The ID of the thread.
-	 */
-	public function deleteThreadMessages(string $id): Response
-	{
-		return $this->connector->send(new DeleteThreadMessages($id));
-	}
+    /**
+     * @param  string  $id  The ID of the thread.
+     */
+    public function deleteThreadMessages(string $id): Response
+    {
+        return $this->connector->send(new DeleteThreadMessages($id));
+    }
 
-	/**
-	 * @param string $id The ID of the thread.
-	 */
-	public function threadMessageCompletion(string $id): Response
-	{
-		return $this->connector->send(new ThreadMessageCompletion($id));
-	}
+    /**
+     * @param  string  $id  The ID of the thread.
+     */
+    public function threadMessageCompletion(string $id): Response
+    {
+        return $this->connector->send(new ThreadMessageCompletion($id));
+    }
 
-	public function createThreadMessage(): Response
-	{
-		return $this->connector->send(new CreateThreadMessage());
-	}
+    public function createThreadMessage(): Response
+    {
+        return $this->connector->send(new CreateThreadMessage);
+    }
 
-	/**
-	 * @param string $id The ID of the thread message.
-	 */
-	public function updateThreadMessage(string $id): Response
-	{
-		return $this->connector->send(new UpdateThreadMessage($id));
-	}
+    /**
+     * @param  string  $id  The ID of the thread message.
+     */
+    public function updateThreadMessage(string $id): Response
+    {
+        return $this->connector->send(new UpdateThreadMessage($id));
+    }
 
-	/**
-	 * @param string $id The ID of the thread message.
-	 */
-	public function deleteThreadMessage(string $id): Response
-	{
-		return $this->connector->send(new DeleteThreadMessage($id));
-	}
+    /**
+     * @param  string  $id  The ID of the thread message.
+     */
+    public function deleteThreadMessage(string $id): Response
+    {
+        return $this->connector->send(new DeleteThreadMessage($id));
+    }
 }

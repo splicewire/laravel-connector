@@ -17,25 +17,24 @@ use Saloon\Traits\Body\HasJsonBody;
  */
 class RegisterSchema extends Request implements HasBody
 {
-	use HasJsonBody;
+    use HasJsonBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	/**
-	 * @param array<string, mixed> $schema The full JSON Schema document (MUST carry an absolute versioned `$id`).
-	 */
-	public function __construct(
-		protected array $schema,
-	) {
-	}
+    /**
+     * @param  array<string, mixed>  $schema  The full JSON Schema document (MUST carry an absolute versioned `$id`).
+     */
+    public function __construct(
+        protected array $schema,
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return '/api/v1/schema-registry';
-	}
+    public function resolveEndpoint(): string
+    {
+        return '/api/v1/schema-registry';
+    }
 
-	protected function defaultBody(): array
-	{
-		return ['schema' => $this->schema];
-	}
+    protected function defaultBody(): array
+    {
+        return ['schema' => $this->schema];
+    }
 }

@@ -20,8 +20,7 @@ class MediaRef
         public ?string $fileName = null,
         public ?string $contentUrl = null,
         public array $attributes = [],
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array<string, mixed>  $data  one unwrapped media record.

@@ -12,30 +12,29 @@ use Saloon\Traits\Body\HasJsonBody;
  */
 class CreateBrief extends Request implements HasBody
 {
-	use HasJsonBody;
+    use HasJsonBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	/**
-	 * @param string $ideaId The Idea this Brief frames.
-	 * @param array<string, mixed> $payload The profile-typed brief payload (angle/audience/tone/constraints).
-	 */
-	public function __construct(
-		protected string $ideaId,
-		protected array $payload = [],
-	) {
-	}
+    /**
+     * @param  string  $ideaId  The Idea this Brief frames.
+     * @param  array<string, mixed>  $payload  The profile-typed brief payload (angle/audience/tone/constraints).
+     */
+    public function __construct(
+        protected string $ideaId,
+        protected array $payload = [],
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return '/api/v1/studio/briefs';
-	}
+    public function resolveEndpoint(): string
+    {
+        return '/api/v1/studio/briefs';
+    }
 
-	protected function defaultBody(): array
-	{
-		return [
-			'idea_id' => $this->ideaId,
-			'payload' => $this->payload,
-		];
-	}
+    protected function defaultBody(): array
+    {
+        return [
+            'idea_id' => $this->ideaId,
+            'payload' => $this->payload,
+        ];
+    }
 }

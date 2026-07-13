@@ -15,25 +15,24 @@ use Saloon\Traits\Body\HasJsonBody;
  */
 class CreateComposition extends Request implements HasBody
 {
-	use HasJsonBody;
+    use HasJsonBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	/**
-	 * @param array<string, mixed> $payload The composition body (profile, title, cells?, ...).
-	 */
-	public function __construct(
-		protected array $payload,
-	) {
-	}
+    /**
+     * @param  array<string, mixed>  $payload  The composition body (profile, title, cells?, ...).
+     */
+    public function __construct(
+        protected array $payload,
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return '/api/v1/compositions';
-	}
+    public function resolveEndpoint(): string
+    {
+        return '/api/v1/compositions';
+    }
 
-	protected function defaultBody(): array
-	{
-		return $this->payload;
-	}
+    protected function defaultBody(): array
+    {
+        return $this->payload;
+    }
 }

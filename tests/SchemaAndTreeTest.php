@@ -2,15 +2,15 @@
 
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\Request;
 use Splicewire\Client\Data\SchemaDescriptor;
-use Splicewire\CompositionSpineData\Io\StructuredExport;
-use Splicewire\CompositionSpineData\Io\StructuredNode;
 use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\Schemas\GetSchema;
 use Splicewire\Client\Requests\Schemas\LatestSchema;
 use Splicewire\Client\Requests\Schemas\RegisterSchema;
 use Splicewire\Client\Requests\Schemas\SchemaVersions;
-use Saloon\Http\Request;
+use Splicewire\CompositionSpineData\Io\StructuredExport;
+use Splicewire\CompositionSpineData\Io\StructuredNode;
 
 test('tree() reconstructs a multi-level grid from node paths', function () {
     $export = StructuredExport::fromArray([
@@ -64,7 +64,7 @@ test('schemas()->latest returns a typed descriptor from the registry', function 
         ]], 200),
     ]);
 
-    $connector = new GeneratedConnector();
+    $connector = new GeneratedConnector;
     $connector->withMockClient($mock);
 
     $descriptor = $connector->schemas()->latest('numero/person-reading');
@@ -80,7 +80,7 @@ test('schemas()->versions returns the ascending version integers', function () {
         SchemaVersions::class => MockResponse::make(['data' => [1, 2, 3]], 200),
     ]);
 
-    $connector = new GeneratedConnector();
+    $connector = new GeneratedConnector;
     $connector->withMockClient($mock);
 
     expect($connector->schemas()->versions('numero/person-reading'))->toBe([1, 2, 3]);
@@ -95,7 +95,7 @@ test('schemas()->get returns a single schema by absolute id', function () {
         ]], 200),
     ]);
 
-    $connector = new GeneratedConnector();
+    $connector = new GeneratedConnector;
     $connector->withMockClient($mock);
 
     $descriptor = $connector->schemas()->get('numero/person-reading/1');
@@ -113,7 +113,7 @@ test('schemas()->store registers a versioned schema and returns the $id', functi
         ], 201),
     ]);
 
-    $connector = new GeneratedConnector();
+    $connector = new GeneratedConnector;
     $connector->withMockClient($mock);
 
     $schema = ['$id' => 'thingsontv/tv-article/4', 'type' => 'object', 'properties' => ['outline' => []]];

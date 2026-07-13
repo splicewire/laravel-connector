@@ -15,27 +15,26 @@ use Saloon\Traits\Body\HasJsonBody;
  */
 class UpdateComposition extends Request implements HasBody
 {
-	use HasJsonBody;
+    use HasJsonBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	/**
-	 * @param string $id The Composition id.
-	 * @param array<string, mixed> $payload The composition body (title?, cells?, ...).
-	 */
-	public function __construct(
-		protected string $id,
-		protected array $payload,
-	) {
-	}
+    /**
+     * @param  string  $id  The Composition id.
+     * @param  array<string, mixed>  $payload  The composition body (title?, cells?, ...).
+     */
+    public function __construct(
+        protected string $id,
+        protected array $payload,
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/compositions/{$this->id}";
-	}
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/compositions/{$this->id}";
+    }
 
-	protected function defaultBody(): array
-	{
-		return $this->payload;
-	}
+    protected function defaultBody(): array
+    {
+        return $this->payload;
+    }
 }

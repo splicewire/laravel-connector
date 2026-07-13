@@ -33,8 +33,7 @@ class Composition
         public array $costByMeter = [],
         public ?string $renderStatus = null,
         public ?array $render = null,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array<string, mixed>  $data  the unwrapped `data` record.

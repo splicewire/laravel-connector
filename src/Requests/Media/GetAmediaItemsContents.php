@@ -2,7 +2,6 @@
 
 namespace Splicewire\Client\Requests\Media;
 
-use DateTime;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
@@ -11,18 +10,17 @@ use Saloon\Http\Request;
  */
 class GetAmediaItemsContents extends Request
 {
-	protected Method $method = Method::GET;
+    protected Method $method = Method::GET;
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/media/{$this->id}/content";
-	}
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/media/{$this->id}/content";
+    }
 
-	/**
-	 * @param string $id The ID of the medium.
-	 */
-	public function __construct(
-		protected string $id,
-	) {
-	}
+    /**
+     * @param  string  $id  The ID of the medium.
+     */
+    public function __construct(
+        protected string $id,
+    ) {}
 }

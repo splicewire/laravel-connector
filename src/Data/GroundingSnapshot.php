@@ -14,8 +14,7 @@ class GroundingSnapshot
      */
     public function __construct(
         public array $groups = [],
-    ) {
-    }
+    ) {}
 
     /**
      * Add (or append to) a group of grounding records keyed by type.

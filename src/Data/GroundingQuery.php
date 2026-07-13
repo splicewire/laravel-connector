@@ -17,8 +17,7 @@ class GroundingQuery
     public function __construct(
         public string $type,
         public array $attributes = [],
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array<string, mixed>  $payload

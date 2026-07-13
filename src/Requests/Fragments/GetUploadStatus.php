@@ -2,7 +2,6 @@
 
 namespace Splicewire\Client\Requests\Fragments;
 
-use DateTime;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
@@ -11,18 +10,17 @@ use Saloon\Http\Request;
  */
 class GetUploadStatus extends Request
 {
-	protected Method $method = Method::GET;
+    protected Method $method = Method::GET;
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/fragments/upload/{$this->id}";
-	}
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/fragments/upload/{$this->id}";
+    }
 
-	/**
-	 * @param string $id The ID of the upload.
-	 */
-	public function __construct(
-		protected string $id,
-	) {
-	}
+    /**
+     * @param  string  $id  The ID of the upload.
+     */
+    public function __construct(
+        protected string $id,
+    ) {}
 }

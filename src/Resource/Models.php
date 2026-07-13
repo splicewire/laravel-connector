@@ -8,8 +8,8 @@ use Splicewire\Client\Resource;
 
 class Models extends Resource
 {
-	public function listModels(): Response
-	{
-		return $this->connector->send(new ListModels());
-	}
+    public function listModels(): Response
+    {
+        return $this->connector->send(new ListModels);
+    }
 }

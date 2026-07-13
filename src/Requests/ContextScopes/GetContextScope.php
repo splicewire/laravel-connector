@@ -10,17 +10,17 @@ use Saloon\Http\Request;
  */
 class GetContextScope extends Request
 {
-	protected Method $method = Method::GET;
+    protected Method $method = Method::GET;
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/context-scopes/{$this->id}";
-	}
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/context-scopes/{$this->id}";
+    }
 
-	/**
-	 * @param  string  $id	The ID of the context scope.
-	 */
-	public function __construct(
-		protected string $id,
-	) {}
+    /**
+     * @param  string  $id  The ID of the context scope.
+     */
+    public function __construct(
+        protected string $id,
+    ) {}
 }

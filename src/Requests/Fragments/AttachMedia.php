@@ -16,29 +16,28 @@ use Saloon\Traits\Body\HasMultipartBody;
  */
 class AttachMedia extends Request implements HasBody
 {
-	use HasMultipartBody;
+    use HasMultipartBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	/**
-	 * @param mixed $file The file contents (string, resource, or StreamInterface).
-	 * @param string $fileName The client file name (drives server-side type sniffing).
-	 */
-	public function __construct(
-		protected mixed $file,
-		protected string $fileName,
-	) {
-	}
+    /**
+     * @param  mixed  $file  The file contents (string, resource, or StreamInterface).
+     * @param  string  $fileName  The client file name (drives server-side type sniffing).
+     */
+    public function __construct(
+        protected mixed $file,
+        protected string $fileName,
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return '/api/v1/fragments/attach';
-	}
+    public function resolveEndpoint(): string
+    {
+        return '/api/v1/fragments/attach';
+    }
 
-	protected function defaultBody(): array
-	{
-		return [
-			new MultipartValue(name: 'file', value: $this->file, filename: $this->fileName),
-		];
-	}
+    protected function defaultBody(): array
+    {
+        return [
+            new MultipartValue(name: 'file', value: $this->file, filename: $this->fileName),
+        ];
+    }
 }

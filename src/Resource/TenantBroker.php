@@ -19,7 +19,7 @@ class TenantBroker extends Resource
 {
     /**
      * @param  array<string, mixed>  $payload  child `slug` plus optional owner/plan/
-     *                                          starter-pack/callback fields.
+     *                                         starter-pack/callback fields.
      */
     public function createResponse(array $payload): Response
     {

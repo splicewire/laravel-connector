@@ -12,20 +12,19 @@ use Saloon\Traits\Body\HasJsonBody;
  */
 class UpdateThread extends Request implements HasBody
 {
-	use HasJsonBody;
+    use HasJsonBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/threads/{$this->id}";
-	}
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/threads/{$this->id}";
+    }
 
-	/**
-	 * @param string $id The ID of the thread.
-	 */
-	public function __construct(
-		protected string $id,
-	) {
-	}
+    /**
+     * @param  string  $id  The ID of the thread.
+     */
+    public function __construct(
+        protected string $id,
+    ) {}
 }

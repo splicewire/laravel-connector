@@ -11,25 +11,24 @@ use Saloon\Http\Request;
  */
 class ExportComposition extends Request
 {
-	protected Method $method = Method::GET;
+    protected Method $method = Method::GET;
 
-	/**
-	 * @param string $id The Composition id.
-	 * @param string $format Deliverable format (markdown|html|raw).
-	 */
-	public function __construct(
-		protected string $id,
-		protected string $format = 'html',
-	) {
-	}
+    /**
+     * @param  string  $id  The Composition id.
+     * @param  string  $format  Deliverable format (markdown|html|raw).
+     */
+    public function __construct(
+        protected string $id,
+        protected string $format = 'html',
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/compositions/{$this->id}/export";
-	}
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/compositions/{$this->id}/export";
+    }
 
-	protected function defaultQuery(): array
-	{
-		return ['format' => $this->format];
-	}
+    protected function defaultQuery(): array
+    {
+        return ['format' => $this->format];
+    }
 }

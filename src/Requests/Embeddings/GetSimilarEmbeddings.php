@@ -2,7 +2,6 @@
 
 namespace Splicewire\Client\Requests\Embeddings;
 
-use DateTime;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
@@ -13,14 +12,12 @@ use Saloon\Http\Request;
  */
 class GetSimilarEmbeddings extends Request
 {
-	protected Method $method = Method::GET;
+    protected Method $method = Method::GET;
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/embeddings/similar";
-	}
+    public function resolveEndpoint(): string
+    {
+        return '/api/v1/embeddings/similar';
+    }
 
-	public function __construct()
-	{
-	}
+    public function __construct() {}
 }

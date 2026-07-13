@@ -12,27 +12,26 @@ use Saloon\Traits\Body\HasJsonBody;
  */
 class PublishComposition extends Request implements HasBody
 {
-	use HasJsonBody;
+    use HasJsonBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	/**
-	 * @param string $id The Composition id.
-	 * @param string $format Deliverable format (markdown|html|raw).
-	 */
-	public function __construct(
-		protected string $id,
-		protected string $format = 'html',
-	) {
-	}
+    /**
+     * @param  string  $id  The Composition id.
+     * @param  string  $format  Deliverable format (markdown|html|raw).
+     */
+    public function __construct(
+        protected string $id,
+        protected string $format = 'html',
+    ) {}
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/compositions/{$this->id}/publish";
-	}
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/compositions/{$this->id}/publish";
+    }
 
-	protected function defaultBody(): array
-	{
-		return ['format' => $this->format];
-	}
+    protected function defaultBody(): array
+    {
+        return ['format' => $this->format];
+    }
 }

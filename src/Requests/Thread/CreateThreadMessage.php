@@ -12,16 +12,14 @@ use Saloon\Traits\Body\HasJsonBody;
  */
 class CreateThreadMessage extends Request implements HasBody
 {
-	use HasJsonBody;
+    use HasJsonBody;
 
-	protected Method $method = Method::POST;
+    protected Method $method = Method::POST;
 
-	public function resolveEndpoint(): string
-	{
-		return "/api/v1/thread-messages";
-	}
+    public function resolveEndpoint(): string
+    {
+        return '/api/v1/thread-messages';
+    }
 
-	public function __construct()
-	{
-	}
+    public function __construct() {}
 }
