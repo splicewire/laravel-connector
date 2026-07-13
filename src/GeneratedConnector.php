@@ -8,6 +8,7 @@ use Splicewire\Client\Resource\Compositions;
 use Splicewire\Client\Resource\ContextScopes;
 use Splicewire\Client\Resource\Embeddings;
 use Splicewire\Client\Resource\Fragments;
+use Splicewire\Client\Resource\Grounding;
 use Splicewire\Client\Resource\Intake;
 use Splicewire\Client\Resource\Media;
 use Splicewire\Client\Resource\Models;
@@ -96,5 +97,10 @@ class GeneratedConnector extends Connector
 	public function intake(): Intake
 	{
 		return new Intake($this);
+	}
+
+	public function grounding(): Grounding
+	{
+		return new Grounding($this);
 	}
 }
