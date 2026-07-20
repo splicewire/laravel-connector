@@ -3,25 +3,17 @@
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
+use Splicewire\CompositionSpineData\Wire\ExportResult as SpineExportResult;
 
 /**
- * The Compositions export (`GET /api/v1/compositions/{id}/export?format=...`) returns
- * a RAW deliverable body, not a JSON envelope. This small DTO pairs that body with
- * its content type so consumers don't have to reach into the underlying response.
+ * Connector-side Saloon adapter over the shared spine {@see SpineExportResult} (ADR-0093). The
+ * export returns a RAW body (not a JSON envelope), so this reads the body + Content-Type header.
  */
-class ExportResult
+class ExportResult extends SpineExportResult
 {
-    public function __construct(
-        public string $contentType,
-        public string $body,
-    ) {}
-
-    /**
-     * Build from a Saloon response, reading the raw body and its Content-Type header.
-     */
     public static function fromResponse(Response $response): self
     {
-        return new self(
+        return new static(
             contentType: $response->header('Content-Type') ?? 'text/plain',
             body: $response->body(),
         );

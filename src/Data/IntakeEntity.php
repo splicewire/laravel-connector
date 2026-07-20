@@ -3,42 +3,17 @@
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
+use Splicewire\CompositionSpineData\Wire\IntakeEntity as SpineIntakeEntity;
 
 /**
- * Typed view over the provision-entity envelope (`{data: {id, name, definition_ref, silo_id}}`)
- * returned by `POST /api/v1/intake/entities`. Only the fields a satellite needs to keep driving the
- * subject (submit sections, read completeness, reassess) are surfaced; the platform intake
- * vocabulary stays domain-agnostic, so no merchant/restaurant fields live here.
+ * Connector-side Saloon adapter over the shared spine {@see SpineIntakeEntity} (ADR-0093): the wire
+ * vocabulary + its `fromArray` live in the licensed spine tier; this thin subclass adds ONLY the
+ * Saloon Response->DTO unwrap, so there is no drift-prone second field copy here.
  */
-class IntakeEntity
+class IntakeEntity extends SpineIntakeEntity
 {
-    public function __construct(
-        public string $id,
-        public string $name,
-        public string $definitionRef,
-        public ?string $siloId = null,
-    ) {}
-
-    /**
-     * @param  array<string, mixed>  $data  the unwrapped `data` record.
-     */
-    public static function fromArray(array $data): self
-    {
-        return new self(
-            id: (string) ($data['id'] ?? ''),
-            name: (string) ($data['name'] ?? ''),
-            definitionRef: (string) ($data['definition_ref'] ?? ''),
-            siloId: isset($data['silo_id']) ? (string) $data['silo_id'] : null,
-        );
-    }
-
-    /**
-     * Build from a Saloon response, unwrapping the `{data: {...}}` envelope.
-     */
     public static function fromResponse(Response $response): self
     {
-        $data = $response->json('data');
-
-        return self::fromArray(is_array($data) ? $data : []);
+        return static::fromArray($response->json('data') ?? []);
     }
 }

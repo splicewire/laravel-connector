@@ -7,6 +7,7 @@ use Splicewire\Client\Data\Composition;
 use Splicewire\Client\Data\ExportResult;
 use Splicewire\Client\Requests\Compositions\CreateComposition;
 use Splicewire\Client\Requests\Compositions\ExportComposition;
+use Splicewire\Client\Requests\Compositions\GenerateComposition;
 use Splicewire\Client\Requests\Compositions\GetComposition;
 use Splicewire\Client\Requests\Compositions\PublishComposition;
 use Splicewire\Client\Requests\Compositions\TriggerRender;
@@ -69,6 +70,29 @@ class Compositions extends Resource
     public function update(string $id, array $payload): Composition
     {
         return Composition::fromResponse($this->updateComposition($id, $payload));
+    }
+
+    /**
+     * Schema-driven, grounded generation of an existing Composition's cells
+     * (POST /api/v1/compositions/{id}/generate). Synchronous — returns once the engine
+     * has generated and persisted the cells.
+     *
+     * @param  array<string, mixed>  $options
+     */
+    public function generateComposition(string $id, array $options = []): Response
+    {
+        return $this->connector->send(new GenerateComposition($id, $options));
+    }
+
+    /**
+     * Typed generate over the `{data: {...}}` envelope — the composition with its
+     * freshly generated cells + cost-of-goods.
+     *
+     * @param  array<string, mixed>  $options
+     */
+    public function generate(string $id, array $options = []): Composition
+    {
+        return Composition::fromResponse($this->generateComposition($id, $options));
     }
 
     /**
