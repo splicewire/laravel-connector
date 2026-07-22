@@ -14,16 +14,16 @@ class PackageServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/splicewire.php', 'splicewire');
 
         $this->app->singleton(SplicewireConnector::class, function ($app) {
+            // Token-only wiring (ADR-0108): base URL + a pre-minted PAT. There is
+            // no password path — the connector bears the supplied bearer token.
             return new SplicewireConnector(
                 // Canonical `splicewire.*` first, falling back to the legacy
                 // `services.splicewire.*` keys so existing antennas keep working.
                 baseUrl: config('splicewire.base_url')
                     ?? config('services.splicewire.url', env('SPLICEWIRE_BASE_URL', env('SPLICEWIRE_URL', ''))),
-                user: config('services.splicewire.user', env('SPLICEWIRE_USER', '')),
-                password: config('services.splicewire.password', env('SPLICEWIRE_PASSWORD', '')),
-                cache: $app->make(Repository::class),
                 token: config('splicewire.token')
                     ?? config('services.splicewire.token', env('SPLICEWIRE_TOKEN', env('SPLICEWIRE_API_TOKEN'))),
+                cache: $app->make(Repository::class),
             );
         });
     }

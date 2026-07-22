@@ -2,68 +2,31 @@
 
 namespace Splicewire\Client;
 
-// use Saloon\Http\Connector;
-
-use Carbon\Carbon;
 use Illuminate\Contracts\Cache\Repository;
-use Saloon\Http\Faking\MockClient;
-use Saloon\Http\Request;
-use Saloon\Http\Response;
 use Saloon\RateLimitPlugin\Contracts\RateLimitStore;
 use Saloon\RateLimitPlugin\Limit;
 use Saloon\RateLimitPlugin\Stores\LaravelCacheStore;
 use Saloon\RateLimitPlugin\Traits\HasRateLimits;
-use Splicewire\Client\Requests\Auth\Login;
 
 // https://docs.saloon.dev/the-basics/connectors
 class SplicewireConnector extends GeneratedConnector
 {
     use HasRateLimits;
 
-    protected $httpClient;
-
-    protected $loginData;
-
     /**
-     * SplicewireClient constructor.
+     * Token-only connector.
      *
-     * @param  string  $url
-     * @param  string  $uri
-     * @param  string  $method
+     * Construct with a base URL and a pre-minted Personal Access Token; the
+     * connector bears that token on every request. There is no password path and
+     * no login round-trip — the first call goes straight out with the bearer.
+     * The PAT is obtained through the first-party UI's Tokens page (the GitHub-PAT
+     * model); a human's password never leaves the browser. See ADR-0108.
      */
-    public function __construct(protected string $baseUrl, protected string $user, protected string $password, public Repository $cache, ?string $token = null)
+    public function __construct(protected string $baseUrl, ?string $token, public Repository $cache)
     {
         if ($token) {
             $this->withTokenAuth($token);
         }
-    }
-
-    /**
-     * Authenticate lazily before sending requests.
-     */
-    public function send(Request $request, ?MockClient $mockClient = null, ?callable $handleRetry = null): Response
-    {
-        $this->ensureAuthenticated();
-
-        return parent::send($request, $mockClient, $handleRetry);
-    }
-
-    /**
-     * Ensure the connector is authenticated, logging in if needed.
-     */
-    protected function ensureAuthenticated(): void
-    {
-        if ($this->getAuthenticator()) {
-            return;
-        }
-
-        $login = $this->cache->remember(
-            "$this->baseUrl:$this->user",
-            Carbon::now()->addMinutes(120),
-            fn () => $this->login()
-        );
-
-        $this->withTokenAuth(data_get($login, 'data.access_token'));
     }
 
     public function resolveBaseUrl(): string
@@ -119,26 +82,5 @@ class SplicewireConnector extends GeneratedConnector
     public function enableRateLimiting($bool = true)
     {
         $this->rateLimitingEnabled = $bool;
-    }
-
-    public function login()
-    {
-        $request = new Login;
-        $request->body()->merge([
-            'email' => $this->user,
-            'password' => $this->password,
-        ]);
-        $response = parent::send($request);
-
-        return $response->json();
-    }
-
-    public function getStoredAuthToken(?string $user = null)
-    {
-        if (! $user) {
-            $user = $this->user;
-        }
-
-        return $this->cache->get("$this->baseUrl:$user");
     }
 }
