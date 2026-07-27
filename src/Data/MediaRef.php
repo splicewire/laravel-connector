@@ -3,7 +3,7 @@
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
-use Splicewire\CompositionSpineData\Wire\MediaRef as SpineMediaRef;
+use Splicewire\Composition\Wire\MediaRef as SpineMediaRef;
 
 /**
  * Connector-side Saloon adapter over the shared spine {@see SpineMediaRef} (ADR-0093): the wire

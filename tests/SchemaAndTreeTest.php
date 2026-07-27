@@ -9,8 +9,8 @@ use Splicewire\Client\Requests\Schemas\GetSchema;
 use Splicewire\Client\Requests\Schemas\LatestSchema;
 use Splicewire\Client\Requests\Schemas\RegisterSchema;
 use Splicewire\Client\Requests\Schemas\SchemaVersions;
-use Splicewire\CompositionSpineData\Io\StructuredExport;
-use Splicewire\CompositionSpineData\Io\StructuredNode;
+use Splicewire\Composition\Io\StructuredExport;
+use Splicewire\Composition\Io\StructuredNode;
 
 test('tree() reconstructs a multi-level grid from node paths', function () {
     $export = StructuredExport::fromArray([

@@ -2,7 +2,7 @@
 
 namespace Splicewire\Client\Data;
 
-use Splicewire\CompositionSpineData\Wire\GroundingQuery as SpineGroundingQuery;
+use Splicewire\Composition\Wire\GroundingQuery as SpineGroundingQuery;
 
 /**
  * Connector-side alias of the shared spine {@see SpineGroundingQuery} (ADR-0093). The vocabulary lives in

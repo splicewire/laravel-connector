@@ -2,7 +2,7 @@
 
 namespace Splicewire\Client\Data;
 
-use Splicewire\CompositionSpineData\Wire\PublishNotification as SpinePublishNotification;
+use Splicewire\Composition\Wire\PublishNotification as SpinePublishNotification;
 
 /**
  * Connector-side alias of the shared spine {@see SpinePublishNotification} (ADR-0093). The vocabulary lives in

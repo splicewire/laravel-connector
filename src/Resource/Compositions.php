@@ -13,7 +13,7 @@ use Splicewire\Client\Requests\Compositions\PublishComposition;
 use Splicewire\Client\Requests\Compositions\TriggerRender;
 use Splicewire\Client\Requests\Compositions\UpdateComposition;
 use Splicewire\Client\Resource;
-use Splicewire\CompositionSpineData\Io\StructuredExport;
+use Splicewire\Composition\Io\StructuredExport;
 
 class Compositions extends Resource
 {

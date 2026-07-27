@@ -6,7 +6,7 @@ use Splicewire\Client\Data\GroundingQuery;
 use Splicewire\Client\Data\GroundingSnapshot;
 use Splicewire\Client\Data\PublishNotification;
 use Splicewire\Client\Webhook\SplicewireWebhook;
-use Splicewire\CompositionSpineData\Io\StructuredExport;
+use Splicewire\Composition\Io\StructuredExport;
 
 test('webhook verify is constant-time and rejects mismatches', function () {
     expect(SplicewireWebhook::verify('s3cr3t', 's3cr3t'))->toBeTrue();

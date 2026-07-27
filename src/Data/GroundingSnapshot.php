@@ -2,7 +2,7 @@
 
 namespace Splicewire\Client\Data;
 
-use Splicewire\CompositionSpineData\Wire\GroundingSnapshot as SpineGroundingSnapshot;
+use Splicewire\Composition\Wire\GroundingSnapshot as SpineGroundingSnapshot;
 
 /**
  * Connector-side alias of the shared spine {@see SpineGroundingSnapshot} (ADR-0093). The vocabulary lives in

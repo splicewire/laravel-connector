@@ -3,7 +3,7 @@
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
-use Splicewire\CompositionSpineData\Wire\ExportResult as SpineExportResult;
+use Splicewire\Composition\Wire\ExportResult as SpineExportResult;
 
 /**
  * Connector-side Saloon adapter over the shared spine {@see SpineExportResult} (ADR-0093). The

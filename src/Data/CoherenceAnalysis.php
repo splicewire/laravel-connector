@@ -3,7 +3,7 @@
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
-use Splicewire\CompositionSpineData\Wire\CoherenceAnalysis as SpineCoherenceAnalysis;
+use Splicewire\Composition\Wire\CoherenceAnalysis as SpineCoherenceAnalysis;
 
 /**
  * Connector-side Saloon adapter over the shared spine {@see SpineCoherenceAnalysis} (ADR-0093): the wire

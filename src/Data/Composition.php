@@ -3,7 +3,7 @@
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
-use Splicewire\CompositionSpineData\Wire\Composition as SpineComposition;
+use Splicewire\Composition\Wire\Composition as SpineComposition;
 
 /**
  * Connector-side Saloon adapter over the shared spine {@see SpineComposition} (ADR-0093): the wire

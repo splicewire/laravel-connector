@@ -3,7 +3,7 @@
 namespace Splicewire\Client\Data;
 
 use Saloon\Http\Response;
-use Splicewire\CompositionSpineData\Wire\IntakeEntity as SpineIntakeEntity;
+use Splicewire\Composition\Wire\IntakeEntity as SpineIntakeEntity;
 
 /**
  * Connector-side Saloon adapter over the shared spine {@see SpineIntakeEntity} (ADR-0093): the wire
