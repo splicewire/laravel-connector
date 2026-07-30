@@ -30,7 +30,7 @@ class UpdateComposition extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/compositions/{$this->id}";
+        return "/api/v1/splice/compositions/{$this->id}";
     }
 
     protected function defaultBody(): array

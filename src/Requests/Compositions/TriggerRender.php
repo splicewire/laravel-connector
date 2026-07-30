@@ -25,6 +25,6 @@ class TriggerRender extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/compositions/{$this->id}/render";
+        return "/api/v1/splice/compositions/{$this->id}/render";
     }
 }

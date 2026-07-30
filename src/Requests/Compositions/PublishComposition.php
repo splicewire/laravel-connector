@@ -27,7 +27,7 @@ class PublishComposition extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/compositions/{$this->id}/publish";
+        return "/api/v1/splice/compositions/{$this->id}/publish";
     }
 
     protected function defaultBody(): array

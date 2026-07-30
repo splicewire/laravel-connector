@@ -28,7 +28,7 @@ class CreateComposition extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/compositions';
+        return '/api/v1/splice/compositions';
     }
 
     protected function defaultBody(): array

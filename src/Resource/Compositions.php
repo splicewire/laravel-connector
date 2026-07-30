@@ -74,7 +74,7 @@ class Compositions extends Resource
 
     /**
      * Schema-driven, grounded generation of an existing Composition's cells
-     * (POST /api/v1/compositions/{id}/generate). Synchronous — returns once the engine
+     * (POST /api/v1/splice/compositions/{id}/generate). Synchronous — returns once the engine
      * has generated and persisted the cells.
      *
      * @param  array<string, mixed>  $options

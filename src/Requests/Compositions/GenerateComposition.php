@@ -9,7 +9,7 @@ use Saloon\Traits\Body\HasJsonBody;
 
 /**
  * Schema-driven, grounded generation of an EXISTING Composition's cells
- * (POST /api/v1/compositions/{id}/generate). Distinct from the Studio flow
+ * (POST /api/v1/splice/compositions/{id}/generate). Distinct from the Studio flow
  * (idea → composition): this generates directly against a composition already created.
  *
  * The body carries the same generation inputs the endpoint accepts: `grounding` (ADR-0076
@@ -35,7 +35,7 @@ class GenerateComposition extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/compositions/{$this->id}/generate";
+        return "/api/v1/splice/compositions/{$this->id}/generate";
     }
 
     protected function defaultBody(): array
