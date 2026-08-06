@@ -53,7 +53,7 @@ test('compositions()->triggerRender posts to the render endpoint and returns the
         ->and($composition->render)->toBeNull();
 
     $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof TriggerRender
-        && $request->resolveEndpoint() === '/api/v1/compositions/comp-1/render');
+        && $request->resolveEndpoint() === '/api/v1/splice/compositions/comp-1/render');
 });
 
 test('compositions()->render hydrates the completed render: artifact target, stems, provenance keys', function () {
@@ -88,7 +88,7 @@ test('compositions()->render hydrates the completed render: artifact target, ste
 
     // render() is the composition read, not a second endpoint.
     $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof GetComposition
-        && $request->resolveEndpoint() === '/api/v1/compositions/comp-1');
+        && $request->resolveEndpoint() === '/api/v1/splice/compositions/comp-1');
 });
 
 test('compositions()->render hydrates the failed render: error detail, no artifact', function () {
@@ -162,7 +162,7 @@ test('compositions()->create sends the documented create-with-cells body and hyd
 
     $connector->getMockClient()->assertSent(function ($request) use ($payload): bool {
         return $request instanceof CreateComposition
-            && $request->resolveEndpoint() === '/api/v1/compositions'
+            && $request->resolveEndpoint() === '/api/v1/splice/compositions'
             && $request->body()->all() === $payload;
     });
 });
@@ -189,7 +189,7 @@ test('compositions()->update posts the same body shape to the composition id', f
 
     $connector->getMockClient()->assertSent(function ($request) use ($payload): bool {
         return $request instanceof UpdateComposition
-            && $request->resolveEndpoint() === '/api/v1/compositions/comp-1'
+            && $request->resolveEndpoint() === '/api/v1/splice/compositions/comp-1'
             && $request->body()->all() === $payload;
     });
 });
