@@ -18,7 +18,7 @@ use Saloon\Http\Request;
  * descending order. ?name:diff=value&name_diff[>]=3 will also filter where the string difference is
  * greather than X.
  */
-class ListTags extends Request
+class ListTag extends Request
 {
     protected Method $method = Method::GET;
 

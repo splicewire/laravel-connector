@@ -4,10 +4,10 @@ namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
 use Splicewire\Client\Data\SchemaDescriptor;
-use Splicewire\Client\Requests\Schemas\GetSchema;
-use Splicewire\Client\Requests\Schemas\LatestSchema;
-use Splicewire\Client\Requests\Schemas\RegisterSchema;
-use Splicewire\Client\Requests\Schemas\SchemaVersions;
+use Splicewire\Client\Requests\Schemas\GetSchemaRegistry;
+use Splicewire\Client\Requests\Schemas\LatestSchemaRegistry;
+use Splicewire\Client\Requests\Schemas\CreateSchemaRegistry;
+use Splicewire\Client\Requests\Schemas\ListVersion;
 use Splicewire\Client\Resource;
 
 /**
@@ -21,7 +21,7 @@ class Schemas extends Resource
 {
     public function latestResponse(string $stem): Response
     {
-        return $this->connector->send(new LatestSchema($stem));
+        return $this->connector->send(new LatestSchemaRegistry($stem));
     }
 
     /**
@@ -35,7 +35,7 @@ class Schemas extends Resource
 
     public function versionsResponse(string $stem): Response
     {
-        return $this->connector->send(new SchemaVersions($stem));
+        return $this->connector->send(new ListVersion($stem));
     }
 
     /**
@@ -52,7 +52,7 @@ class Schemas extends Resource
 
     public function getResponse(string $id): Response
     {
-        return $this->connector->send(new GetSchema($id));
+        return $this->connector->send(new GetSchemaRegistry($id));
     }
 
     /**
@@ -74,7 +74,7 @@ class Schemas extends Resource
      */
     public function storeResponse(array $schema): Response
     {
-        return $this->connector->send(new RegisterSchema($schema));
+        return $this->connector->send(new CreateSchemaRegistry($schema));
     }
 
     /**

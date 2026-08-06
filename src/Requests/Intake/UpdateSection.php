@@ -12,7 +12,7 @@ use Saloon\Traits\Body\HasJsonBody;
  * the section's current answer while the prior stays on the timeline. Rides the connector's tenant
  * bearer — the guest-token path is a browser flow, not this service client.
  */
-class SubmitSection extends Request implements HasBody
+class UpdateSection extends Request implements HasBody
 {
     use HasJsonBody;
 

@@ -18,7 +18,7 @@ use Saloon\Traits\Body\HasJsonBody;
  * (`dimension`, `token`, `source`, optional `concept`/`provenance`) — a numerology antenna passes
  * `meta.context` / `meta.archetype`; a different vertical passes its own.
  */
-class AnalyzeCoherence extends Request implements HasBody
+class CreateCoherence extends Request implements HasBody
 {
     use HasJsonBody;
 

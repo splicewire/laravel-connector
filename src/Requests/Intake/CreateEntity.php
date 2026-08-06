@@ -14,7 +14,7 @@ use Saloon\Traits\Body\HasJsonBody;
  * the server scopes the Entity to that token's tenant. The `definition_ref` must already be
  * registered (tenants self-register schemas) — an unknown ref is rejected 422.
  */
-class ProvisionEntity extends Request implements HasBody
+class CreateEntity extends Request implements HasBody
 {
     use HasJsonBody;
 

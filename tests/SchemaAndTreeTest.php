@@ -5,10 +5,10 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\Request;
 use Splicewire\Client\Data\SchemaDescriptor;
 use Splicewire\Client\GeneratedConnector;
-use Splicewire\Client\Requests\Schemas\GetSchema;
-use Splicewire\Client\Requests\Schemas\LatestSchema;
-use Splicewire\Client\Requests\Schemas\RegisterSchema;
-use Splicewire\Client\Requests\Schemas\SchemaVersions;
+use Splicewire\Client\Requests\Schemas\GetSchemaRegistry;
+use Splicewire\Client\Requests\Schemas\LatestSchemaRegistry;
+use Splicewire\Client\Requests\Schemas\CreateSchemaRegistry;
+use Splicewire\Client\Requests\Schemas\ListVersion;
 use Splicewire\Composition\Io\StructuredExport;
 use Splicewire\Composition\Io\StructuredNode;
 
@@ -57,7 +57,7 @@ test('tree() yields a flat forest for a depth-1 export and tolerates missing pat
 
 test('schemas()->latest returns a typed descriptor from the registry', function () {
     $mock = new MockClient([
-        LatestSchema::class => MockResponse::make(['data' => [
+        LatestSchemaRegistry::class => MockResponse::make(['data' => [
             '$id' => 'numero/person-reading/2',
             'version' => 2,
             'schema' => ['$id' => 'numero/person-reading/2', 'type' => 'object'],
@@ -77,7 +77,7 @@ test('schemas()->latest returns a typed descriptor from the registry', function 
 
 test('schemas()->versions returns the ascending version integers', function () {
     $mock = new MockClient([
-        SchemaVersions::class => MockResponse::make(['data' => [1, 2, 3]], 200),
+        ListVersion::class => MockResponse::make(['data' => [1, 2, 3]], 200),
     ]);
 
     $connector = new GeneratedConnector;
@@ -88,7 +88,7 @@ test('schemas()->versions returns the ascending version integers', function () {
 
 test('schemas()->get returns a single schema by absolute id', function () {
     $mock = new MockClient([
-        GetSchema::class => MockResponse::make(['data' => [
+        GetSchemaRegistry::class => MockResponse::make(['data' => [
             '$id' => 'numero/person-reading/1',
             'type' => 'object',
             'properties' => ['soulUrge' => []],
@@ -107,7 +107,7 @@ test('schemas()->get returns a single schema by absolute id', function () {
 
 test('schemas()->store registers a versioned schema and returns the $id', function () {
     $mock = new MockClient([
-        RegisterSchema::class => MockResponse::make([
+        CreateSchemaRegistry::class => MockResponse::make([
             'data' => ['$id' => 'thingsontv/tv-article/4'],
             'message' => 'Schema version frozen; instance migration enqueued.',
         ], 201),
@@ -123,7 +123,7 @@ test('schemas()->store registers a versioned schema and returns the $id', functi
 
     // The POST body wraps the full schema document under `schema`, as the server's store() expects.
     $mock->assertSent(function (Request $request) use ($schema): bool {
-        return $request instanceof RegisterSchema
+        return $request instanceof CreateSchemaRegistry
             && ($request->body()?->all()['schema'] ?? null) === $schema;
     });
 });

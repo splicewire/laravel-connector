@@ -10,7 +10,7 @@ use Splicewire\Client\Requests\Compositions\ExportComposition;
 use Splicewire\Client\Requests\Compositions\GenerateComposition;
 use Splicewire\Client\Requests\Compositions\GetComposition;
 use Splicewire\Client\Requests\Compositions\PublishComposition;
-use Splicewire\Client\Requests\Compositions\TriggerRender;
+use Splicewire\Client\Requests\Compositions\RenderComposition;
 use Splicewire\Client\Requests\Compositions\UpdateComposition;
 use Splicewire\Client\Resource;
 use Splicewire\Composition\Io\StructuredExport;
@@ -100,7 +100,7 @@ class Compositions extends Resource
      */
     public function triggerRenderComposition(string $id): Response
     {
-        return $this->connector->send(new TriggerRender($id));
+        return $this->connector->send(new RenderComposition($id));
     }
 
     /**

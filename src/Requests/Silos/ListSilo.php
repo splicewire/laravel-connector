@@ -11,7 +11,7 @@ use Saloon\Http\Request;
  * Filter according to
  * [eloquent-filters](https://github.com/mehdi-fathi/eloquent-filter#Simple-Examples)
  */
-class ListSilos extends Request
+class ListSilo extends Request
 {
     protected Method $method = Method::GET;
 

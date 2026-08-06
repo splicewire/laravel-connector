@@ -8,7 +8,7 @@ use Saloon\Http\Request;
 /**
  * List the tenant's ContextScopes.
  */
-class ListContextScopes extends Request
+class ListContextScope extends Request
 {
     protected Method $method = Method::GET;
 

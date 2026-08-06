@@ -19,9 +19,9 @@ use Splicewire\Client\Data\MediaRef;
 use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\Compositions\CreateComposition;
 use Splicewire\Client\Requests\Compositions\GetComposition;
-use Splicewire\Client\Requests\Compositions\TriggerRender;
+use Splicewire\Client\Requests\Compositions\RenderComposition;
 use Splicewire\Client\Requests\Compositions\UpdateComposition;
-use Splicewire\Client\Requests\Fragments\AttachMedia;
+use Splicewire\Client\Requests\Fragments\CreateAttach;
 
 function renderWireConnector(array $mock): GeneratedConnector
 {
@@ -33,7 +33,7 @@ function renderWireConnector(array $mock): GeneratedConnector
 
 test('compositions()->triggerRender posts to the render endpoint and returns the pending composition', function () {
     $connector = renderWireConnector([
-        TriggerRender::class => MockResponse::make([
+        RenderComposition::class => MockResponse::make([
             'data' => [
                 'id' => 'comp-1',
                 'profile' => 'music',
@@ -52,7 +52,7 @@ test('compositions()->triggerRender posts to the render endpoint and returns the
         ->and($composition->renderStatus)->toBe('pending')
         ->and($composition->render)->toBeNull();
 
-    $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof TriggerRender
+    $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof RenderComposition
         && $request->resolveEndpoint() === '/api/v1/splice/compositions/comp-1/render');
 });
 
@@ -196,7 +196,7 @@ test('compositions()->update posts the same body shape to the composition id', f
 
 test('fragments()->attach uploads multipart `file` and parses the media uuid off data.media.0', function () {
     $connector = renderWireConnector([
-        AttachMedia::class => MockResponse::make([
+        CreateAttach::class => MockResponse::make([
             'data' => [
                 'id' => 'frag-1',
                 'name' => 'verse-guide.mid',
@@ -221,7 +221,7 @@ test('fragments()->attach uploads multipart `file` and parses the media uuid off
         ->and($media->attributes['mime_type'])->toBe('audio/midi');
 
     $connector->getMockClient()->assertSent(function ($request): bool {
-        if (! $request instanceof AttachMedia || $request->resolveEndpoint() !== '/api/v1/fragments/attach') {
+        if (! $request instanceof CreateAttach || $request->resolveEndpoint() !== '/api/v1/fragments/attach') {
             return false;
         }
 

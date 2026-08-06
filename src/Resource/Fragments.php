@@ -4,12 +4,12 @@ namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
 use Splicewire\Client\Data\MediaRef;
-use Splicewire\Client\Requests\Fragments\AttachMedia;
+use Splicewire\Client\Requests\Fragments\CreateAttach;
 use Splicewire\Client\Requests\Fragments\CreateFragment;
 use Splicewire\Client\Requests\Fragments\DeleteFragment;
 use Splicewire\Client\Requests\Fragments\GetFragment;
-use Splicewire\Client\Requests\Fragments\GetUploadStatus;
-use Splicewire\Client\Requests\Fragments\ListFragments;
+use Splicewire\Client\Requests\Fragments\GetUpload;
+use Splicewire\Client\Requests\Fragments\ListFragment;
 use Splicewire\Client\Requests\Fragments\UpdateFragment;
 use Splicewire\Client\Requests\Fragments\UploadSpreadsheet;
 use Splicewire\Client\Resource;
@@ -26,7 +26,7 @@ class Fragments extends Resource
      */
     public function getUploadStatus(string $id): Response
     {
-        return $this->connector->send(new GetUploadStatus($id));
+        return $this->connector->send(new GetUpload($id));
     }
 
     /**
@@ -55,7 +55,7 @@ class Fragments extends Resource
 
     public function listFragments(): Response
     {
-        return $this->connector->send(new ListFragments);
+        return $this->connector->send(new ListFragment);
     }
 
     public function createFragment(): Response
@@ -79,7 +79,7 @@ class Fragments extends Resource
      */
     public function attachMedia(mixed $file, string $fileName): Response
     {
-        return $this->connector->send(new AttachMedia($file, $fileName));
+        return $this->connector->send(new CreateAttach($file, $fileName));
     }
 
     /**

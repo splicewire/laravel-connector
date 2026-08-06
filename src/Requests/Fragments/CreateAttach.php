@@ -14,7 +14,7 @@ use Saloon\Traits\Body\HasMultipartBody;
  * response surfaces the attached media (`data.media.0.uuid`) so the upload can
  * be referenced from elsewhere, e.g. a music cell's melody_ref.
  */
-class AttachMedia extends Request implements HasBody
+class CreateAttach extends Request implements HasBody
 {
     use HasMultipartBody;
 

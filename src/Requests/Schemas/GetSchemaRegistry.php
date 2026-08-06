@@ -10,7 +10,7 @@ use Saloon\Http\Request;
  * (`<base>/<name>/<version>`). The `$id` is embedded raw — the server route
  * captures the whole tail (`->where('id', '.*')`).
  */
-class GetSchema extends Request
+class GetSchemaRegistry extends Request
 {
     protected Method $method = Method::GET;
 

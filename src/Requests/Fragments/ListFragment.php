@@ -12,7 +12,7 @@ use Saloon\Http\Request;
  * documentation](https://spatie.be/docs/laravel-query-builder/v5/features/filtering) for filtering and
  * sorting parameters.
  */
-class ListFragments extends Request
+class ListFragment extends Request
 {
     protected Method $method = Method::GET;
 

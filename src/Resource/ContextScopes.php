@@ -5,7 +5,7 @@ namespace Splicewire\Client\Resource;
 use Saloon\Http\Response;
 use Splicewire\Client\Requests\ContextScopes\CreateContextScope;
 use Splicewire\Client\Requests\ContextScopes\GetContextScope;
-use Splicewire\Client\Requests\ContextScopes\ListContextScopes;
+use Splicewire\Client\Requests\ContextScopes\ListContextScope;
 use Splicewire\Client\Resource;
 
 /**
@@ -18,7 +18,7 @@ class ContextScopes extends Resource
 {
     public function listContextScopes(): Response
     {
-        return $this->connector->send(new ListContextScopes);
+        return $this->connector->send(new ListContextScope);
     }
 
     public function getContextScope(string $id): Response

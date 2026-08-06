@@ -8,7 +8,7 @@ use Saloon\Http\Request;
 /**
  * getUploadStatus
  */
-class GetUploadStatus extends Request
+class GetUpload extends Request
 {
     protected Method $method = Method::GET;
 

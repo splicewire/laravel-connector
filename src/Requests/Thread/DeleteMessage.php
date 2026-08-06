@@ -8,7 +8,7 @@ use Saloon\Http\Request;
 /**
  * deleteThreadMessages
  */
-class DeleteThreadMessages extends Request
+class DeleteMessage extends Request
 {
     protected Method $method = Method::DELETE;
 

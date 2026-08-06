@@ -9,7 +9,7 @@ use Saloon\Http\Request;
  * The entity's lifecycle run timeline (`{data: CircuitRunData[]}`, newest first) — "how has this
  * entity's standing moved" in one call.
  */
-class GetRuns extends Request
+class ListRun extends Request
 {
     protected Method $method = Method::GET;
 

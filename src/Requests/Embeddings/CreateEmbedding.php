@@ -12,7 +12,7 @@ use Saloon\Traits\Body\HasJsonBody;
  *
  * Create or update an embedding.
  */
-class UpsertEmbedding extends Request implements HasBody
+class CreateEmbedding extends Request implements HasBody
 {
     use HasJsonBody;
 

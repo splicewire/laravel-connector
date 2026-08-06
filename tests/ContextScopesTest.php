@@ -5,7 +5,7 @@ use Saloon\Http\Faking\MockResponse;
 use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\ContextScopes\CreateContextScope;
 use Splicewire\Client\Requests\ContextScopes\GetContextScope;
-use Splicewire\Client\Requests\ContextScopes\ListContextScopes;
+use Splicewire\Client\Requests\ContextScopes\ListContextScope;
 
 /**
  * Issue 08 (client seam) — the scope-authoring path: a satellite composes a reusable corpus
@@ -61,13 +61,13 @@ test('contextScopes()->getContextScope fetches by id', function () {
 
 test('contextScopes()->listContextScopes hits the index', function () {
     $connector = contextScopeConnector([
-        ListContextScopes::class => MockResponse::make(['data' => []]),
+        ListContextScope::class => MockResponse::make(['data' => []]),
     ]);
 
     $connector->contextScopes()->listContextScopes();
 
     $connector->getMockClient()->assertSent(function ($request): bool {
-        return $request instanceof ListContextScopes
+        return $request instanceof ListContextScope
             && $request->resolveEndpoint() === '/api/v1/context-scopes';
     });
 });

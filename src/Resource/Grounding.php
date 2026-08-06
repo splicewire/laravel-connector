@@ -4,7 +4,7 @@ namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
 use Splicewire\Client\Data\CoherenceAnalysis;
-use Splicewire\Client\Requests\Grounding\AnalyzeCoherence;
+use Splicewire\Client\Requests\Grounding\CreateCoherence;
 use Splicewire\Client\Resource;
 
 /**
@@ -23,7 +23,7 @@ class Grounding extends Resource
      */
     public function coherence(array $sources, array $config): Response
     {
-        return $this->connector->send(new AnalyzeCoherence($sources, $config));
+        return $this->connector->send(new CreateCoherence($sources, $config));
     }
 
     /**

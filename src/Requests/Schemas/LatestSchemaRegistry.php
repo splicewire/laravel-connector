@@ -9,7 +9,7 @@ use Saloon\Http\Request;
  * Resolve a bare stem (`<base>/<name>`) to its LATEST registered version:
  * `{$id, version, schema}`. Unknown stem → 404.
  */
-class LatestSchema extends Request
+class LatestSchemaRegistry extends Request
 {
     protected Method $method = Method::GET;
 

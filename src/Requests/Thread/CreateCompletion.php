@@ -10,7 +10,7 @@ use Saloon\Traits\Body\HasJsonBody;
 /**
  * threadMessageCompletion
  */
-class ThreadMessageCompletion extends Request implements HasBody
+class CreateCompletion extends Request implements HasBody
 {
     use HasJsonBody;
 

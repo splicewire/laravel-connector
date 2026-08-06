@@ -9,7 +9,7 @@ use Saloon\Http\Request;
  * List the ascending version integers registered for a stem (`<base>/<name>`),
  * so a satellite can pin a specific version deliberately. Unknown stem → 404.
  */
-class SchemaVersions extends Request
+class ListVersion extends Request
 {
     protected Method $method = Method::GET;
 

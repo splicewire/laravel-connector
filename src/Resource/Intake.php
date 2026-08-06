@@ -4,12 +4,12 @@ namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
 use Splicewire\Client\Data\IntakeEntity;
-use Splicewire\Client\Requests\Intake\GetCompleteness;
-use Splicewire\Client\Requests\Intake\GetRuns;
-use Splicewire\Client\Requests\Intake\ProvisionEntity;
+use Splicewire\Client\Requests\Intake\CompletenessEntity;
+use Splicewire\Client\Requests\Intake\ListRun;
+use Splicewire\Client\Requests\Intake\CreateEntity;
 use Splicewire\Client\Requests\Intake\ReassessEntity;
 use Splicewire\Client\Requests\Intake\RelaySection;
-use Splicewire\Client\Requests\Intake\SubmitSection;
+use Splicewire\Client\Requests\Intake\UpdateSection;
 use Splicewire\Client\Resource;
 
 /**
@@ -25,7 +25,7 @@ class Intake extends Resource
 {
     public function provisionEntityResponse(string $name, string $definitionRef): Response
     {
-        return $this->connector->send(new ProvisionEntity($name, $definitionRef));
+        return $this->connector->send(new CreateEntity($name, $definitionRef));
     }
 
     /**
@@ -44,12 +44,12 @@ class Intake extends Resource
      */
     public function submitSection(string $entityId, string $section, array $fields): Response
     {
-        return $this->connector->send(new SubmitSection($entityId, $section, $fields));
+        return $this->connector->send(new UpdateSection($entityId, $section, $fields));
     }
 
     public function completenessResponse(string $entityId): Response
     {
-        return $this->connector->send(new GetCompleteness($entityId));
+        return $this->connector->send(new CompletenessEntity($entityId));
     }
 
     /**
@@ -66,7 +66,7 @@ class Intake extends Resource
 
     public function runsResponse(string $entityId): Response
     {
-        return $this->connector->send(new GetRuns($entityId));
+        return $this->connector->send(new ListRun($entityId));
     }
 
     /**

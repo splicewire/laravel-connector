@@ -7,10 +7,10 @@ use Splicewire\Client\Requests\Thread\CreateThread;
 use Splicewire\Client\Requests\Thread\CreateThreadMessage;
 use Splicewire\Client\Requests\Thread\DeleteThread;
 use Splicewire\Client\Requests\Thread\DeleteThreadMessage;
-use Splicewire\Client\Requests\Thread\DeleteThreadMessages;
+use Splicewire\Client\Requests\Thread\DeleteMessage;
 use Splicewire\Client\Requests\Thread\GetThread;
-use Splicewire\Client\Requests\Thread\ListThreads;
-use Splicewire\Client\Requests\Thread\ThreadMessageCompletion;
+use Splicewire\Client\Requests\Thread\ListThread;
+use Splicewire\Client\Requests\Thread\CreateCompletion;
 use Splicewire\Client\Requests\Thread\UpdateThread;
 use Splicewire\Client\Requests\Thread\UpdateThreadMessage;
 use Splicewire\Client\Resource;
@@ -19,7 +19,7 @@ class Thread extends Resource
 {
     public function listThreads(): Response
     {
-        return $this->connector->send(new ListThreads);
+        return $this->connector->send(new ListThread);
     }
 
     public function createThread(): Response
@@ -56,7 +56,7 @@ class Thread extends Resource
      */
     public function deleteThreadMessages(string $id): Response
     {
-        return $this->connector->send(new DeleteThreadMessages($id));
+        return $this->connector->send(new DeleteMessage($id));
     }
 
     /**
@@ -64,7 +64,7 @@ class Thread extends Resource
      */
     public function threadMessageCompletion(string $id): Response
     {
-        return $this->connector->send(new ThreadMessageCompletion($id));
+        return $this->connector->send(new CreateCompletion($id));
     }
 
     public function createThreadMessage(): Response

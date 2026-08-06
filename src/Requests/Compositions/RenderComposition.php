@@ -12,7 +12,7 @@ use Saloon\Http\Request;
  * composition and are read back via GetComposition (webhook sync-down + poll
  * reconcile is the standing return path).
  */
-class TriggerRender extends Request
+class RenderComposition extends Request
 {
     protected Method $method = Method::POST;
 

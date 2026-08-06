@@ -10,7 +10,7 @@ use Saloon\Http\Request;
  *
  * Find embeddings similar to an input.
  */
-class GetSimilarEmbeddings extends Request
+class ListSimilar extends Request
 {
     protected Method $method = Method::GET;
 

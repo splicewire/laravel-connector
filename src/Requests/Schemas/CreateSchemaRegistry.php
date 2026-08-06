@@ -15,7 +15,7 @@ use Saloon\Traits\Body\HasJsonBody;
  * carry an absolute versioned `$id`. Re-posting the identical shape is an idempotent no-op;
  * a changed shape under the same `$id` is rejected 409 (write-once immutability).
  */
-class RegisterSchema extends Request implements HasBody
+class CreateSchemaRegistry extends Request implements HasBody
 {
     use HasJsonBody;
 

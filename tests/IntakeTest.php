@@ -4,12 +4,12 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Splicewire\Client\Data\IntakeEntity;
 use Splicewire\Client\GeneratedConnector;
-use Splicewire\Client\Requests\Intake\GetCompleteness;
-use Splicewire\Client\Requests\Intake\GetRuns;
-use Splicewire\Client\Requests\Intake\ProvisionEntity;
+use Splicewire\Client\Requests\Intake\CompletenessEntity;
+use Splicewire\Client\Requests\Intake\ListRun;
+use Splicewire\Client\Requests\Intake\CreateEntity;
 use Splicewire\Client\Requests\Intake\ReassessEntity;
 use Splicewire\Client\Requests\Intake\RelaySection;
-use Splicewire\Client\Requests\Intake\SubmitSection;
+use Splicewire\Client\Requests\Intake\UpdateSection;
 
 function intakeConnector(array $mock): GeneratedConnector
 {
@@ -23,7 +23,7 @@ function intakeConnector(array $mock): GeneratedConnector
 
 test('intake()->provisionEntity provisions a durable Entity and returns a typed record', function () {
     $connector = intakeConnector([
-        ProvisionEntity::class => MockResponse::make([
+        CreateEntity::class => MockResponse::make([
             'data' => [
                 'id' => 'ent_1',
                 'name' => 'Acme LLC',
@@ -42,7 +42,7 @@ test('intake()->provisionEntity provisions a durable Entity and returns a typed 
         ->and($entity->siloId)->toBe('silo_1');
 
     $connector->getMockClient()->assertSent(function ($request): bool {
-        return $request instanceof ProvisionEntity
+        return $request instanceof CreateEntity
             && $request->resolveEndpoint() === '/api/v1/intake/entities'
             && $request->body()->all() === ['name' => 'Acme LLC', 'definition_ref' => 'merchant.v1'];
     });
@@ -53,7 +53,7 @@ test('intake()->provisionEntity provisions a durable Entity and returns a typed 
 
 test('intake()->submitSection posts fields to the entity+section path', function () {
     $connector = intakeConnector([
-        SubmitSection::class => MockResponse::make(['submission_id' => 'sub_1'], 201),
+        UpdateSection::class => MockResponse::make(['submission_id' => 'sub_1'], 201),
     ]);
 
     $response = $connector->intake()->submitSection('ent_1', 'ownership', ['owner' => 'Jane']);
@@ -61,7 +61,7 @@ test('intake()->submitSection posts fields to the entity+section path', function
     expect($response->json('submission_id'))->toBe('sub_1');
 
     $connector->getMockClient()->assertSent(function ($request): bool {
-        return $request instanceof SubmitSection
+        return $request instanceof UpdateSection
             && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/sections/ownership'
             && $request->body()->all() === ['fields' => ['owner' => 'Jane']];
     });
@@ -69,7 +69,7 @@ test('intake()->submitSection posts fields to the entity+section path', function
 
 test('intake()->completeness reads the completeness report', function () {
     $connector = intakeConnector([
-        GetCompleteness::class => MockResponse::make([
+        CompletenessEntity::class => MockResponse::make([
             'sections' => ['ownership' => 'satisfied', 'banking' => 'missing'],
         ], 200),
     ]);
@@ -78,13 +78,13 @@ test('intake()->completeness reads the completeness report', function () {
 
     expect($report)->toBe(['sections' => ['ownership' => 'satisfied', 'banking' => 'missing']]);
 
-    $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof GetCompleteness
+    $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof CompletenessEntity
         && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/completeness');
 });
 
 test('intake()->runs returns the lifecycle timeline rows', function () {
     $connector = intakeConnector([
-        GetRuns::class => MockResponse::make([
+        ListRun::class => MockResponse::make([
             'data' => [
                 ['id' => 'run_2', 'status' => 'complete'],
                 ['id' => 'run_1', 'status' => 'complete'],
@@ -97,7 +97,7 @@ test('intake()->runs returns the lifecycle timeline rows', function () {
     expect($runs)->toHaveCount(2)
         ->and($runs[0]['id'])->toBe('run_2');
 
-    $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof GetRuns
+    $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof ListRun
         && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/runs');
 });
 

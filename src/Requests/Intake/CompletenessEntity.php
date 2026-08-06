@@ -9,7 +9,7 @@ use Saloon\Http\Request;
  * The entity's completeness read: satisfied/partial/missing per section, so a satellite can drive
  * its own "what's left" UI without duplicating the platform's completeness rules.
  */
-class GetCompleteness extends Request
+class CompletenessEntity extends Request
 {
     protected Method $method = Method::GET;
 
