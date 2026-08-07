@@ -59,12 +59,12 @@ test('contextScopes()->getContextScope fetches by id', function () {
     });
 });
 
-test('contextScopes()->listContextScopes hits the index', function () {
+test('contextScopes()->listContextScope hits the index', function () {
     $connector = contextScopeConnector([
         ListContextScope::class => MockResponse::make(['data' => []]),
     ]);
 
-    $connector->contextScopes()->listContextScopes();
+    $connector->contextScopes()->listContextScope();
 
     $connector->getMockClient()->assertSent(function ($request): bool {
         return $request instanceof ListContextScope
