@@ -6,20 +6,18 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * listFragments
+ * List Fragments
  *
- * Refer to [query builder
- * documentation](https://spatie.be/docs/laravel-query-builder/v5/features/filtering) for filtering and
- * sorting parameters.
+ * Refer to [query builder documentation](https://spatie.be/docs/laravel-query-builder/v5/features/filtering) for filtering and sorting parameters.
  */
 class ListFragment extends Request
 {
     protected Method $method = Method::GET;
 
+    public function __construct() {}
+
     public function resolveEndpoint(): string
     {
         return '/api/v1/fragments';
     }
-
-    public function __construct() {}
 }

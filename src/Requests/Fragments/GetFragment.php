@@ -6,16 +6,11 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * getFragment
+ * Get Fragment
  */
 class GetFragment extends Request
 {
     protected Method $method = Method::GET;
-
-    public function resolveEndpoint(): string
-    {
-        return "/api/v1/fragments/{$this->id}";
-    }
 
     /**
      * @param  string  $id  The ID of the fragment.
@@ -23,4 +18,9 @@ class GetFragment extends Request
     public function __construct(
         protected string $id,
     ) {}
+
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/fragments/{$this->id}";
+    }
 }

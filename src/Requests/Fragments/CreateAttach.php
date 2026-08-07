@@ -9,10 +9,10 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasMultipartBody;
 
 /**
- * Attach a file as an Attachment Fragment (unindexed, no Silo) — the
- * guide-upload seam (music-render-wire): multipart field `file`, and the
- * response surfaces the attached media (`data.media.0.uuid`) so the upload can
- * be referenced from elsewhere, e.g. a music cell's melody_ref.
+ * Attach File
+ *
+ * Upload a file (PDF or image) as an Attachment Fragment (unindexed, no Silo).
+ * Pass `also_ingest=true` to promote to the ingest preset instead.
  */
 class CreateAttach extends Request implements HasBody
 {
@@ -23,10 +23,15 @@ class CreateAttach extends Request implements HasBody
     /**
      * @param  mixed  $file  The file contents (string, resource, or StreamInterface).
      * @param  string  $fileName  The client file name (drives server-side type sniffing).
+     * @param  array<string, mixed>  $tags
+     * @param  array<string, mixed>  $siloIds
      */
     public function __construct(
         protected mixed $file,
         protected string $fileName,
+        protected array $tags = [],
+        protected ?bool $alsoIngest = null,
+        protected array $siloIds = [],
     ) {}
 
     public function resolveEndpoint(): string
@@ -38,6 +43,9 @@ class CreateAttach extends Request implements HasBody
     {
         return [
             new MultipartValue(name: 'file', value: $this->file, filename: $this->fileName),
+            ...array_map(fn ($value) => new MultipartValue(name: 'tags', value: $value), $this->tags),
+            ...($this->alsoIngest === null ? [] : [new MultipartValue(name: 'alsoIngest', value: $this->alsoIngest ? '1' : '0')]),
+            ...array_map(fn ($value) => new MultipartValue(name: 'siloIds', value: $value), $this->siloIds),
         ];
     }
 }
