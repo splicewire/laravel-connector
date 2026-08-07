@@ -14,7 +14,7 @@ class GetAmediaItemsContents extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/media/{$this->id}/content";
+        return "/api/v1/media/{$this->id}/op/download";
     }
 
     /**

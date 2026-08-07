@@ -3,14 +3,13 @@
 namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
+use Splicewire\Client\Requests\Thread\CreateCompletion;
 use Splicewire\Client\Requests\Thread\CreateThread;
-use Splicewire\Client\Requests\Thread\CreateThreadMessage;
+use Splicewire\Client\Requests\Thread\DeleteMessage;
 use Splicewire\Client\Requests\Thread\DeleteThread;
 use Splicewire\Client\Requests\Thread\DeleteThreadMessage;
-use Splicewire\Client\Requests\Thread\DeleteMessage;
 use Splicewire\Client\Requests\Thread\GetThread;
 use Splicewire\Client\Requests\Thread\ListThread;
-use Splicewire\Client\Requests\Thread\CreateCompletion;
 use Splicewire\Client\Requests\Thread\UpdateThread;
 use Splicewire\Client\Requests\Thread\UpdateThreadMessage;
 use Splicewire\Client\Resource;
@@ -65,11 +64,6 @@ class Thread extends Resource
     public function threadMessageCompletion(string $id): Response
     {
         return $this->connector->send(new CreateCompletion($id));
-    }
-
-    public function createThreadMessage(): Response
-    {
-        return $this->connector->send(new CreateThreadMessage);
     }
 
     /**

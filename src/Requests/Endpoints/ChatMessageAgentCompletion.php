@@ -18,7 +18,7 @@ class ChatMessageAgentCompletion extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/chats/{$this->id}/completions";
+        return "/api/v1/threads/{$this->id}/completions";
     }
 
     /**
