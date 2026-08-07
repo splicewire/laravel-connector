@@ -6,16 +6,11 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * deleteThread
+ * Delete Thread
  */
 class DeleteThread extends Request
 {
     protected Method $method = Method::DELETE;
-
-    public function resolveEndpoint(): string
-    {
-        return "/api/v1/threads/{$this->id}";
-    }
 
     /**
      * @param  string  $id  The ID of the thread.
@@ -23,4 +18,9 @@ class DeleteThread extends Request
     public function __construct(
         protected string $id,
     ) {}
+
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/threads/{$this->id}";
+    }
 }

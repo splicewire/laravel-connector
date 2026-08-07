@@ -6,16 +6,13 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * deleteThreadMessage
+ * DELETE a message (substrate-native): a lineage-consistent prune of the substrate message + its
+ * downstream subtree, repairing the selection pointer that referenced it so the linear conversation never
+ * dangles ({@see SubstrateMessage::pruneVariant()}). Returns the deleted message's wire shape.
  */
 class DeleteThreadMessage extends Request
 {
     protected Method $method = Method::DELETE;
-
-    public function resolveEndpoint(): string
-    {
-        return "/api/v1/thread-messages/{$this->id}";
-    }
 
     /**
      * @param  string  $id  The ID of the thread message.
@@ -23,4 +20,9 @@ class DeleteThreadMessage extends Request
     public function __construct(
         protected string $id,
     ) {}
+
+    public function resolveEndpoint(): string
+    {
+        return "/api/v1/thread-messages/{$this->id}";
+    }
 }

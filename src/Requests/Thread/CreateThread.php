@@ -8,7 +8,7 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * createThread
+ * Create Thread
  */
 class CreateThread extends Request implements HasBody
 {
@@ -16,10 +16,51 @@ class CreateThread extends Request implements HasBody
 
     protected Method $method = Method::POST;
 
+    /**
+     * @param  array<string, mixed>  $modelParams
+     * @param  array<string, mixed>  $tools
+     * @param  array<string, mixed>  $tags
+     * @param  array<string, mixed>  $silos
+     * @param  array<string, mixed>  $contextScopes
+     * @param  array<string, mixed>  $instructionFragments
+     * @param  array<string, mixed>  $fileFragments
+     * @param  array<string, mixed>  $messages
+     */
+    public function __construct(
+        protected ?string $id = null,
+        protected ?string $agentId = null,
+        protected ?string $title = null,
+        protected ?string $model = null,
+        protected array $modelParams = [],
+        protected array $tools = [],
+        protected array $tags = [],
+        protected array $silos = [],
+        protected array $contextScopes = [],
+        protected array $instructionFragments = [],
+        protected array $fileFragments = [],
+        protected array $messages = [],
+    ) {}
+
     public function resolveEndpoint(): string
     {
         return '/api/v1/threads';
     }
 
-    public function __construct() {}
+    protected function defaultBody(): array
+    {
+        return [
+            'id' => $this->id,
+            'agentId' => $this->agentId,
+            'title' => $this->title,
+            'model' => $this->model,
+            'modelParams' => $this->modelParams,
+            'tools' => $this->tools,
+            'tags' => $this->tags,
+            'silos' => $this->silos,
+            'contextScopes' => $this->contextScopes,
+            'instructionFragments' => $this->instructionFragments,
+            'fileFragments' => $this->fileFragments,
+            'messages' => $this->messages,
+        ];
+    }
 }
