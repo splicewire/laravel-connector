@@ -1,4 +1,4 @@
-# splicewire/client
+# splicewire/laravel-connector
 
 The PHP API client for Splicewire — a [Saloon](https://docs.saloon.dev) connector over the
 `/api/v1` HTTP surface, with domain-grouped request classes, resource accessors, and typed DTOs.

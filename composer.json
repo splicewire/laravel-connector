@@ -1,5 +1,5 @@
 {
-    "name": "splicewire/client",
+    "name": "splicewire/laravel-connector",
     "description": "API Client for Splicewire",
     "autoload": {
         "psr-4": {
