@@ -8,9 +8,12 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * Submit (or re-submit to update) ONE section of an entity's intake. A re-submission supersedes as
- * the section's current answer while the prior stays on the timeline. Rides the connector's tenant
- * bearer — the guest-token path is a browser flow, not this service client.
+ * Update Section
+ *
+ * Submit (or re-submit to update) ONE section of an entity's intake. Accepts either an
+ * authenticated tenant user or a guest token scoped to exactly this entity+section — a
+ * section-scoped guest can only touch its own section (a mismatch is 403), and a re-submission
+ * supersedes as the section's current answer while the prior stays on the timeline.
  */
 class UpdateSection extends Request implements HasBody
 {
@@ -19,21 +22,25 @@ class UpdateSection extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param  array<string, mixed>  $fields
+     * @param  string  $entity  The entity.
+     * @param  string  $section  The section.
+     * @param  array<string, mixed>  $fields  The section's answer fields.
      */
     public function __construct(
-        protected string $entityId,
+        protected string $entity,
         protected string $section,
         protected array $fields,
     ) {}
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/intake/entities/'.$this->entityId.'/sections/'.$this->section;
+        return "/api/v1/intake/entities/{$this->entity}/sections/{$this->section}";
     }
 
     protected function defaultBody(): array
     {
-        return ['fields' => $this->fields];
+        return [
+            'fields' => $this->fields,
+        ];
     }
 }

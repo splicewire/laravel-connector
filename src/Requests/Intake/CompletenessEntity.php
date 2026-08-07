@@ -6,19 +6,23 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * The entity's completeness read: satisfied/partial/missing per section, so a satellite can drive
- * its own "what's left" UI without duplicating the platform's completeness rules.
+ * Completeness Entity
+ *
+ * The entity's completeness read: satisfied/partial/missing per section.
  */
 class CompletenessEntity extends Request
 {
     protected Method $method = Method::GET;
 
+    /**
+     * @param  string  $entity  The entity.
+     */
     public function __construct(
-        protected string $entityId,
+        protected string $entity,
     ) {}
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/intake/entities/'.$this->entityId.'/completeness';
+        return "/api/v1/intake/entities/{$this->entity}/completeness";
     }
 }
