@@ -6,8 +6,10 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * List the ascending version integers registered for a stem (`<base>/<name>`),
- * so a satellite can pin a specific version deliberately. Unknown stem → 404.
+ * List Version
+ *
+ * The ascending version integers registered for a stem, so a client can pick a
+ * specific version deliberately. Unknown stem → 404.
  */
 class ListVersion extends Request
 {
@@ -19,6 +21,6 @@ class ListVersion extends Request
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/schema-registry/'.ltrim($this->stem, '/').'/versions';
+        return "/api/v1/schema-registry/{$this->stem}/versions";
     }
 }
