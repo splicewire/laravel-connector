@@ -8,7 +8,7 @@ use Splicewire\Client\Resource;
 
 class Silos extends Resource
 {
-    public function listSilos(): Response
+    public function listSilo(): Response
     {
         return $this->connector->send(new ListSilo);
     }

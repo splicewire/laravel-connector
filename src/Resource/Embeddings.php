@@ -3,18 +3,18 @@
 namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
-use Splicewire\Client\Requests\Embeddings\ListSimilar;
 use Splicewire\Client\Requests\Embeddings\CreateEmbedding;
+use Splicewire\Client\Requests\Embeddings\ListSimilar;
 use Splicewire\Client\Resource;
 
 class Embeddings extends Resource
 {
-    public function upsertEmbedding(): Response
+    public function createEmbedding(?string $input = null, ?string $model = null): Response
     {
-        return $this->connector->send(new CreateEmbedding);
+        return $this->connector->send(new CreateEmbedding($input, $model));
     }
 
-    public function getSimilarEmbeddings(): Response
+    public function listSimilar(): Response
     {
         return $this->connector->send(new ListSimilar);
     }
