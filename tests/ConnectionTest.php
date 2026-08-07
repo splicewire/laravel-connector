@@ -5,7 +5,7 @@ use Illuminate\Cache\Repository;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Splicewire\Client\Requests\Auth\Login;
-use Splicewire\Client\Requests\Models\ListModels;
+use Splicewire\Client\Requests\Models\ListModel;
 use Splicewire\Client\SplicewireConnector;
 
 // The connector is token-only (ADR-0108): constructed with a base URL and a
@@ -13,7 +13,7 @@ use Splicewire\Client\SplicewireConnector;
 // round-trip. We assert observable wire behavior, not private connector state.
 test('a token-constructed connector bears that token and makes no login request', function () {
     $mock = new MockClient([
-        ListModels::class => MockResponse::make(['data' => []], 200),
+        ListModel::class => MockResponse::make(['data' => []], 200),
         // A login should never be attempted; fail loudly if the connector tries.
         Login::class => MockResponse::make(['error' => 'login must not be called'], 500),
     ]);
@@ -22,11 +22,11 @@ test('a token-constructed connector bears that token and makes no login request'
     $connector = new SplicewireConnector('https://acme.app.splicewire.test', 'my-pat-token', $cache);
     $connector->withMockClient($mock);
 
-    $connector->models()->listModels();
+    $connector->models()->listModel();
 
     // The request went out bearing exactly the supplied token...
     $mock->assertSent(function ($request): bool {
-        return $request instanceof ListModels;
+        return $request instanceof ListModel;
     });
     expect($mock->getLastPendingRequest()->headers()->get('Authorization'))
         ->toBe('Bearer my-pat-token');
