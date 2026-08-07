@@ -4,14 +4,14 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Splicewire\Client\Data\Tenant;
 use Splicewire\Client\GeneratedConnector;
-use Splicewire\Client\Requests\Tenants\CreateTenant;
-use Splicewire\Client\Requests\Tenants\ListChildTenants;
-use Splicewire\Client\Requests\Tenants\ShowTenant;
+use Splicewire\Client\Requests\TenantBroker\CreateTenant;
+use Splicewire\Client\Requests\TenantBroker\GetTenant;
+use Splicewire\Client\Requests\TenantBroker\ListChild;
 
 function brokerConnector(array $mock): GeneratedConnector
 {
     $connector = new GeneratedConnector;
-    // The satellite's tenant:provision service token authenticates the admin surface.
+    // The satellite's tenant:provision service token authenticates the broker surface.
     $connector->withTokenAuth('service-token');
     $connector->withMockClient(new MockClient($mock));
 
@@ -43,14 +43,14 @@ test('tenants()->create provisions a brokered child and returns a typed 202 reco
             && $request->body()->all()['slug'] === 'shop';
     });
 
-    // The service token authenticates the admin surface (applied at send time).
+    // The service token authenticates the broker surface (applied at send time).
     expect($connector->getMockClient()->getLastPendingRequest()->headers()->get('Authorization'))
         ->toBe('Bearer service-token');
 });
 
 test('tenants()->show reports a brokered child current status', function () {
     $connector = brokerConnector([
-        ShowTenant::class => MockResponse::make([
+        GetTenant::class => MockResponse::make([
             'data' => ['id' => 'acme-shop', 'slug' => 'acme-shop', 'provisioningStatus' => 'active'],
         ], 200),
     ]);
@@ -63,7 +63,7 @@ test('tenants()->show reports a brokered child current status', function () {
 
 test('tenants()->listChildren returns the brokered children as typed records', function () {
     $connector = brokerConnector([
-        ListChildTenants::class => MockResponse::make([
+        ListChild::class => MockResponse::make([
             'data' => [
                 ['id' => 'acme-shop', 'slug' => 'acme-shop', 'parentTenantId' => 'acme', 'provisioningStatus' => 'active'],
                 ['id' => 'acme-cafe', 'slug' => 'acme-cafe', 'parentTenantId' => 'acme', 'provisioningStatus' => 'pending'],
@@ -78,8 +78,8 @@ test('tenants()->listChildren returns the brokered children as typed records', f
         ->and($children[0]->id)->toBe('acme-shop')
         ->and($children[1]->parentTenantId)->toBe('acme');
 
-    $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof ListChildTenants
-        && $request->resolveEndpoint() === '/api/admin/tenants/acme/children');
+    $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof ListChild
+        && $request->resolveEndpoint() === '/api/v1/broker/tenants/acme/children');
 });
 
 test('a full server-shaped tenant envelope deserializes into an active typed record', function () {
@@ -87,7 +87,7 @@ test('a full server-shaped tenant envelope deserializes into an active typed rec
     // config/data.php): `provisioningStatus`, `parentTenantId`, `primaryHost`. The platform's
     // own contract test guards that the live response keeps these keys, so this stays honest.
     $connector = brokerConnector([
-        ShowTenant::class => MockResponse::make([
+        GetTenant::class => MockResponse::make([
             'data' => [
                 'id' => 'acme-shop',
                 'slug' => 'acme-shop',

@@ -4,9 +4,9 @@ namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
 use Splicewire\Client\Data\Tenant;
-use Splicewire\Client\Requests\Tenants\CreateTenant;
-use Splicewire\Client\Requests\Tenants\ListChildTenants;
-use Splicewire\Client\Requests\Tenants\ShowTenant;
+use Splicewire\Client\Requests\TenantBroker\CreateTenant;
+use Splicewire\Client\Requests\TenantBroker\GetTenant;
+use Splicewire\Client\Requests\TenantBroker\ListChild;
 use Splicewire\Client\Resource;
 
 /**
@@ -14,6 +14,13 @@ use Splicewire\Client\Resource;
  * Splicewire tenants it resells to its own customers, the same way it already calls
  * `compositions()`/`studio()`. Authenticated by the satellite's `tenant:provision`
  * service token (set on the connector), so no Root access is required.
+ *
+ * Promoted to the versioned contract at `/api/v1/broker/tenants*` (ADR-0182): the
+ * request classes now regenerate from the spec. This Resource stays a HAND HYBRID —
+ * it adds typed `Tenant`-returning methods over the raw sends the generator emits,
+ * because the broker ops carry no `->returns()` DTO the spec can map (same hybrid
+ * ruling as Studio/Compositions/Schemas/Intake). Only this file is deny-listed; the
+ * three requests are generated.
  */
 class TenantBroker extends Resource
 {
@@ -23,7 +30,16 @@ class TenantBroker extends Resource
      */
     public function createResponse(array $payload): Response
     {
-        return $this->connector->send(new CreateTenant($payload));
+        return $this->connector->send(new CreateTenant(
+            slug: $payload['slug'],
+            name: $payload['name'] ?? null,
+            ownerEmail: $payload['owner_email'] ?? null,
+            planSlug: $payload['plan_slug'] ?? null,
+            scaffoldPackSlugs: $payload['scaffold_pack_slugs'] ?? [],
+            commitmentMonths: $payload['commitment_months'] ?? null,
+            callbackUrl: $payload['callback_url'] ?? null,
+            callbackToken: $payload['callback_token'] ?? null,
+        ));
     }
 
     /**
@@ -38,7 +54,7 @@ class TenantBroker extends Resource
 
     public function showResponse(string $id): Response
     {
-        return $this->connector->send(new ShowTenant($id));
+        return $this->connector->send(new GetTenant($id));
     }
 
     /**
@@ -51,7 +67,7 @@ class TenantBroker extends Resource
 
     public function listChildrenResponse(string $brokerId): Response
     {
-        return $this->connector->send(new ListChildTenants($brokerId));
+        return $this->connector->send(new ListChild($brokerId));
     }
 
     /**
