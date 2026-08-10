@@ -7,3 +7,4 @@
 .env
 composer.local.json
 /build
+CLAUDE.md
