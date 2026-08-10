@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "68647c8aead4471f1c8fe3825a34769f",
+    "content-hash": "470649d7b98c950ad69023dd9daa58ae",
     "packages": [
         {
             "name": "carbonphp/carbon-doctrine-types",
@@ -2430,7 +2430,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../rushing/laravel-pipeline-registry",
-                "reference": "d7711392b2f2b6781d6ec7fa8ea3319a3c8699f7"
+                "reference": "b2c3e501929917d37487fab90e0e0d4a54e7048c"
             },
             "require": {
                 "illuminate/console": "^11.0|^12.0|^13.0",
@@ -2500,7 +2500,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../rushing/laravel-popcorn",
-                "reference": "f343aa7bd816199b0e2f1c15967e8ff98e981688"
+                "reference": "9885cae10a6b55cb8200d3752412fcd5b7ed3db2"
             },
             "require": {
                 "illuminate/contracts": "^11.0|^12.0|^13.0",
@@ -2569,7 +2569,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../rushing/php-popcorn",
-                "reference": "8e64cb5f0b08886f8c629ccaa4884226fc6e1791"
+                "reference": "6900c7e4e2b0276a0328ef671883fcc3e2ca19dd"
             },
             "require": {
                 "php": "^8.3",
@@ -2730,16 +2730,16 @@
         },
         {
             "name": "saloonphp/saloon",
-            "version": "v3.x-dev",
+            "version": "v4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/saloonphp/saloon.git",
-                "reference": "8039c76132ca52d08c887407773a770c15ab04a0"
+                "reference": "1307b1d72cacdd2c9c20978cdf7a0b720b4bf3bb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/saloonphp/saloon/zipball/8039c76132ca52d08c887407773a770c15ab04a0",
-                "reference": "8039c76132ca52d08c887407773a770c15ab04a0",
+                "url": "https://api.github.com/repos/saloonphp/saloon/zipball/1307b1d72cacdd2c9c20978cdf7a0b720b4bf3bb",
+                "reference": "1307b1d72cacdd2c9c20978cdf7a0b720b4bf3bb",
                 "shasum": ""
             },
             "require": {
@@ -2799,7 +2799,7 @@
             ],
             "support": {
                 "issues": "https://github.com/saloonphp/saloon/issues",
-                "source": "https://github.com/saloonphp/saloon/tree/v3"
+                "source": "https://github.com/saloonphp/saloon/tree/v4.0.0"
             },
             "funding": [
                 {
@@ -2807,7 +2807,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-03-02T22:04:13+00:00"
+            "time": "2026-03-17T22:58:33+00:00"
         },
         {
             "name": "schemastud/laravel-data-schemas",
@@ -2815,7 +2815,7 @@
             "dist": {
                 "type": "path",
                 "url": "../../schemastud/laravel-data-schemas",
-                "reference": "eb00c4fcb0cef9e62682af2bcbb00c8c5702abe6"
+                "reference": "d85c63c951f4bde9b7ddbedd3467a1a026d43406"
             },
             "require": {
                 "galbar/jsonpath": "^3.0",
@@ -3112,7 +3112,7 @@
             "dist": {
                 "type": "path",
                 "url": "../laravel-composition-spine",
-                "reference": "b9a13a26b65bed1817d851980a9beef791659b20"
+                "reference": "2f415540ed445f987e2f9f0a3d9dd3506164ba04"
             },
             "require": {
                 "illuminate/support": "^11.0|^12.0|^13.0",
@@ -3176,7 +3176,7 @@
             "dist": {
                 "type": "path",
                 "url": "../laravel-grounding-spine",
-                "reference": "cbeb6f1b048e873c73ab7920ec7dc0506b18c5ce"
+                "reference": "ecd30e85c2ffdb6322bc9a0de94cbc72e6b5e4f3"
             },
             "require": {
                 "php": "^8.2",
