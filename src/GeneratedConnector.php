@@ -7,6 +7,7 @@ use Splicewire\Client\Resource\Auth;
 use Splicewire\Client\Resource\Compositions;
 use Splicewire\Client\Resource\ContextScopes;
 use Splicewire\Client\Resource\Embeddings;
+use Splicewire\Client\Resource\Extensions;
 use Splicewire\Client\Resource\Fragments;
 use Splicewire\Client\Resource\Grounding;
 use Splicewire\Client\Resource\Intake;
@@ -102,5 +103,14 @@ class GeneratedConnector extends Connector
     public function grounding(): Grounding
     {
         return new Grounding($this);
+    }
+
+    /**
+     * Hand residue, mirroring `auth()` above — see `Resource\Extensions`' own docblock
+     * (spec-excluded domain, ticket 09).
+     */
+    public function extensions(): Extensions
+    {
+        return new Extensions($this);
     }
 }
