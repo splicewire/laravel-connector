@@ -4,6 +4,7 @@ namespace Splicewire\Client;
 
 use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Support\ServiceProvider;
+use Splicewire\Client\Console\ConnectCommand;
 
 class PackageServiceProvider extends ServiceProvider
 {
@@ -34,6 +35,10 @@ class PackageServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../config/splicewire.php' => $this->app->configPath('splicewire.php'),
             ], 'splicewire-config');
+
+            $this->commands([
+                ConnectCommand::class,
+            ]);
         }
     }
 }
