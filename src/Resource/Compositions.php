@@ -6,12 +6,12 @@ use Saloon\Http\Response;
 use Splicewire\Client\Data\Composition;
 use Splicewire\Client\Data\ExportResult;
 use Splicewire\Client\Requests\Compositions\CreateComposition;
-use Splicewire\Client\Requests\Compositions\ExportComposition;
 use Splicewire\Client\Requests\Compositions\GenerateComposition;
 use Splicewire\Client\Requests\Compositions\GetComposition;
 use Splicewire\Client\Requests\Compositions\PublishComposition;
 use Splicewire\Client\Requests\Compositions\RenderComposition;
 use Splicewire\Client\Requests\Compositions\UpdateComposition;
+use Splicewire\Client\Requests\Renderings\ExportComposition;
 use Splicewire\Client\Resource;
 use Splicewire\Composition\Io\StructuredExport;
 

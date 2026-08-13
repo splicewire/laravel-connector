@@ -6,19 +6,19 @@ use Saloon\Http\Response;
 use Splicewire\Client\Data\MediaRef;
 use Splicewire\Client\Requests\Fragments\CreateAttach;
 use Splicewire\Client\Requests\Fragments\CreateFragment;
+use Splicewire\Client\Requests\Fragments\CreateUpload;
 use Splicewire\Client\Requests\Fragments\DeleteFragment;
 use Splicewire\Client\Requests\Fragments\GetFragment;
 use Splicewire\Client\Requests\Fragments\GetUpload;
 use Splicewire\Client\Requests\Fragments\ListFragment;
 use Splicewire\Client\Requests\Fragments\UpdateFragment;
-use Splicewire\Client\Requests\Fragments\UploadSpreadsheet;
 use Splicewire\Client\Resource;
 
 class Fragments extends Resource
 {
     public function uploadSpreadsheet(): Response
     {
-        return $this->connector->send(new UploadSpreadsheet);
+        return $this->connector->send(new CreateUpload);
     }
 
     /**
@@ -68,7 +68,7 @@ class Fragments extends Resource
      */
     public function uploadSpreadsheetDuplicate1(): Response
     {
-        return $this->connector->send(new UploadSpreadsheet);
+        return $this->connector->send(new CreateUpload);
     }
 
     /**

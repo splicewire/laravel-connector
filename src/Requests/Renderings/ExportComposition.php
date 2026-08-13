@@ -1,6 +1,6 @@
 <?php
 
-namespace Splicewire\Client\Requests\Compositions;
+namespace Splicewire\Client\Requests\Renderings;
 
 use Saloon\Enums\Method;
 use Saloon\Http\Request;

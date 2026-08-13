@@ -8,11 +8,11 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * uploadSpreadsheet
+ * createUpload
  *
  * Import Fragments from Spreadsheet (Excel, CSV)
  */
-class UploadSpreadsheet extends Request implements HasBody
+class CreateUpload extends Request implements HasBody
 {
     use HasJsonBody;
 
