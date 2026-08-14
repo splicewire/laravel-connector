@@ -22,8 +22,11 @@ function extensionsConnector(array $mock): GeneratedConnector
 }
 
 test('extensions()->reportHeartbeat posts the site id and installed-extension payload', function () {
+    // The receiving side answers on the standard `{data: …}` envelope
+    // (Splicewire\Beam\Market\Data\ExtensionHeartbeatReceiptData) — mirrored here so the mock
+    // matches the live contract; the SDK itself treats the report as fire-and-forget.
     $connector = extensionsConnector([
-        ReportExtensionsHeartbeat::class => MockResponse::make(['recorded' => 1], 200),
+        ReportExtensionsHeartbeat::class => MockResponse::make(['data' => ['recorded' => 1]], 200),
     ]);
 
     $response = $connector->extensions()->reportHeartbeat('acme-site', [
@@ -31,7 +34,7 @@ test('extensions()->reportHeartbeat posts the site id and installed-extension pa
     ]);
 
     expect($response->status())->toBe(200)
-        ->and($response->json('recorded'))->toBe(1);
+        ->and($response->json('data.recorded'))->toBe(1);
 
     $connector->getMockClient()->assertSent(function (ReportExtensionsHeartbeat $request): bool {
         $body = $request->body()->all();
