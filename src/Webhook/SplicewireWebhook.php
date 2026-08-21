@@ -27,7 +27,7 @@ class SplicewireWebhook
      * configured shared secret.
      *
      * @param  string|null  $bearerToken  the token Splicewire sent (e.g. $request->bearerToken()).
-     * @param  string|null  $secret  the configured shared secret (config('splicewire.webhook_secret')).
+     * @param  string|null  $secret  the configured shared secret (config('splicewire.connector.webhook_secret')).
      */
     public static function verify(?string $bearerToken, ?string $secret): bool
     {

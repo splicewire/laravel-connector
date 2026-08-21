@@ -12,9 +12,16 @@ return [
     | `api/v1` prefix) to run the Studio + Compositions lifecycle, and answers
     | an INBOUND grounding/publish webhook the platform calls back into.
     |
-    | This namespace (`config('splicewire.*')`) is the canonical source. The
-    | service provider keeps backward-compatibility with the older
-    | `services.splicewire.*` keys, but prefers these.
+    | This namespace (`config('splicewire.connector.*')`) is the canonical and
+    | ONLY source. It is a package sub-key of the product root, matching every
+    | other splicewire package (`splicewire.composition`, `splicewire.knowledge`,
+    | …) — the six keys below used to sit on the root itself, in a namespace
+    | sites also add their own keys to.
+    |
+    | The legacy `services.splicewire.*` fallback is GONE. The env vars each key
+    | reads below are unchanged, so a host configured by env needs no edit; a
+    | host that had published `config/splicewire.php` moves its connector keys
+    | into `config/splicewire/connector.php` and leaves its own keys behind.
     |
     */
 

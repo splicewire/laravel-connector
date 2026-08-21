@@ -37,7 +37,7 @@ class ConnectCommand extends Command
             return $this->writeToken($writer, $manualToken, $envPath, 'Pasted');
         }
 
-        $centralUrl = config('splicewire.device_flow.central_url') ?? config('splicewire.base_url');
+        $centralUrl = config('splicewire.connector.device_flow.central_url') ?? config('splicewire.connector.base_url');
 
         if (! $centralUrl) {
             $this->components->error(
@@ -49,7 +49,7 @@ class ConnectCommand extends Command
         }
 
         $label = $this->option('label') ?: (gethostname() ?: 'beam-site');
-        $timeout = (int) ($this->option('timeout') ?: config('splicewire.device_flow.poll_timeout', 600));
+        $timeout = (int) ($this->option('timeout') ?: config('splicewire.connector.device_flow.poll_timeout', 600));
 
         $connector = new SplicewireConnector($centralUrl, null, $cache);
         $flow = new DeviceFlowConnector($connector);
