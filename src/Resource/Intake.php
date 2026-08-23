@@ -8,18 +8,19 @@ use Splicewire\Client\Requests\Intake\CompletenessEntity;
 use Splicewire\Client\Requests\Intake\ListRun;
 use Splicewire\Client\Requests\Intake\CreateEntity;
 use Splicewire\Client\Requests\Intake\ReassessEntity;
-use Splicewire\Client\Requests\Intake\RelaySection;
 use Splicewire\Client\Requests\Intake\UpdateSection;
 use Splicewire\Client\Resource;
 
 /**
  * The entity-intake consumption surface (ADR-0063/0064/0065): a satellite provisions a durable
- * subject Entity, accretes sections, reads completeness, drives lifecycle reassessment, and relays
- * externally-collected sections — all through the shared client instead of hand-rolling one.
+ * subject Entity, accretes sections, reads completeness and drives lifecycle reassessment — all
+ * through the shared client instead of hand-rolling one.
  *
- * Two auth contexts ride one connector: `provisionEntity`/`submitSection`/`completeness`/`runs`/
- * `reassess` use the connector's tenant bearer; `relaySection` carries the central `central_relay`
- * M2M token per-request (see {@see RelaySection}).
+ * Every method here rides the connector's tenant bearer, addressing the tenant on its own
+ * subdomain. A satellite relaying a section it collected elsewhere uses `submitSection` with a
+ * token for that tenant; there is no central shared-secret path (beam-facade ticket 71 retired
+ * `POST /api/schema-forms/relay-section`, whose one shared credential wrote into any tenant by id
+ * and therefore bypassed the suspension and write-block guards the tenant's own door enforces).
  */
 class Intake extends Resource
 {
@@ -99,16 +100,4 @@ class Intake extends Resource
         return is_array($body) ? $body : [];
     }
 
-    /**
-     * Relay a section collected on the satellite's own site to the central receiver, which boots the
-     * target tenant and accretes it. Authenticated by the central `central_relay` M2M token, not the
-     * connector's tenant bearer.
-     *
-     * @param  array<string, mixed>  $payload  `{tenant, entity_id, section, payload, origin?,
-     *                                         submission_id?}`.
-     */
-    public function relaySection(array $payload, string $token): Response
-    {
-        return $this->connector->send(new RelaySection($payload, $token));
-    }
 }

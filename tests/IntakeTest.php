@@ -8,7 +8,6 @@ use Splicewire\Client\Requests\Intake\CompletenessEntity;
 use Splicewire\Client\Requests\Intake\ListRun;
 use Splicewire\Client\Requests\Intake\CreateEntity;
 use Splicewire\Client\Requests\Intake\ReassessEntity;
-use Splicewire\Client\Requests\Intake\RelaySection;
 use Splicewire\Client\Requests\Intake\UpdateSection;
 
 function intakeConnector(array $mock): GeneratedConnector
@@ -114,31 +113,19 @@ test('intake()->reassess dispatches a re-run and returns the accepted body', fun
         && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/reassess');
 });
 
-test('intake()->relaySection posts to central relay authenticated by the central token, not the tenant bearer', function () {
+// beam-facade ticket 71 retired `relaySection` and the central shared-secret door behind it. The
+// intake surface is single-auth now: every request rides the connector's tenant bearer, which is
+// what this asserts by construction — a second auth context would have to reappear as a new test.
+test('the whole intake surface rides one auth context: the connector tenant bearer', function () {
     $connector = intakeConnector([
-        RelaySection::class => MockResponse::make(['ok' => true, 'submission_id' => 'sub_9'], 201),
+        UpdateSection::class => MockResponse::make(['submission_id' => 'sub_9'], 201),
     ]);
 
-    $payload = [
-        'tenant' => 'acme',
-        'entity_id' => 'ent_1',
-        'section' => 'ownership',
-        'payload' => ['owner' => 'Jane'],
-        'origin' => 'standwell',
-    ];
+    $connector->intake()->submitSection('ent_1', 'ownership', ['owner' => 'Jane']);
 
-    $response = $connector->intake()->relaySection($payload, 'central-secret');
-
-    expect($response->json('ok'))->toBeTrue();
-
-    $connector->getMockClient()->assertSent(function ($request) use ($payload): bool {
-        return $request instanceof RelaySection
-            && $request->resolveEndpoint() === '/api/schema-forms/relay-section'
-            && $request->body()->all() === $payload;
-    });
-
-    // The distinct auth context: the relay rides the central M2M token, overriding the connector's
-    // tenant bearer.
     expect($connector->getMockClient()->getLastPendingRequest()->headers()->get('Authorization'))
-        ->toBe('Bearer central-secret');
+        ->toBe('Bearer tenant-token');
+
+    expect(class_exists('Splicewire\\Client\\Requests\\Intake\\RelaySection'))->toBeFalse();
+    expect(method_exists(Splicewire\Client\Resource\Intake::class, 'relaySection'))->toBeFalse();
 });
