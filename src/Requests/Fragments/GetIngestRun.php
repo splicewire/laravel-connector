@@ -6,14 +6,16 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * Get Upload Status
+ * Show Ingest Run
+ *
+ * A single ingest run by id.
  */
-class GetUpload extends Request
+class GetIngestRun extends Request
 {
     protected Method $method = Method::GET;
 
     /**
-     * @param  string  $id  The ID of the upload.
+     * @param  string  $id  The ID of the ingest run.
      */
     public function __construct(
         protected string $id,
@@ -21,6 +23,6 @@ class GetUpload extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/fragments/upload/{$this->id}";
+        return "/api/v1/ingest-runs/{$this->id}";
     }
 }

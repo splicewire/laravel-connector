@@ -9,10 +9,16 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasMultipartBody;
 
 /**
- * Attach File
+ * Attach a file
  *
- * Upload a file (PDF or image) as an Attachment Fragment (unindexed, no Silo).
- * Pass `also_ingest=true` to promote to the ingest preset instead.
+ * Store a file (PDF, image, or MIDI) as an **Attachment Fragment** — unindexed, in no Silo, with no
+ * text extraction. A model can read its raw bytes natively within a single request; it does not enter
+ * the searchable corpus. The response surfaces the attached media record, so its uuid can be
+ * referenced from elsewhere (a music cell's `melody_ref`, for instance).
+ *
+ * This mints a NEW Fragment from a loose file. To attach media to a Fragment that already exists,
+ * use the relative route `POST /fragments/{fragment}/media` instead. To extract a file into the
+ * searchable corpus, use `POST /fragments/ingest` — that is a different intent, not a flag on this one.
  */
 class CreateAttach extends Request implements HasBody
 {
@@ -24,14 +30,11 @@ class CreateAttach extends Request implements HasBody
      * @param  mixed  $file  The file contents (string, resource, or StreamInterface).
      * @param  string  $fileName  The client file name (drives server-side type sniffing).
      * @param  array<string, mixed>  $tags
-     * @param  array<string, mixed>  $siloIds
      */
     public function __construct(
         protected mixed $file,
         protected string $fileName,
         protected array $tags = [],
-        protected ?bool $alsoIngest = null,
-        protected array $siloIds = [],
     ) {}
 
     public function resolveEndpoint(): string
@@ -44,8 +47,6 @@ class CreateAttach extends Request implements HasBody
         return [
             new MultipartValue(name: 'file', value: $this->file, filename: $this->fileName),
             ...array_map(fn ($value) => new MultipartValue(name: 'tags', value: $value), $this->tags),
-            ...($this->alsoIngest === null ? [] : [new MultipartValue(name: 'alsoIngest', value: $this->alsoIngest ? '1' : '0')]),
-            ...array_map(fn ($value) => new MultipartValue(name: 'siloIds', value: $value), $this->siloIds),
         ];
     }
 }

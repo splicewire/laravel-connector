@@ -6,27 +6,34 @@ use Saloon\Http\Response;
 use Splicewire\Client\Data\MediaRef;
 use Splicewire\Client\Requests\Fragments\CreateAttach;
 use Splicewire\Client\Requests\Fragments\CreateFragment;
-use Splicewire\Client\Requests\Fragments\CreateUpload;
+use Splicewire\Client\Requests\Fragments\CreateIngest;
 use Splicewire\Client\Requests\Fragments\DeleteFragment;
 use Splicewire\Client\Requests\Fragments\GetFragment;
-use Splicewire\Client\Requests\Fragments\GetUpload;
+use Splicewire\Client\Requests\Fragments\GetIngestRun;
 use Splicewire\Client\Requests\Fragments\ListFragment;
 use Splicewire\Client\Requests\Fragments\UpdateFragment;
 use Splicewire\Client\Resource;
 
 class Fragments extends Resource
 {
-    public function uploadSpreadsheet(): Response
+    /**
+     * Ingest a file — PDF or spreadsheet, one endpoint (api-surface-coherence 06). A PDF responds 200
+     * with its Fragments; a spreadsheet responds 202 with an ingest run to poll via
+     * {@see self::getIngestRun()}.
+     *
+     * @param  mixed  $file  The file contents (string, resource, or StreamInterface).
+     */
+    public function ingestFile(mixed $file, string $fileName): Response
     {
-        return $this->connector->send(new CreateUpload);
+        return $this->connector->send(new CreateIngest($file, $fileName));
     }
 
     /**
-     * @param  string  $id  The ID of the upload.
+     * @param  string  $id  The ID of the ingest run.
      */
-    public function getUploadStatus(string $id): Response
+    public function getIngestRun(string $id): Response
     {
-        return $this->connector->send(new GetUpload($id));
+        return $this->connector->send(new GetIngestRun($id));
     }
 
     /**
@@ -61,14 +68,6 @@ class Fragments extends Resource
     public function createFragment(): Response
     {
         return $this->connector->send(new CreateFragment);
-    }
-
-    /**
-     * @todo Fix duplicated method name
-     */
-    public function uploadSpreadsheetDuplicate1(): Response
-    {
-        return $this->connector->send(new CreateUpload);
     }
 
     /**
