@@ -15,7 +15,7 @@ class GetIngestRun extends Request
     protected Method $method = Method::GET;
 
     /**
-     * @param  string  $id  The ID of the ingest run.
+     * @param  string  $id  The UUID of the ingest run.
      */
     public function __construct(
         protected string $id,

@@ -8,7 +8,10 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * Attach an editorial Brief to an Idea — the active directive that frames generation.
+ * Create a Brief
+ *
+ * Attach an editorial Brief to an Idea — the directive that frames how generation should treat it:
+ * angle, audience, tone, constraints.
  */
 class CreateBrief extends Request implements HasBody
 {
@@ -21,7 +24,7 @@ class CreateBrief extends Request implements HasBody
      * @param  array<string, mixed>  $payload  The profile-typed brief payload (angle/audience/tone/constraints).
      */
     public function __construct(
-        protected string $ideaId,
+        protected ?string $ideaId = null,
         protected array $payload = [],
     ) {}
 

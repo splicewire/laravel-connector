@@ -17,7 +17,7 @@ class UpdateFragment extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param  string  $id  The ID of the fragment.
+     * @param  string  $id  The UUID of the fragment.
      * @param  string  $externalRef  Satellite-owned external reference (namespaced, e.g. `numero:archetype:7`), unique within your tenant. Stamp seeded assets with it, then get-or-create by filtering on it — see the cross-site seeding convention.
      * @param  array<string, mixed>  $meta
      * @param  int  $autoChunkSize  When set, the text is auto-chunked into pieces of roughly this many characters.

@@ -8,8 +8,12 @@ use Splicewire\Client\Resource;
 
 class Tags extends Resource
 {
-    public function listTag(): Response
-    {
-        return $this->connector->send(new ListTag);
+    public function listTag(
+        ?string $sort = null,
+        ?int $page = null,
+        ?int $perPage = null,
+        array $filter = [],
+    ): Response {
+        return $this->connector->send(new ListTag($sort, $page, $perPage, $filter));
     }
 }

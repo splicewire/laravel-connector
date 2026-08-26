@@ -8,11 +8,14 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * Provision a Brokered Tenant for one of the broker's own customers (ADR-0043),
- * authenticated by the satellite's `tenant:provision` service token. The server
- * attributes the child to the token's home tenant and composes the parent-prefixed
- * slug; the caller supplies the child's local `slug` plus optional owner/plan/
- * starter-pack/callback fields. Provisioning is async — returns 202.
+ * Create a brokered tenant
+ *
+ * Provision a child tenant on behalf of one of your own customers, authenticated with a
+ * `tenant:provision` service token.
+ *
+ * The child is attributed to the token's own tenant and its slug is prefixed with yours, so you
+ * supply only the local part. Provisioning is asynchronous: this returns `202`, and the terminal
+ * status is delivered to `callback_url` if you supply one.
  */
 class CreateTenant extends Request implements HasBody
 {

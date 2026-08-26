@@ -13,7 +13,7 @@ class GetThread extends Request
     protected Method $method = Method::GET;
 
     /**
-     * @param  string  $id  The ID of the thread.
+     * @param  string  $id  The UUID of the thread.
      */
     public function __construct(
         protected string $id,

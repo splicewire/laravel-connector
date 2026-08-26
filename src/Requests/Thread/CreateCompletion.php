@@ -10,8 +10,7 @@ use Saloon\Traits\Body\HasJsonBody;
 /**
  * Thread Message Completion
  *
- * Streams or returns a chat completion via the threads substrate.
- * When stream=true, emits SSE events; when stream=false, drains the turn and returns JSON.
+ * Drains the turn and returns the completed message as JSON.
  */
 class CreateCompletion extends Request implements HasBody
 {
@@ -20,14 +19,13 @@ class CreateCompletion extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param  string  $id  The ID of the thread.
+     * @param  string  $id  The UUID of the thread.
      * @param  array<string, mixed>  $attachments
      */
     public function __construct(
         protected string $id,
         protected ?string $threadId = null,
         protected ?float $temperature = null,
-        protected ?bool $stream = null,
         protected ?float $distanceThreshold = null,
         protected ?bool $clear = null,
         protected ?string $threadMessageId = null,
@@ -47,7 +45,6 @@ class CreateCompletion extends Request implements HasBody
         return [
             'threadId' => $this->threadId,
             'temperature' => $this->temperature,
-            'stream' => $this->stream,
             'distanceThreshold' => $this->distanceThreshold,
             'clear' => $this->clear,
             'id' => $this->id,

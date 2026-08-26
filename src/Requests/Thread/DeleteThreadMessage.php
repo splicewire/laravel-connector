@@ -6,9 +6,13 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * DELETE a message (substrate-native): a lineage-consistent prune of the substrate message + its
- * downstream subtree, repairing the selection pointer that referenced it so the linear conversation never
- * dangles ({@see SubstrateMessage::pruneVariant()}). Returns the deleted message's wire shape.
+ * Delete a message
+ *
+ * Remove a message from a thread, along with everything that followed from it. The conversation is
+ * repaired around the gap, so the remaining thread always reads as a continuous exchange rather
+ * than pointing at something that no longer exists.
+ *
+ * Returns the deleted message.
  */
 class DeleteThreadMessage extends Request
 {

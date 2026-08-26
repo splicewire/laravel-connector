@@ -8,9 +8,8 @@ use Saloon\Http\Request;
 /**
  * List Run
  *
- * The entity's run timeline (issue 12): every lifecycle CircuitRun parameterized by this
- * entity, newest first — additive read context over the shipped monitoring read model, so
- * "how has this entity's standing moved" is one call.
+ * Every lifecycle run recorded against this entity, newest first — how its standing has moved over
+ * time, in one call.
  */
 class ListRun extends Request
 {

@@ -25,12 +25,12 @@ class CreateEntity extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param  string  $name  The subject Entity's display name.
-     * @param  string  $definitionRef  The registered intake definition ref.
+     * @param  string  $name  The subject Entity's display name. Example: Acme LLC
+     * @param  string  $definitionRef  The registered intake definition ref. Example: merchant.v1
      */
     public function __construct(
-        protected string $name,
-        protected string $definitionRef,
+        protected ?string $name = null,
+        protected ?string $definitionRef = null,
     ) {}
 
     public function resolveEndpoint(): string

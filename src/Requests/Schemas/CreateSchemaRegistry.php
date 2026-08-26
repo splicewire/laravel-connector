@@ -27,7 +27,7 @@ class CreateSchemaRegistry extends Request implements HasBody
      * @param  array<string, mixed>  $schema  The full JSON Schema document (MUST carry an absolute versioned `$id`).
      */
     public function __construct(
-        protected array $schema,
+        protected array $schema = [],
     ) {}
 
     public function resolveEndpoint(): string

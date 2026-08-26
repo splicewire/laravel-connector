@@ -8,7 +8,10 @@ use Saloon\Http\Request;
 /**
  * Get Similar Embeddings
  *
- * Find embeddings similar to an input.
+ * Find embeddings similar to an input. Pass the text as `filter[input]` — it is embedded with
+ * the tenant's default model, every row is scored against it, and the page is ordered nearest
+ * first. Bound the neighbourhood with `filter[max_distance]` (ignored unless `filter[input]`
+ * is present). Without `filter[input]` this degrades to the plain index at `GET embeddings`.
  */
 class ListSimilar extends Request
 {

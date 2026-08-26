@@ -13,7 +13,7 @@ class DeleteFragment extends Request
     protected Method $method = Method::DELETE;
 
     /**
-     * @param  string  $id  The ID of the fragment.
+     * @param  string  $id  The UUID of the fragment.
      */
     public function __construct(
         protected string $id,

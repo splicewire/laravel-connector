@@ -8,7 +8,10 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * Create a Studio Idea — the profile-discriminated seed a Composition is realized from.
+ * Create an Idea
+ *
+ * Create the seed a Composition is later realized from. The `profile` decides what kind of work
+ * this is and therefore what shape `payload` takes.
  */
 class CreateIdea extends Request implements HasBody
 {
@@ -21,7 +24,7 @@ class CreateIdea extends Request implements HasBody
      * @param  array<string, mixed>  $payload  The profile-typed idea payload.
      */
     public function __construct(
-        protected string $profile,
+        protected ?string $profile = null,
         protected array $payload = [],
     ) {}
 

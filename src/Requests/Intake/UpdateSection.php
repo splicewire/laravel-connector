@@ -29,7 +29,7 @@ class UpdateSection extends Request implements HasBody
     public function __construct(
         protected string $entity,
         protected string $section,
-        protected array $fields,
+        protected array $fields = [],
     ) {}
 
     public function resolveEndpoint(): string

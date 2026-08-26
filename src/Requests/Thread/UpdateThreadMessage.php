@@ -8,10 +8,13 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * EDIT a message (substrate-native): an edit is a NEW SIBLING VARIANT of the substrate message, selected
- * as the active path (TH-04 {@see SubstrateMessage::editInto()}) — never an in-place mutation, so edit
- * history is retained for free. Authorship stays the edited message's own participant (a human user-turn
- * edit keeps its author). Returns the new variant in the frontend's wire shape.
+ * Edit a message
+ *
+ * Revise a message in a thread. An edit never mutates the original: it records a new variant alongside
+ * it and selects that variant as the active one, so the earlier wording stays recoverable.
+ *
+ * Authorship is preserved — editing a user's turn leaves it attributed to that user. Returns the new
+ * variant.
  */
 class UpdateThreadMessage extends Request implements HasBody
 {

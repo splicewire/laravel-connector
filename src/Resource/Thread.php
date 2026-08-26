@@ -16,9 +16,14 @@ use Splicewire\Client\Resource;
 
 class Thread extends Resource
 {
-    public function listThread(): Response
-    {
-        return $this->connector->send(new ListThread);
+    public function listThread(
+        ?string $sort = null,
+        ?string $include = null,
+        ?int $page = null,
+        ?int $perPage = null,
+        array $filter = [],
+    ): Response {
+        return $this->connector->send(new ListThread($sort, $include, $page, $perPage, $filter));
     }
 
     public function createThread(
@@ -74,7 +79,6 @@ class Thread extends Resource
         string $id,
         ?string $threadId = null,
         ?float $temperature = null,
-        ?bool $stream = null,
         ?float $distanceThreshold = null,
         ?bool $clear = null,
         ?string $threadMessageId = null,
@@ -83,7 +87,7 @@ class Thread extends Resource
         ?string $userId = null,
         array $attachments = [],
     ): Response {
-        return $this->connector->send(new CreateCompletion($id, $threadId, $temperature, $stream, $distanceThreshold, $clear, $threadMessageId, $role, $content, $userId, $attachments));
+        return $this->connector->send(new CreateCompletion($id, $threadId, $temperature, $distanceThreshold, $clear, $threadMessageId, $role, $content, $userId, $attachments));
     }
 
     public function updateThreadMessage(string $id, ?string $content = null): Response

@@ -13,7 +13,7 @@ class GetContextScope extends Request
     protected Method $method = Method::GET;
 
     /**
-     * @param  string  $id  The ID of the context scope.
+     * @param  string  $id  The UUID of the context scope.
      */
     public function __construct(
         protected string $id,

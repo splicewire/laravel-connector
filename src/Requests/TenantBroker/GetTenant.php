@@ -6,16 +6,19 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * Show one Brokered Tenant (ADR-0043), chiefly its provisioning status. A broker's
- * `tenant:provision` token may read only its own children (wrong broker → 404, so
- * existence never leaks); Root reads any tenant unchanged.
+ * Show a brokered tenant
+ *
+ * One child tenant, chiefly its provisioning status.
+ *
+ * A broker may read only its own children; asking about someone else's returns 404 rather than 403,
+ * so the existence of another broker's tenants never leaks.
  */
 class GetTenant extends Request
 {
     protected Method $method = Method::GET;
 
     /**
-     * @param  string  $id  The ID of the tenant.
+     * @param  string  $id  The identifier of the tenant.
      */
     public function __construct(
         protected string $id,

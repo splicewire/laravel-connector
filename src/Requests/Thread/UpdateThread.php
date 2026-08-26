@@ -17,7 +17,7 @@ class UpdateThread extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param  string  $id  The ID of the thread.
+     * @param  string  $id  The UUID of the thread.
      * @param  array<string, mixed>  $modelParams
      * @param  array<string, mixed>  $tools
      * @param  array<string, mixed>  $tags

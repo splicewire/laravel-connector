@@ -8,8 +8,8 @@ use Saloon\Http\Request;
 /**
  * Reassess Entity
  *
- * Re-run the entity's lifecycle assessment on demand, appending to its timeline. Wraps the same
- * {@see ReassessEntityJob} the artisan command dispatches (ops pattern: one Job, two surfaces).
+ * Re-run an entity's lifecycle assessment on demand. The result is appended to the entity's
+ * timeline rather than replacing the previous assessment.
  */
 class ReassessEntity extends Request
 {

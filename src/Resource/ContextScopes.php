@@ -10,9 +10,14 @@ use Splicewire\Client\Resource;
 
 class ContextScopes extends Resource
 {
-    public function listContextScope(): Response
-    {
-        return $this->connector->send(new ListContextScope);
+    public function listContextScope(
+        ?string $sort = null,
+        ?string $include = null,
+        ?int $page = null,
+        ?int $perPage = null,
+        array $filter = [],
+    ): Response {
+        return $this->connector->send(new ListContextScope($sort, $include, $page, $perPage, $filter));
     }
 
     public function createContextScope(array $attributes = []): Response

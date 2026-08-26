@@ -6,7 +6,11 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * List Thread Models
+ * Show the model configuration
+ *
+ * The whole Models surface in one read: the model catalog per modality (the platform floor plus
+ * anything this tenant has added), the role pins, and the configured providers. Everything the
+ * Providers → Catalog → Roles → Routing screens render comes from this one call.
  */
 class ListModel extends Request
 {
@@ -16,6 +20,6 @@ class ListModel extends Request
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/models';
+        return '/api/v1/system/models';
     }
 }

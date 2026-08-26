@@ -6,14 +6,14 @@ use Saloon\Enums\Method;
 use Saloon\Http\Request;
 
 /**
- * Get a Composition (with its cells).
+ * Get Composition
  */
 class GetComposition extends Request
 {
     protected Method $method = Method::GET;
 
     /**
-     * @param  string  $id  The Composition id.
+     * @param  string  $id  The UUID of the composition.
      */
     public function __construct(
         protected string $id,

@@ -10,11 +10,15 @@ use Saloon\Traits\Body\HasJsonBody;
 /**
  * Create Coherence
  *
- * Analyze the cross-source coherence of a grounding source-set (ADR-0076 fusion seam's second plug).
- * Compute-on-demand: a source-set in — the same typed sources generation grounds from — an analyzed
- * pool out, reporting per configured dimension whether the sources agree/conflict/leave a gap, every
- * source's cited fact retained (never blended). The endpoint is vocab-neutral: the caller names the
- * coherence-bearing fields in `config` (`dimension`, `token`, `source`, optional `concept`/`provenance`).
+ * Analyze how well a set of grounding sources agree with one another. Send the same typed sources
+ * generation would ground from; get back an analyzed pool reporting, per dimension, whether they
+ * agree, conflict, or leave a gap.
+ *
+ * Every source's cited fact is retained rather than blended, so a conflict stays visible instead of
+ * being averaged away.
+ *
+ * Vocabulary-neutral: name the coherence-bearing fields yourself in `config` (`dimension`, `token`,
+ * `source`, and optionally `concept` and `provenance`).
  */
 class CreateCoherence extends Request implements HasBody
 {
@@ -27,8 +31,8 @@ class CreateCoherence extends Request implements HasBody
      * @param  array<string, mixed>  $configField  The coherence config (dimension, token, source, ...).
      */
     public function __construct(
-        protected array $sources,
-        protected array $configField,
+        protected array $sources = [],
+        protected array $configField = [],
     ) {}
 
     public function resolveEndpoint(): string

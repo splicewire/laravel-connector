@@ -8,8 +8,13 @@ use Splicewire\Client\Resource;
 
 class Silos extends Resource
 {
-    public function listSilo(): Response
-    {
-        return $this->connector->send(new ListSilo);
+    public function listSilo(
+        ?string $sort = null,
+        ?string $include = null,
+        ?int $page = null,
+        ?int $perPage = null,
+        array $filter = [],
+    ): Response {
+        return $this->connector->send(new ListSilo($sort, $include, $page, $perPage, $filter));
     }
 }
