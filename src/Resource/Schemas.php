@@ -13,7 +13,7 @@ use Splicewire\Client\Resource;
 /**
  * The tenant schema registry surface: discover and pin the versioned generation
  * schemas a satellite generates against, backed by the server's
- * `SchemaRegistryController` (`/api/v1/schema-registry/...`). This is the remote
+ * `SchemaRegistryController` (`/api/v1/beam/schemas/...`). This is the remote
  * half of the satellite schema-spine — a satellite resolves a stem's current
  * version over HTTP rather than already knowing an exact `$id`.
  */

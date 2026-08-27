@@ -24,6 +24,6 @@ class GetSchemaRegistry extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/schema-registry/{$this->id}";
+        return "/api/v1/beam/schemas/{$this->id}";
     }
 }
