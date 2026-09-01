@@ -11,12 +11,12 @@ use Saloon\Http\Request;
  * Fetch a single registered schema by its absolute `$id` (`<base>/<name>/<version>`). The `$id` is
  * embedded raw — the server route captures the whole tail.
  */
-class GetSchemaRegistry extends Request
+class GetSchema extends Request
 {
     protected Method $method = Method::GET;
 
     /**
-     * @param  string  $id  The ID of the schema registry.
+     * @param  string  $id  The UUID of the schema.
      */
     public function __construct(
         protected string $id,

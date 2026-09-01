@@ -61,8 +61,8 @@ class CreateIngest extends Request implements HasBody
             ...array_map(fn ($value) => new MultipartValue(name: 'tags', value: $value), $this->tags),
             ...array_map(fn ($value) => new MultipartValue(name: 'silos', value: $value), $this->silos),
             ...($this->source === null ? [] : [new MultipartValue(name: 'source', value: $this->source)]),
-            ...($this->sourceType === null ? [] : [new MultipartValue(name: 'sourceType', value: $this->sourceType)]),
-            ...($this->autoChunkSize === null ? [] : [new MultipartValue(name: 'autoChunkSize', value: $this->autoChunkSize)]),
+            ...($this->sourceType === null ? [] : [new MultipartValue(name: 'source_type', value: $this->sourceType)]),
+            ...($this->autoChunkSize === null ? [] : [new MultipartValue(name: 'auto_chunk_size', value: $this->autoChunkSize)]),
         ];
     }
 }

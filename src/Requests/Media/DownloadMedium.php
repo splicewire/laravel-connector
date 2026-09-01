@@ -10,7 +10,7 @@ use Saloon\Http\Request;
  *
  * Read operation `download` on the `media` resource.
  */
-class ListDownload extends Request
+class DownloadMedium extends Request
 {
     protected Method $method = Method::GET;
 
@@ -23,6 +23,6 @@ class ListDownload extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/media/{$this->id}/op/download";
+        return "/api/v1/media/{$this->id}/download";
     }
 }

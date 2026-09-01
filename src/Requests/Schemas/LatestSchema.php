@@ -16,10 +16,13 @@ use Saloon\Http\Request;
  * The `{stem}` route param arrives URL-decoded, the same way `show` handles the
  * absolute `$id`.
  */
-class LatestSchemaRegistry extends Request
+class LatestSchema extends Request
 {
     protected Method $method = Method::GET;
 
+    /**
+     * @param  string  $stem  The UUID of the schema.
+     */
     public function __construct(
         protected string $stem,
     ) {}

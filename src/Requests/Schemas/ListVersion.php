@@ -15,6 +15,9 @@ class ListVersion extends Request
 {
     protected Method $method = Method::GET;
 
+    /**
+     * @param  string  $stem  The UUID of the schema.
+     */
     public function __construct(
         protected string $stem,
     ) {}
