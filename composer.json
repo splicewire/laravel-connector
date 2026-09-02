@@ -24,12 +24,17 @@
     "require": {
         "illuminate/cache": "^10.0|^11.21|^12.0|^13.0",
         "nesbot/carbon": "^2.72|^3.8",
-        "splicewire/laravel-composition-spine": "*",
-        "saloonphp/saloon": "^3.0 || ^4.0",
         "saloonphp/cache-plugin": ">=2",
-        "saloonphp/rate-limit-plugin": ">=2"
+        "saloonphp/rate-limit-plugin": ">=2",
+        "saloonphp/saloon": "^3.0 || ^4.0",
+        "splicewire/laravel-composition-music-spine": "*",
+        "splicewire/laravel-composition-spine": "*"
     },
     "repositories": [
+        {
+            "type": "git",
+            "url": "https://github.com/splicewire/laravel-composition-music-spine.git"
+        },
         {
             "type": "git",
             "url": "https://github.com/splicewire/laravel-composition-spine.git"
