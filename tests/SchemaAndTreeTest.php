@@ -1,13 +1,14 @@
 <?php
 
+use Saloon\Exceptions\Request\ClientException;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\Request;
 use Splicewire\Client\Data\SchemaDescriptor;
 use Splicewire\Client\GeneratedConnector;
+use Splicewire\Client\Requests\Schemas\CreateSchema;
 use Splicewire\Client\Requests\Schemas\GetSchema;
 use Splicewire\Client\Requests\Schemas\LatestSchema;
-use Splicewire\Client\Requests\Schemas\CreateSchema;
 use Splicewire\Client\Requests\Schemas\ListVersion;
 use Splicewire\Composition\Io\StructuredExport;
 use Splicewire\Composition\Io\StructuredNode;
@@ -126,4 +127,46 @@ test('schemas()->store registers a versioned schema and returns the $id', functi
         return $request instanceof CreateSchema
             && ($request->body()?->all()['schema'] ?? null) === $schema;
     });
+});
+
+/**
+ * composition-dialect-gaps 14 — a 4xx is not an `$id`. store() used to fall back to the request's own `$id`
+ * on every non-2xx, so a registration the platform REJECTED (422: relative `$id`) came back as the string
+ * the caller sent, and the satellite generated against a `schema_ref` that resolved to nothing.
+ */
+test('schemas()->store throws the typed 4xx instead of echoing the request $id back as success', function () {
+    $mock = new MockClient([
+        CreateSchema::class => MockResponse::make([
+            'message' => 'The schema $id must be an absolute URI naming a scheme and a host.',
+            'errors' => ['schema.$id' => ['The schema $id must be an absolute URI naming a scheme and a host.']],
+        ], 422),
+    ]);
+
+    $connector = new GeneratedConnector;
+    $connector->withMockClient($mock);
+
+    $schema = ['$id' => 'audiostud/song/2', 'type' => 'object', 'properties' => []];
+
+    $thrown = null;
+    try {
+        $connector->schemas()->store($schema);
+    } catch (ClientException $e) {
+        $thrown = $e;
+    }
+
+    expect($thrown)->toBeInstanceOf(ClientException::class)
+        ->and($thrown->getResponse()->status())->toBe(422)
+        ->and($thrown->getResponse()->json('message'))->toContain('absolute URI');
+});
+
+test('schemas()->store refuses a 2xx that carries no data.$id', function () {
+    $mock = new MockClient([
+        CreateSchema::class => MockResponse::make(['message' => 'ok'], 201),
+    ]);
+
+    $connector = new GeneratedConnector;
+    $connector->withMockClient($mock);
+
+    expect(fn () => $connector->schemas()->store(['$id' => 'https://x.test/schemas/a/1', 'type' => 'object']))
+        ->toThrow(UnexpectedValueException::class);
 });

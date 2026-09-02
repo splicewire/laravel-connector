@@ -4,11 +4,12 @@ namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
 use Splicewire\Client\Data\SchemaDescriptor;
+use Splicewire\Client\Requests\Schemas\CreateSchema;
 use Splicewire\Client\Requests\Schemas\GetSchema;
 use Splicewire\Client\Requests\Schemas\LatestSchema;
-use Splicewire\Client\Requests\Schemas\CreateSchema;
 use Splicewire\Client\Requests\Schemas\ListVersion;
 use Splicewire\Client\Resource;
+use UnexpectedValueException;
 
 /**
  * The tenant schema registry surface: discover and pin the versioned generation
@@ -80,12 +81,31 @@ class Schemas extends Resource
     /**
      * Register a versioned schema and return its absolute `$id` (echoed back by the server).
      *
+     * A 4xx is not an `$id`. This used to fall back to the REQUEST's own `$id` on every non-2xx, so a
+     * rejected registration (422 for a relative `$id`, 409 for a shape conflict) echoed the caller's
+     * string back as success and the satellite went on to generate against a `schema_ref` that resolved
+     * to nothing — measured 2026-09-02 from audiostud (composition-dialect-gaps 14). Saloon's typed
+     * {@see \Saloon\Exceptions\Request\RequestException} carries the status + body; a 2xx that carries
+     * no `data.$id` is contract drift and is refused too.
+     *
      * @param  array<string, mixed>  $schema  The full JSON Schema document (carrying its `$id`).
+     *
+     * @throws \Saloon\Exceptions\Request\RequestException on any non-2xx
+     * @throws UnexpectedValueException on a 2xx without a `data.$id`
      */
     public function store(array $schema): string
     {
-        $id = $this->storeResponse($schema)->json('data.$id');
+        $response = $this->storeResponse($schema)->throw();
 
-        return is_string($id) ? $id : (string) ($schema['$id'] ?? '');
+        $id = $response->json('data.$id');
+
+        if (! is_string($id) || $id === '') {
+            throw new UnexpectedValueException(sprintf(
+                'The schema registry answered %d without a data.$id — the registration cannot be trusted.',
+                $response->status(),
+            ));
+        }
+
+        return $id;
     }
 }
