@@ -2,11 +2,13 @@
 
 namespace Splicewire\Client\Resource;
 
+use RuntimeException;
 use Saloon\Http\Response;
 use Splicewire\Client\Data\IntakeEntity;
 use Splicewire\Client\Requests\Intake\CompletenessEntity;
-use Splicewire\Client\Requests\Intake\ListRun;
 use Splicewire\Client\Requests\Intake\CreateEntity;
+use Splicewire\Client\Requests\Intake\CreateGuestToken;
+use Splicewire\Client\Requests\Intake\ListRun;
 use Splicewire\Client\Requests\Intake\ReassessEntity;
 use Splicewire\Client\Requests\Intake\UpdateSection;
 use Splicewire\Client\Resource;
@@ -83,6 +85,57 @@ class Intake extends Resource
         return is_array($data) ? $data : [];
     }
 
+    public function issueSectionLinkResponse(
+        string $entityId,
+        ?string $section = null,
+        ?string $label = null,
+        ?string $expiresAt = null,
+    ): Response {
+        return $this->connector->send(new CreateGuestToken($entityId, $section, $label, $expiresAt));
+    }
+
+    /**
+     * Mint a guest link scoped to ONE section of an entity's intake, so a professional supplies
+     * that section's facts and can reach nothing else. Omitting `$section` mints the unsectioned
+     * SUBJECT link for the party who owes the whole intake.
+     *
+     * The grant is DERIVED from the subject, never named by the caller: the platform resolves
+     * `{entity}`, authorizes `update` on the row, and forces `role=submitter`
+     * (`GuestTokenController::storeForEntity`). So there is no parameter here that could widen
+     * what the link may touch.
+     *
+     * ⚠️ THIS METHOD THROWS, DELIBERATELY BREAKING THIS CLASS'S OTHER PATTERN. Its siblings
+     * (`completeness`, `runs`, `reassess`) return `is_array($body) ? $body : []`, which hands a
+     * refusal back as a perfectly ordinary array — a 403's `['message' => '…']` IS an array, and
+     * `json('data') ?? []` collapses it to an empty record with an empty id. On a READ the caller
+     * can notice the missing shape; on an ISSUANCE it cannot, because the failure mode is a link
+     * that was never minted being shown to an operator as if it had been. Saloon does not throw on
+     * a non-2xx, so `throw()` is what makes a refusal a refusal, and the `token` assertion is what
+     * makes a 200-shaped non-answer one too.
+     *
+     * @return array<string, mixed> the `IssuedGuestLinkData` record — `token` and `url` are
+     *                              returned HERE and nowhere else; the management worklist hides both
+     *
+     * @throws \Saloon\Exceptions\Request\RequestException when the platform refused the mint
+     * @throws \RuntimeException when the platform answered 2xx without an issued link
+     */
+    public function issueSectionLink(
+        string $entityId,
+        ?string $section = null,
+        ?string $label = null,
+        ?string $expiresAt = null,
+    ): array {
+        $data = $this->issueSectionLinkResponse($entityId, $section, $label, $expiresAt)
+            ->throw()
+            ->json('data');
+
+        if (! is_array($data) || ! isset($data['token']) || ! is_string($data['token']) || $data['token'] === '') {
+            throw new RuntimeException('The platform did not return an issued guest link.');
+        }
+
+        return $data;
+    }
+
     public function reassessResponse(string $entityId): Response
     {
         return $this->connector->send(new ReassessEntity($entityId));
@@ -99,5 +152,4 @@ class Intake extends Resource
 
         return is_array($body) ? $body : [];
     }
-
 }

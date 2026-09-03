@@ -5,8 +5,9 @@ use Saloon\Http\Faking\MockResponse;
 use Splicewire\Client\Data\IntakeEntity;
 use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\Intake\CompletenessEntity;
-use Splicewire\Client\Requests\Intake\ListRun;
 use Splicewire\Client\Requests\Intake\CreateEntity;
+use Splicewire\Client\Requests\Intake\CreateGuestToken;
+use Splicewire\Client\Requests\Intake\ListRun;
 use Splicewire\Client\Requests\Intake\ReassessEntity;
 use Splicewire\Client\Requests\Intake\UpdateSection;
 
@@ -128,4 +129,58 @@ test('the whole intake surface rides one auth context: the connector tenant bear
 
     expect(class_exists('Splicewire\\Client\\Requests\\Intake\\RelaySection'))->toBeFalse();
     expect(method_exists(Splicewire\Client\Resource\Intake::class, 'relaySection'))->toBeFalse();
+});
+
+// entity-management-ux 08 — the section-scoped SHARE link. `issueSectionLink` deliberately breaks
+// the permissive contract its siblings keep (`is_array($body) ? $body : []`), because an issuance
+// is a write whose whole product is the string it returns: a refusal collapsing to an empty record
+// would be shown to an operator as a link. These three assert the discrimination, not the happy path.
+test('intake()->issueSectionLink mints a link narrowed to one section, naming no grant of its own', function () {
+    $connector = intakeConnector([
+        CreateGuestToken::class => MockResponse::make([
+            'data' => [
+                'id' => 'gt_1',
+                'token' => 'tok_abc',
+                'url' => 'https://app.splicewire.test/t/tok_abc',
+                'scope' => 'entity:intake:ent_1:tax-posture',
+                'role' => 'submitter',
+            ],
+        ], 201),
+    ]);
+
+    $link = $connector->intake()->issueSectionLink('ent_1', 'tax-posture', 'For our CPA');
+
+    expect($link['token'])->toBe('tok_abc')
+        ->and($link['scope'])->toBe('entity:intake:ent_1:tax-posture');
+
+    $connector->getMockClient()->assertSent(function ($request): bool {
+        $body = $request->body()->all();
+
+        // The subject is in the PATH and the grant is derived from it server-side — a `scope` or a
+        // `role` in the body would be the client naming its own authority.
+        return $request instanceof CreateGuestToken
+            && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/guest-tokens'
+            && $body['section'] === 'tax-posture'
+            && $body['label'] === 'For our CPA'
+            && ! array_key_exists('scope', $body)
+            && ! array_key_exists('role', $body);
+    });
+});
+
+test('intake()->issueSectionLink throws on a refused mint instead of returning an empty record', function () {
+    $connector = intakeConnector([
+        CreateGuestToken::class => MockResponse::make(['message' => 'This action is unauthorized.'], 403),
+    ]);
+
+    expect(fn () => $connector->intake()->issueSectionLink('ent_1', 'tax-posture'))
+        ->toThrow(Saloon\Exceptions\Request\Statuses\ForbiddenException::class);
+});
+
+test('intake()->issueSectionLink throws on a 201 that carries no token', function () {
+    $connector = intakeConnector([
+        CreateGuestToken::class => MockResponse::make(['data' => ['id' => 'gt_1']], 201),
+    ]);
+
+    expect(fn () => $connector->intake()->issueSectionLink('ent_1', 'tax-posture'))
+        ->toThrow(RuntimeException::class, 'did not return an issued guest link');
 });
