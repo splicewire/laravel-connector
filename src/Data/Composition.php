@@ -14,6 +14,11 @@ class Composition extends SpineComposition
 {
     public static function fromResponse(Response $response): self
     {
+        // A refused write must not hydrate. Saloon returns a well-formed Response on a 4xx/5xx,
+        // so without this the caller receives a DTO with an empty id and NO exception — a save
+        // that never happened, indistinguishable from one that did. throw() no-ops on a 2xx.
+        $response->throw();
+
         return static::fromArray($response->json('data') ?? []);
     }
 }
