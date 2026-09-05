@@ -8,15 +8,11 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * Schema-driven, grounded generation of an EXISTING Composition's cells
- * (POST /api/v1/splice/compositions/{id}/generate). Distinct from the Studio flow
- * (idea → composition): this generates directly against a composition already created.
+ * Generate Composition cells
  *
- * The body carries the same generation inputs the endpoint accepts: `grounding` (ADR-0076
- * ordered source list), `schema`/`schema_ref` (inline or registered grammar override),
- * `beat_guidance`, `fact_policy`, `provider`/`model`, and — for the first-party dogfood
- * loopback (ADR-0093) — `system_prompt` and `seed`, so a host self-call loses no fidelity
- * versus the in-process path.
+ * Runs the schema-driven, grounded interpreter for the composition's profile,
+ * freezes the grounding snapshot onto the composition, and persists the realized
+ * grid as cells. Synchronous; the work is bounded per composition.
  */
 class GenerateComposition extends Request implements HasBody
 {
@@ -25,7 +21,7 @@ class GenerateComposition extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param  string  $id  The Composition to generate into.
+     * @param  string  $id  The UUID of the composition.
      * @param  array<string, mixed>  $options
      */
     public function __construct(

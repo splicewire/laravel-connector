@@ -20,9 +20,6 @@ use Splicewire\Client\Resource\Tags;
 use Splicewire\Client\Resource\TenantBroker;
 use Splicewire\Client\Resource\Thread;
 
-/**
- * splicewire
- */
 class GeneratedConnector extends Connector
 {
     public function resolveBaseUrl(): string
@@ -30,19 +27,9 @@ class GeneratedConnector extends Connector
         return 'https://app.splicewire.test';
     }
 
-    public function auth(): Auth
+    public function extensions(): Extensions
     {
-        return new Auth($this);
-    }
-
-    public function thread(): Thread
-    {
-        return new Thread($this);
-    }
-
-    public function studio(): Studio
-    {
-        return new Studio($this);
+        return new Extensions($this);
     }
 
     public function compositions(): Compositions
@@ -50,49 +37,14 @@ class GeneratedConnector extends Connector
         return new Compositions($this);
     }
 
-    public function schemas(): Schemas
+    public function auth(): Auth
     {
-        return new Schemas($this);
-    }
-
-    public function embeddings(): Embeddings
-    {
-        return new Embeddings($this);
+        return new Auth($this);
     }
 
     public function fragments(): Fragments
     {
         return new Fragments($this);
-    }
-
-    public function media(): Media
-    {
-        return new Media($this);
-    }
-
-    public function models(): Models
-    {
-        return new Models($this);
-    }
-
-    public function silos(): Silos
-    {
-        return new Silos($this);
-    }
-
-    public function contextScopes(): ContextScopes
-    {
-        return new ContextScopes($this);
-    }
-
-    public function tags(): Tags
-    {
-        return new Tags($this);
-    }
-
-    public function tenants(): TenantBroker
-    {
-        return new TenantBroker($this);
     }
 
     public function intake(): Intake
@@ -105,12 +57,53 @@ class GeneratedConnector extends Connector
         return new Grounding($this);
     }
 
-    /**
-     * Hand residue, mirroring `auth()` above — see `Resource\Extensions`' own docblock
-     * (spec-excluded domain, ticket 09).
-     */
-    public function extensions(): Extensions
+    public function media(): Media
     {
-        return new Extensions($this);
+        return new Media($this);
+    }
+
+    public function models(): Models
+    {
+        return new Models($this);
+    }
+
+    public function schemas(): Schemas
+    {
+        return new Schemas($this);
+    }
+
+    public function embeddings(): Embeddings
+    {
+        return new Embeddings($this);
+    }
+
+    public function studio(): Studio
+    {
+        return new Studio($this);
+    }
+
+    public function silos(): Silos
+    {
+        return new Silos($this);
+    }
+
+    public function tags(): Tags
+    {
+        return new Tags($this);
+    }
+
+    public function contextScopes(): ContextScopes
+    {
+        return new ContextScopes($this);
+    }
+
+    public function tenants(): TenantBroker
+    {
+        return new TenantBroker($this);
+    }
+
+    public function thread(): Thread
+    {
+        return new Thread($this);
     }
 }

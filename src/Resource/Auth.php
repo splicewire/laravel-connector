@@ -10,24 +10,18 @@ use Splicewire\Client\Resource;
 
 class Auth extends Resource
 {
-    public function login(): Response
-    {
-        return $this->connector->send(new Login);
-    }
-
-    /**
-     * RFC 8628 §3.1 — the device-authorization-grant pairing flow's first leg
-     * (`splicewire:connect`). Unauthenticated: the connector this resource hangs off is
-     * constructed with no token yet.
-     */
-    public function requestDeviceCode(string $label): Response
+    public function requestDeviceCode(?string $label = null): Response
     {
         return $this->connector->send(new RequestDeviceCode($label));
     }
 
-    /** RFC 8628 §3.4 — poll once for the outcome of a previously-issued device code. */
     public function pollDeviceToken(string $deviceCode): Response
     {
-        return $this->connector->send(new PollDeviceToken($deviceCode));
+        return $this->connector->send(new PollDeviceToken($deviceCode, 'urn:ietf:params:oauth:grant-type:device_code'));
+    }
+
+    public function login(array $credentials = []): Response
+    {
+        return $this->connector->send(new Login($credentials));
     }
 }

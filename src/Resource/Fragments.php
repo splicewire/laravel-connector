@@ -16,79 +16,95 @@ use Splicewire\Client\Resource;
 
 class Fragments extends Resource
 {
-    /**
-     * Ingest a file — PDF or spreadsheet, one endpoint (api-surface-coherence 06). A PDF responds 200
-     * with its Fragments; a spreadsheet responds 202 with an ingest run to poll via
-     * {@see self::getIngestRun()}.
-     *
-     * @param  mixed  $file  The file contents (string, resource, or StreamInterface).
-     */
-    public function ingestFile(mixed $file, string $fileName): Response
+    public function ingestFile(
+        mixed $file,
+        string $fileName,
+        array $tags = [],
+        array $silos = [],
+        ?string $source = null,
+        ?string $sourceType = null,
+        ?int $autoChunkSize = null,
+    ): Response {
+        return $this->connector->send(new CreateIngest($file, $fileName, $tags, $silos, $source, $sourceType, $autoChunkSize));
+    }
+
+    public function attachMedia(mixed $file, string $fileName, array $tags = []): Response
     {
-        return $this->connector->send(new CreateIngest($file, $fileName));
+        return $this->connector->send(new CreateAttach($file, $fileName, $tags));
     }
 
     /**
-     * @param  string  $id  The ID of the ingest run.
+     * Typed response view through the generated transport adapter.
      */
-    public function getIngestRun(string $id): Response
+    public function attach(mixed $file, string $fileName, array $tags = []): MediaRef
     {
-        return $this->connector->send(new GetIngestRun($id));
+        return MediaRef::fromResponse($this->attachMedia($file, $fileName, $tags));
     }
 
-    /**
-     * @param  string  $id  The ID of the fragment.
-     */
+    public function listFragments(
+        ?string $sort = null,
+        ?string $include = null,
+        ?int $page = null,
+        ?int $perPage = null,
+        array $filter = [],
+    ): Response {
+        return $this->connector->send(new ListFragment($sort, $include, $page, $perPage, $filter));
+    }
+
+    public function createFragment(
+        ?string $id = null,
+        ?string $name = null,
+        ?string $slug = null,
+        ?string $externalRef = null,
+        ?string $text = null,
+        ?string $parentId = null,
+        ?int $order = null,
+        array $meta = [],
+        ?int $autoChunkSize = null,
+        ?bool $generateEmbeddings = null,
+        ?bool $extractGraphEntities = null,
+        ?string $userId = null,
+        array $tags = [],
+        array $silos = [],
+        ?string $model = null,
+        ?string $user = null,
+    ): Response {
+        return $this->connector->send(new CreateFragment($id, $name, $slug, $externalRef, $text, $parentId, $order, $meta, $autoChunkSize, $generateEmbeddings, $extractGraphEntities, $userId, $tags, $silos, $model, $user));
+    }
+
     public function getFragment(string $id): Response
     {
         return $this->connector->send(new GetFragment($id));
     }
 
-    /**
-     * @param  string  $id  The ID of the fragment.
-     */
-    public function updateFragment(string $id): Response
-    {
-        return $this->connector->send(new UpdateFragment($id));
+    public function updateFragment(
+        string $id,
+        ?string $name = null,
+        ?string $slug = null,
+        ?string $externalRef = null,
+        ?string $text = null,
+        ?string $parentId = null,
+        ?int $order = null,
+        array $meta = [],
+        ?int $autoChunkSize = null,
+        ?bool $generateEmbeddings = null,
+        ?bool $extractGraphEntities = null,
+        ?string $userId = null,
+        array $tags = [],
+        array $silos = [],
+        ?string $model = null,
+        ?string $user = null,
+    ): Response {
+        return $this->connector->send(new UpdateFragment($id, $name, $slug, $externalRef, $text, $parentId, $order, $meta, $autoChunkSize, $generateEmbeddings, $extractGraphEntities, $userId, $tags, $silos, $model, $user));
     }
 
-    /**
-     * @param  string  $id  The ID of the fragment.
-     */
     public function deleteFragment(string $id): Response
     {
         return $this->connector->send(new DeleteFragment($id));
     }
 
-    public function listFragments(): Response
+    public function getIngestRun(string $id): Response
     {
-        return $this->connector->send(new ListFragment);
-    }
-
-    public function createFragment(): Response
-    {
-        return $this->connector->send(new CreateFragment);
-    }
-
-    /**
-     * Attach a file as an Attachment Fragment (multipart `file`) — the
-     * guide-upload seam. The response surfaces the attached media records.
-     *
-     * @param  mixed  $file  The file contents (string, resource, or StreamInterface).
-     */
-    public function attachMedia(mixed $file, string $fileName): Response
-    {
-        return $this->connector->send(new CreateAttach($file, $fileName));
-    }
-
-    /**
-     * Typed attach — the first attached media record; its uuid is the reference
-     * cells carry thereafter (e.g. a music cell's melody_ref).
-     *
-     * @param  mixed  $file  The file contents (string, resource, or StreamInterface).
-     */
-    public function attach(mixed $file, string $fileName): MediaRef
-    {
-        return MediaRef::fromResponse($this->attachMedia($file, $fileName));
+        return $this->connector->send(new GetIngestRun($id));
     }
 }

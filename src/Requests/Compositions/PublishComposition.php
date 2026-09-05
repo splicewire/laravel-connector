@@ -8,7 +8,13 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * Publish a Composition — status -> published, export the deliverable, snapshot the lineage.
+ * Publish Composition
+ *
+ * Mark a Composition published and compile its deliverable through the profile's renderer.
+ *
+ * The Composition itself remains the durable, editable source — its cells are untouched — and the
+ * compiled deliverable is captured in a lineage snapshot recording the exported body, its format,
+ * a content hash, and which cells produced it.
  */
 class PublishComposition extends Request implements HasBody
 {
@@ -17,12 +23,12 @@ class PublishComposition extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param  string  $id  The Composition id.
-     * @param  string  $format  Deliverable format (markdown|html|raw).
+     * @param  string  $id  The UUID of the composition.
+     * @param  string  $format  The deliverable format the profile renderer compiles. Defaults to `html`.
      */
     public function __construct(
         protected string $id,
-        protected string $format = 'html',
+        protected ?string $format = 'html',
     ) {}
 
     public function resolveEndpoint(): string
@@ -32,6 +38,8 @@ class PublishComposition extends Request implements HasBody
 
     protected function defaultBody(): array
     {
-        return ['format' => $this->format];
+        return [
+            'format' => $this->format,
+        ];
     }
 }

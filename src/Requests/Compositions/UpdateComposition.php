@@ -8,10 +8,7 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * Update a Composition over the same profile-blind body as create — inline
- * `cells` ride the profile's intake composer and upsert by canonical cell_key,
- * so an unchanged re-projection never duplicates cells or clobbers rendered
- * neighbours.
+ * Update Composition
  */
 class UpdateComposition extends Request implements HasBody
 {
@@ -20,12 +17,12 @@ class UpdateComposition extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param  string  $id  The Composition id.
-     * @param  array<string, mixed>  $payload  The composition body (title?, cells?, ...).
+     * @param  string  $id  The UUID of the composition.
+     * @param  array<string, mixed>  $payload
      */
     public function __construct(
         protected string $id,
-        protected array $payload,
+        protected array $payload = [],
     ) {}
 
     public function resolveEndpoint(): string

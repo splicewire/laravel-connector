@@ -2,24 +2,7 @@
 
 namespace Splicewire\Client\Requests\Auth;
 
-use Saloon\Contracts\Body\HasBody;
-use Saloon\Enums\Method;
-use Saloon\Http\Request;
-use Saloon\Traits\Body\HasJsonBody;
-
 /**
- * login
+ * @deprecated Use the convention-named parent; this generated alias preserves existing callers.
  */
-class Login extends Request implements HasBody
-{
-    use HasJsonBody;
-
-    protected Method $method = Method::POST;
-
-    public function resolveEndpoint(): string
-    {
-        return '/api/v1/login';
-    }
-
-    public function __construct() {}
-}
+class Login extends CreateLogin {}

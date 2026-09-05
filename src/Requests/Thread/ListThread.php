@@ -13,7 +13,7 @@ class ListThread extends Request
     protected Method $method = Method::GET;
 
     /**
-     * @param  string  $sort  Sort the result set by one of `name`, `firstMessageAt`, `lastMessageAt`. Prefix with `-` for descending (e.g. `-name`). Comma-separate to sort by several.
+     * @param  string  $sort  Sort the result set by one of `title`, `firstMessageAt`, `lastMessageAt`. Prefix with `-` for descending (e.g. `-title`). Comma-separate to sort by several.
      * @param  string  $include  Comma-separated related resources to load alongside each record. One or more of `silos`, `tags`, `messages`.
      * @param  int  $page  The page of results to return.
      * @param  int  $perPage  Records per page. Defaults to 20.

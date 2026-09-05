@@ -22,16 +22,16 @@ The regen path (run in the `splicewire-app` host, which owns the spec + the gene
 
 ```bash
 # 1. Produce the OpenAPI spec from the annotated controllers (Scribe).
-php artisan scribe:generate
+XDEBUG_MODE=off php -d memory_limit=1536M artisan scribe:generate --config=scribe-sdk
 
 # 2. Emit into storage/app/codegen/splicewire-client in the host.
-php artisan codegen:generate --stack=splicewire-client
+XDEBUG_MODE=off php -d memory_limit=1536M artisan codegen:generate --stack=splicewire-client
 ```
 
 Review the emitted files, then adopt them into this package's `src/`. The default output directory
 is staging; generation alone does not update this checkout.
 
-The stack (domains, per-domain op inclusion, DTO spine mapping, residue deny-list) is configured in
+The stack (domains, per-domain op inclusion, DTO spine mapping, PHP compatibility bindings) is configured in
 `config/codegen.php` under `options.splicewire-client`; the spec-hydration source is
 `App\Codegen\OpenApiModelSource`, and the emitter is `Splicewire\Beam\Codegen\SplicewireClientGenerator`.
 
@@ -39,36 +39,33 @@ The stack (domains, per-domain op inclusion, DTO spine mapping, residue deny-lis
 > (crescat `sdkgenerator`). That path is **retired** — running it now would clobber the
 > generated-from-spec package. Use `codegen:generate --stack=splicewire-client` instead.
 
-## Generated surface vs. hand residue
+## Contract surface and infrastructure
 
-Not every file is regenerated. The generator emits the convention-clean **request** and **resource**
-classes and thin **DTO adapters**; a small set of hand-authored files with no derivable spec home is
-preserved (the residue deny-list drops them from the regen so it never stomps them):
+Every PHP file under `Requests/`, `Resource/`, and `Data/`, plus `GeneratedConnector.php`,
+is generated. Controller/operation declarations own the wire shapes. The host configuration
+maps those declarations to spine types and preserves PHP method names, response projections,
+and legacy request aliases. Adapters inherit the spine's fields and normalization.
 
-- **`SplicewireConnector`** — the hand connector subclass extending the generated `GeneratedConnector`
-  (token auth, timeouts, rate limits).
-- **`Webhook/*`** — the dependency-light webhook signature verifier.
-- **Non-trivial DTO adapters** — DTOs whose `fromResponse` is not a plain `{data: …}` unwrap
-  (e.g. `ExportResult`, `MediaRef`).
-- **Hybrid resources** — resource classes carrying hand method names / typed convenience methods the
-  spec can't derive (bound by the package's Pest suite).
-- **Spec-excluded domains** — e.g. `Auth` (`Login`), which has no spec entry.
+`SplicewireConnector`, the base `Resource`, authentication/device-flow orchestration, and
+webhook verification are infrastructure. They are not generated API contracts.
 
-The precise residue set (and why each is preserved) is documented inline in the host's
-`config/codegen.php` `deny` block.
+The dedicated Scribe configuration writes `storage/app/scribe-sdk/openapi.yaml`; it includes
+session login, device flow, and extension reporting without adding first-party authentication
+to the public API reference. Generate this artifact before checking SDK drift.
 
 ## Drift protection
 
 Two CI guards in the host keep the committed SDK from silently drifting from the spec:
 
 - **Regenerate-and-diff** (`tests/Feature/SdkRegenDriftGuardTest.php`) — re-runs the generator into an
-  isolated dir and asserts the committed generated surface matches, meaning-only.
+  isolated dir, requires every shipped contract file to be emitted, and compares PHP tokens.
+  A denied or otherwise omitted contract fails coverage; an emitted file must also be adopted.
 - **Endpoint-drift** (`SdkEndpointDriftAudit` / `SdkEndpointDriftGuardTest` in `splicewire/laravel-beam`)
   — asserts each request's `resolveEndpoint()` literal still matches a real host route.
 
 ## Development
 
 ```bash
-composer test   # Pest
+composer test   # Pest 4
 composer pint   # code style
 ```

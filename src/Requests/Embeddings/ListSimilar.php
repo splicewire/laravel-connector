@@ -12,6 +12,8 @@ use Saloon\Http\Request;
  * the tenant's default model, every row is scored against it, and the page is ordered nearest
  * first. Bound the neighbourhood with `filter[max_distance]` (ignored unless `filter[input]`
  * is present). Without `filter[input]` this degrades to the plain index at `GET embeddings`.
+ * Passing `filter[input]` requires the `embeddings.embed` ability and is rate-limited by the
+ * named `tower.embeddings` limiter, because embedding the input text is a paid provider call.
  */
 class ListSimilar extends Request
 {
