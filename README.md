@@ -24,9 +24,12 @@ The regen path (run in the `splicewire-app` host, which owns the spec + the gene
 # 1. Produce the OpenAPI spec from the annotated controllers (Scribe).
 php artisan scribe:generate
 
-# 2. Emit the client stack from the spec into this package's src/.
+# 2. Emit into storage/app/codegen/splicewire-client in the host.
 php artisan codegen:generate --stack=splicewire-client
 ```
+
+Review the emitted files, then adopt them into this package's `src/`. The default output directory
+is staging; generation alone does not update this checkout.
 
 The stack (domains, per-domain op inclusion, DTO spine mapping, residue deny-list) is configured in
 `config/codegen.php` under `options.splicewire-client`; the spec-hydration source is
