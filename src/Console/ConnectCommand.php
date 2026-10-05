@@ -24,12 +24,17 @@ class ConnectCommand extends Command
     protected $signature = 'splicewire:connect
         {--token= : Paste a pre-minted Personal Access Token directly instead of pairing interactively}
         {--label= : Label shown on the browser approval screen (defaults to this machine\'s hostname)}
-        {--timeout= : Override the poll timeout in seconds (defaults to config splicewire.device_flow.poll_timeout)}';
+        {--timeout= : Override the poll timeout in seconds (defaults to config splicewire.device_flow.poll_timeout)}
+        {--check : Check the existing pairing and list what it can reach, instead of pairing}';
 
     protected $description = 'Pair this beam site with Splicewire via the device-authorization-grant flow (or paste a PAT manually)';
 
     public function handle(Repository $cache): int
     {
+        if ($this->option('check')) {
+            return $this->check();
+        }
+
         $envPath = base_path('.env');
         $writer = new EnvFileTokenWriter($envPath);
 
@@ -90,6 +95,26 @@ class ConnectCommand extends Command
 
         $this->components->warn("{$verb}, but {$envPath} does not exist — set it manually:");
         $this->line('  SPLICEWIRE_TOKEN='.$token);
+
+        return self::SUCCESS;
+    }
+
+    private function check(): int
+    {
+        if (! $this->laravel->bound(ConnectionCheck::class)) {
+            return $this->failWith('Nothing to check: no installed package binds a connection check.');
+        }
+
+        $result = $this->laravel->make(ConnectionCheck::class)->check();
+
+        if (! $result->ok) {
+            return $this->failWith($result->summary);
+        }
+
+        $this->components->info($result->summary);
+        if ($result->rows !== []) {
+            $this->table($result->headers, $result->rows);
+        }
 
         return self::SUCCESS;
     }
