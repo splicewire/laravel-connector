@@ -12,8 +12,10 @@ class Tags extends Resource
         ?string $sort = null,
         ?int $page = null,
         ?int $perPage = null,
+        ?string $filterVariant = null,
+        ?string $cursor = null,
         array $filter = [],
     ): Response {
-        return $this->connector->send(new ListTag($sort, $page, $perPage, $filter));
+        return $this->connector->send(new ListTag($sort, $page, $perPage, $filterVariant, $cursor, $filter));
     }
 }

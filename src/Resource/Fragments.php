@@ -57,6 +57,7 @@ class Fragments extends Resource
         ?string $slug = null,
         ?string $externalRef = null,
         ?string $text = null,
+        ?string $contentType = null,
         ?string $parentId = null,
         ?int $order = null,
         array $meta = [],
@@ -69,7 +70,7 @@ class Fragments extends Resource
         ?string $model = null,
         ?string $user = null,
     ): Response {
-        return $this->connector->send(new CreateFragment($id, $name, $slug, $externalRef, $text, $parentId, $order, $meta, $autoChunkSize, $generateEmbeddings, $extractGraphEntities, $userId, $tags, $silos, $model, $user));
+        return $this->connector->send(new CreateFragment($id, $name, $slug, $externalRef, $text, $contentType, $parentId, $order, $meta, $autoChunkSize, $generateEmbeddings, $extractGraphEntities, $userId, $tags, $silos, $model, $user));
     }
 
     public function getFragment(string $id): Response
@@ -83,6 +84,7 @@ class Fragments extends Resource
         ?string $slug = null,
         ?string $externalRef = null,
         ?string $text = null,
+        ?string $contentType = null,
         ?string $parentId = null,
         ?int $order = null,
         array $meta = [],
@@ -95,7 +97,7 @@ class Fragments extends Resource
         ?string $model = null,
         ?string $user = null,
     ): Response {
-        return $this->connector->send(new UpdateFragment($id, $name, $slug, $externalRef, $text, $parentId, $order, $meta, $autoChunkSize, $generateEmbeddings, $extractGraphEntities, $userId, $tags, $silos, $model, $user));
+        return $this->connector->send(new UpdateFragment($id, $name, $slug, $externalRef, $text, $contentType, $parentId, $order, $meta, $autoChunkSize, $generateEmbeddings, $extractGraphEntities, $userId, $tags, $silos, $model, $user));
     }
 
     public function deleteFragment(string $id): Response

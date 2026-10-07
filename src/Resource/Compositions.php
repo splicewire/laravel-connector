@@ -113,16 +113,26 @@ class Compositions extends Resource
         return StructuredExport::fromResponse($this->exportStructuredResponse($id));
     }
 
-    public function triggerRenderComposition(string $id): Response
-    {
-        return $this->connector->send(new RenderComposition($id));
+    public function triggerRenderComposition(
+        string $id,
+        array $webhook = [],
+        array $preparedVideo = [],
+        ?string $expectedHead = null,
+        ?string $requestToken = null,
+    ): Response {
+        return $this->connector->send(new RenderComposition($id, $webhook, $preparedVideo, $expectedHead, $requestToken));
     }
 
     /**
      * Typed response view through the generated transport adapter.
      */
-    public function triggerRender(string $id): Composition
-    {
-        return Composition::fromResponse($this->triggerRenderComposition($id));
+    public function triggerRender(
+        string $id,
+        array $webhook = [],
+        array $preparedVideo = [],
+        ?string $expectedHead = null,
+        ?string $requestToken = null,
+    ): Composition {
+        return Composition::fromResponse($this->triggerRenderComposition($id, $webhook, $preparedVideo, $expectedHead, $requestToken));
     }
 }
