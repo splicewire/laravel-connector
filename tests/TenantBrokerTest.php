@@ -48,6 +48,45 @@ test('tenants()->create provisions a brokered child and returns a typed 202 reco
         ->toBe('Bearer service-token');
 });
 
+test('tenants()->create sends the complete provisioning contract in snake case', function () {
+    $connector = brokerConnector([
+        CreateTenant::class => MockResponse::make([
+            'data' => [
+                'id' => 'acme-shop',
+                'slug' => 'acme-shop',
+                'provisioningStatus' => 'pending',
+                'parentTenantId' => 'acme',
+            ],
+        ], 202),
+    ]);
+
+    $connector->tenants()->create([
+        'slug' => 'shop',
+        'name' => 'Acme Shop',
+        'owner_email' => 'owner@acme.test',
+        'plan_slug' => 'growth',
+        'storage' => 'schema',
+        'scaffold_pack_slugs' => ['commerce', 'support'],
+        'commitment_months' => 12,
+        'callback_url' => 'https://acme.test/provisioning',
+        'callback_token' => 'callback-secret',
+        'parent_tenant_id' => 'acme',
+    ]);
+
+    expect($connector->getMockClient()->getLastPendingRequest()->body()->all())->toBe([
+        'slug' => 'shop',
+        'name' => 'Acme Shop',
+        'owner_email' => 'owner@acme.test',
+        'plan_slug' => 'growth',
+        'storage' => 'schema',
+        'scaffold_pack_slugs' => ['commerce', 'support'],
+        'commitment_months' => 12,
+        'callback_url' => 'https://acme.test/provisioning',
+        'callback_token' => 'callback-secret',
+        'parent_tenant_id' => 'acme',
+    ]);
+});
+
 test('tenants()->show reports a brokered child current status', function () {
     $connector = brokerConnector([
         GetTenant::class => MockResponse::make([
