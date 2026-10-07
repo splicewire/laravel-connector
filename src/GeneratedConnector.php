@@ -14,7 +14,6 @@ use Splicewire\Client\Resource\Intake;
 use Splicewire\Client\Resource\Media;
 use Splicewire\Client\Resource\Models;
 use Splicewire\Client\Resource\Schemas;
-use Splicewire\Client\Resource\Silos;
 use Splicewire\Client\Resource\Studio;
 use Splicewire\Client\Resource\Tags;
 use Splicewire\Client\Resource\TenantBroker;
@@ -80,11 +79,6 @@ class GeneratedConnector extends Connector
     public function studio(): Studio
     {
         return new Studio($this);
-    }
-
-    public function silos(): Silos
-    {
-        return new Silos($this);
     }
 
     public function tags(): Tags

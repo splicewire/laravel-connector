@@ -27,7 +27,7 @@ class CreateHeartbeat extends Request implements HasBody
      * @param  array<string, mixed>  $extensions
      */
     public function __construct(
-        protected string $siteId,
+        protected ?string $siteId,
         protected array $extensions,
     ) {}
 

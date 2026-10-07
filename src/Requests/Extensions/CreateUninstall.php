@@ -19,7 +19,7 @@ class CreateUninstall extends Request implements HasBody
     protected Method $method = Method::POST;
 
     public function __construct(
-        protected string $siteId,
+        protected ?string $siteId,
         protected int $productId,
     ) {}
 

@@ -19,6 +19,7 @@ class CreateFragment extends Request implements HasBody
     /**
      * @param  string  $id  Fragment ID to update. Omit to create a new fragment.
      * @param  string  $externalRef  Satellite-owned external reference (namespaced, e.g. `numero:archetype:7`), unique within your tenant. Stamp seeded assets with it, then get-or-create by filtering on it — see the cross-site seeding convention.
+     * @param  string  $contentType  IANA media type of `text`: `text/plain` (default), `text/markdown`, `text/html` or `application/json`.
      * @param  array<string, mixed>  $meta
      * @param  int  $autoChunkSize  When set, the text is auto-chunked into pieces of roughly this many characters.
      * @param  bool  $generateEmbeddings  Generate vector embeddings for this fragment so it is retrievable by semantic search.
@@ -32,6 +33,7 @@ class CreateFragment extends Request implements HasBody
         protected ?string $slug = null,
         protected ?string $externalRef = null,
         protected ?string $text = null,
+        protected ?string $contentType = null,
         protected ?string $parentId = null,
         protected ?int $order = null,
         protected array $meta = [],
@@ -58,6 +60,7 @@ class CreateFragment extends Request implements HasBody
             'slug' => $this->slug,
             'externalRef' => $this->externalRef,
             'text' => $this->text,
+            'contentType' => $this->contentType,
             'parentId' => $this->parentId,
             'order' => $this->order,
             'meta' => $this->meta,

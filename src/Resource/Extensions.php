@@ -9,12 +9,12 @@ use Splicewire\Client\Resource;
 
 class Extensions extends Resource
 {
-    public function reportHeartbeat(string $siteId, array $extensions): Response
+    public function reportHeartbeat(?string $siteId, array $extensions): Response
     {
         return $this->connector->send(new ReportExtensionsHeartbeat($siteId, $extensions));
     }
 
-    public function reportUninstall(string $siteId, int $productId): Response
+    public function reportUninstall(?string $siteId, int $productId): Response
     {
         return $this->connector->send(new ReportExtensionUninstall($siteId, $productId));
     }
