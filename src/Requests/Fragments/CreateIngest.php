@@ -38,6 +38,8 @@ class CreateIngest extends Request implements HasBody
      * @param  string  $fileName  The client file name (drives server-side type sniffing).
      * @param  array<string, mixed>  $tags
      * @param  array<string, mixed>  $silos
+     * @param  string  $sourceType  Source classification used to choose extraction anchors and label imported content.
+     * @param  int  $autoChunkSize  Requested automatic chunk size for imported content; zero leaves automatic sizing disabled.
      */
     public function __construct(
         protected mixed $file,
@@ -61,8 +63,8 @@ class CreateIngest extends Request implements HasBody
             ...array_map(fn ($value) => new MultipartValue(name: 'tags', value: $value), $this->tags),
             ...array_map(fn ($value) => new MultipartValue(name: 'silos', value: $value), $this->silos),
             ...($this->source === null ? [] : [new MultipartValue(name: 'source', value: $this->source)]),
-            ...($this->sourceType === null ? [] : [new MultipartValue(name: 'source_type', value: $this->sourceType)]),
-            ...($this->autoChunkSize === null ? [] : [new MultipartValue(name: 'auto_chunk_size', value: $this->autoChunkSize)]),
+            ...($this->sourceType === null ? [] : [new MultipartValue(name: 'sourceType', value: $this->sourceType)]),
+            ...($this->autoChunkSize === null ? [] : [new MultipartValue(name: 'autoChunkSize', value: $this->autoChunkSize)]),
         ];
     }
 }

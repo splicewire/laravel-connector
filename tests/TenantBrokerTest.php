@@ -48,7 +48,7 @@ test('tenants()->create provisions a brokered child and returns a typed 202 reco
         ->toBe('Bearer service-token');
 });
 
-test('tenants()->create sends the complete provisioning contract in snake case', function () {
+test('tenants()->create sends the complete provisioning contract in camel case', function () {
     $connector = brokerConnector([
         CreateTenant::class => MockResponse::make([
             'data' => [
@@ -63,27 +63,27 @@ test('tenants()->create sends the complete provisioning contract in snake case',
     $connector->tenants()->create([
         'slug' => 'shop',
         'name' => 'Acme Shop',
-        'owner_email' => 'owner@acme.test',
-        'plan_slug' => 'growth',
+        'ownerEmail' => 'owner@acme.test',
+        'planSlug' => 'growth',
         'storage' => 'schema',
-        'scaffold_pack_slugs' => ['commerce', 'support'],
-        'commitment_months' => 12,
-        'callback_url' => 'https://acme.test/provisioning',
-        'callback_token' => 'callback-secret',
-        'parent_tenant_id' => 'acme',
+        'scaffoldPackSlugs' => ['commerce', 'support'],
+        'commitmentMonths' => 12,
+        'callbackUrl' => 'https://acme.test/provisioning',
+        'callbackToken' => 'callback-secret',
+        'parentTenantId' => 'acme',
     ]);
 
     expect($connector->getMockClient()->getLastPendingRequest()->body()->all())->toBe([
         'slug' => 'shop',
         'name' => 'Acme Shop',
-        'owner_email' => 'owner@acme.test',
-        'plan_slug' => 'growth',
+        'ownerEmail' => 'owner@acme.test',
+        'planSlug' => 'growth',
         'storage' => 'schema',
-        'scaffold_pack_slugs' => ['commerce', 'support'],
-        'commitment_months' => 12,
-        'callback_url' => 'https://acme.test/provisioning',
-        'callback_token' => 'callback-secret',
-        'parent_tenant_id' => 'acme',
+        'scaffoldPackSlugs' => ['commerce', 'support'],
+        'commitmentMonths' => 12,
+        'callbackUrl' => 'https://acme.test/provisioning',
+        'callbackToken' => 'callback-secret',
+        'parentTenantId' => 'acme',
     ]);
 });
 

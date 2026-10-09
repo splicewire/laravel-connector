@@ -48,7 +48,7 @@ class RenderComposition extends Request implements HasBody
             'webhook' => $this->webhook,
             'preparedVideo' => $this->preparedVideo,
             'expectedHead' => $this->expectedHead,
-            'request_token' => $this->requestToken,
+            'requestToken' => $this->requestToken,
         ];
     }
 }

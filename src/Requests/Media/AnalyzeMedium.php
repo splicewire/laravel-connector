@@ -8,10 +8,9 @@ use Saloon\Http\Request;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * `$id` is nullable because the URL's coordinates are the declared subject's, not the mount's
- * (particle-operation-surface 20): an `ActorSubject`, `NoSubject` or `ParentSubject` op mounts with
- * no `{id}` at all, and a two-coordinate resolver reads its own names off the parameter bag. The
- * whole bag — path parameters plus the route defaults an edge stamped — is what `resolve()` gets.
+ * Analyze Media
+ *
+ * Task operation `analyze` on the `media` resource — honours the `?async` flag to run queued or inline.
  */
 class AnalyzeMedium extends Request implements HasBody
 {

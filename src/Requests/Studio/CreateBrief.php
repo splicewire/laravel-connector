@@ -36,7 +36,7 @@ class CreateBrief extends Request implements HasBody
     protected function defaultBody(): array
     {
         return [
-            'idea_id' => $this->ideaId,
+            'ideaId' => $this->ideaId,
             'payload' => $this->payload,
         ];
     }
