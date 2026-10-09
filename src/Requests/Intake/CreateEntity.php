@@ -14,7 +14,7 @@ use Saloon\Traits\Body\HasJsonBody;
  * so a satellite can bring its own subject into being over the API and then
  * submit/relay sections and reassess without a platform deploy. Tenant-scoped
  * and authorized by the route's auth:sanctum guard, so a satellite service token
- * creates only within its own tenant. The `definition_ref` must already be
+ * creates only within its own tenant. The `definitionRef` must already be
  * registered (tenants self-register schemas via the schema-registry surface); an
  * unknown ref is rejected.
  */
@@ -42,7 +42,7 @@ class CreateEntity extends Request implements HasBody
     {
         return [
             'name' => $this->name,
-            'definition_ref' => $this->definitionRef,
+            'definitionRef' => $this->definitionRef,
         ];
     }
 }

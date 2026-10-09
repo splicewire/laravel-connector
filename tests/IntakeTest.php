@@ -27,8 +27,8 @@ test('intake()->provisionEntity provisions a durable Entity and returns a typed 
             'data' => [
                 'id' => 'ent_1',
                 'name' => 'Acme LLC',
-                'definition_ref' => 'merchant.v1',
-                'silo_id' => 'silo_1',
+                'definitionRef' => 'merchant.v1',
+                'siloId' => 'silo_1',
             ],
         ], 201),
     ]);
@@ -44,7 +44,7 @@ test('intake()->provisionEntity provisions a durable Entity and returns a typed 
     $connector->getMockClient()->assertSent(function ($request): bool {
         return $request instanceof CreateEntity
             && $request->resolveEndpoint() === '/api/v1/intake/entities'
-            && $request->body()->all() === ['name' => 'Acme LLC', 'definition_ref' => 'merchant.v1'];
+            && $request->body()->all() === ['name' => 'Acme LLC', 'definitionRef' => 'merchant.v1'];
     });
 
     expect($connector->getMockClient()->getLastPendingRequest()->headers()->get('Authorization'))
@@ -53,12 +53,12 @@ test('intake()->provisionEntity provisions a durable Entity and returns a typed 
 
 test('intake()->submitSection posts fields to the entity+section path', function () {
     $connector = intakeConnector([
-        UpdateSection::class => MockResponse::make(['submission_id' => 'sub_1'], 201),
+        UpdateSection::class => MockResponse::make(['submissionId' => 'sub_1'], 201),
     ]);
 
     $response = $connector->intake()->submitSection('ent_1', 'ownership', ['owner' => 'Jane']);
 
-    expect($response->json('submission_id'))->toBe('sub_1');
+    expect($response->json('submissionId'))->toBe('sub_1');
 
     $connector->getMockClient()->assertSent(function ($request): bool {
         return $request instanceof UpdateSection
@@ -103,12 +103,12 @@ test('intake()->runs returns the lifecycle timeline rows', function () {
 
 test('intake()->reassess dispatches a re-run and returns the accepted body', function () {
     $connector = intakeConnector([
-        ReassessEntity::class => MockResponse::make(['entity_id' => 'ent_1', 'latest_run_id' => 'run_3'], 202),
+        ReassessEntity::class => MockResponse::make(['entityId' => 'ent_1', 'latestRunId' => 'run_3'], 202),
     ]);
 
     $body = $connector->intake()->reassess('ent_1');
 
-    expect($body)->toBe(['entity_id' => 'ent_1', 'latest_run_id' => 'run_3']);
+    expect($body)->toBe(['entityId' => 'ent_1', 'latestRunId' => 'run_3']);
 
     $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof ReassessEntity
         && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/reassess');
@@ -119,7 +119,7 @@ test('intake()->reassess dispatches a re-run and returns the accepted body', fun
 // what this asserts by construction — a second auth context would have to reappear as a new test.
 test('the whole intake surface rides one auth context: the connector tenant bearer', function () {
     $connector = intakeConnector([
-        UpdateSection::class => MockResponse::make(['submission_id' => 'sub_9'], 201),
+        UpdateSection::class => MockResponse::make(['submissionId' => 'sub_9'], 201),
     ]);
 
     $connector->intake()->submitSection('ent_1', 'ownership', ['owner' => 'Jane']);
