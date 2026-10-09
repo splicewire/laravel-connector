@@ -58,14 +58,14 @@ class CreateTenant extends Request implements HasBody
         return [
             'slug' => $this->slug,
             'name' => $this->name,
-            'owner_email' => $this->ownerEmail,
-            'plan_slug' => $this->planSlug,
+            'ownerEmail' => $this->ownerEmail,
+            'planSlug' => $this->planSlug,
             'storage' => $this->storage,
-            'scaffold_pack_slugs' => $this->scaffoldPackSlugs,
-            'commitment_months' => $this->commitmentMonths,
-            'callback_url' => $this->callbackUrl,
-            'callback_token' => $this->callbackToken,
-            'parent_tenant_id' => $this->parentTenantId,
+            'scaffoldPackSlugs' => $this->scaffoldPackSlugs,
+            'commitmentMonths' => $this->commitmentMonths,
+            'callbackUrl' => $this->callbackUrl,
+            'callbackToken' => $this->callbackToken,
+            'parentTenantId' => $this->parentTenantId,
         ];
     }
 }
