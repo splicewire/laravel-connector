@@ -31,6 +31,10 @@ return [
     // Pre-issued tenant sanctum bearer token (outbound auth).
     'token' => env('SPLICEWIRE_TOKEN'),
 
+    // Outbound TLS verification override. Unset, blank or unparseable: verify in production, keep the old
+    // `false` elsewhere. Only an explicit boolean (true/false, 1/0, on/off, yes/no) overrides either way.
+    'http_verify' => env('SPLICEWIRE_HTTP_VERIFY'),
+
     // The Splicewire site/tenant this antenna is bound to.
     'site_id' => env('SPLICEWIRE_SITE_ID'),
 

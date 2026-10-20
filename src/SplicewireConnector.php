@@ -2,6 +2,7 @@
 
 namespace Splicewire\Client;
 
+use Illuminate\Container\Container;
 use Illuminate\Contracts\Cache\Repository;
 use Saloon\RateLimitPlugin\Contracts\RateLimitStore;
 use Saloon\RateLimitPlugin\Limit;
@@ -37,16 +38,11 @@ class SplicewireConnector extends GeneratedConnector
     public function defaultConfig(): array
     {
         return [
-            // TLS verification defaults by posture (fail-closed-guards ticket 03, A6-6): production
-            // verifies — the old unconditional `false` shipped TLS-off to all 13 declaring consumers —
-            // while every non-production host (the `.test` fleet, self-signed Herd certs) keeps the
-            // old behavior byte-for-byte. Posture reads APP_ENV via env(), not app(): this class is
-            // also constructed in harnesses with no booted container, and env() is already this
-            // method's idiom. Override either way with SPLICEWIRE_HTTP_VERIFY; the recorded
-            // end-state flips the default to always-true once fleet envs carry the key.
-            'verify' => filter_var(
-                env('SPLICEWIRE_HTTP_VERIFY', env('APP_ENV') === 'production'),
-                FILTER_VALIDATE_BOOL,
+            // TLS verification by posture (fail-closed-guards ticket 03, A6-6): the old unconditional
+            // `false` shipped TLS-off to all 13 declaring consumers. See verifiesTls().
+            'verify' => static::verifiesTls(
+                static::setting('app.env', 'APP_ENV'),
+                static::setting('splicewire.connector.http_verify', 'SPLICEWIRE_HTTP_VERIFY'),
             ),
             // Generation is synchronous and can fan out into many LLM calls (a model-decided,
             // multi-section article with embeds), so the request can legitimately run well past
@@ -54,6 +50,42 @@ class SplicewireConnector extends GeneratedConnector
             'timeout' => (int) env('SPLICEWIRE_HTTP_TIMEOUT', 180),
             'connect_timeout' => 10,
         ];
+    }
+
+    /**
+     * Whether outbound TLS is verified. Production verifies; every other environment keeps the old `false` (the `.test`
+     * fleet's self-signed Herd certs). Only an explicit boolean override changes that (true/false, 1/0, on/off, yes/no).
+     * A blank, whitespace-only or unparseable override falls back to the posture, so an emptied or mistyped
+     * SPLICEWIRE_HTTP_VERIFY can never switch verification off in production. The recorded end-state flips the default
+     * to always-true once fleet envs carry the key.
+     */
+    protected static function verifiesTls(mixed $environment, mixed $override): bool
+    {
+        $posture = $environment === 'production';
+
+        if (is_bool($override)) {
+            return $override;
+        }
+
+        if (! is_scalar($override) || trim((string) $override) === '') {
+            return $posture;
+        }
+
+        return filter_var(trim((string) $override), FILTER_VALIDATE_BOOL, FILTER_NULL_ON_FAILURE) ?? $posture;
+    }
+
+    /**
+     * A setting from the booted container's config, which survives `config:cache` (where env() outside a config file
+     * reads null and takes a production host for a non-production one), else env(): this class is also constructed in
+     * harnesses with no booted container.
+     */
+    protected static function setting(string $config, string $env): mixed
+    {
+        if (class_exists(Container::class) && Container::getInstance()->bound('config')) {
+            return Container::getInstance()->make('config')->get($config, env($env));
+        }
+
+        return env($env);
     }
 
     protected function defaultHeaders(): array
