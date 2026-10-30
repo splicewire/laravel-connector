@@ -1,0 +1,8 @@
+{
+    "provenance": "HAND-BUILT, not recorded: issue 12 is source-only and no host has answered this route. Shape = 12's declared output Data serialized through the flagship's bound beam ResponseEnvelope (evidence/13-fixtures.php); values invented.",
+    "status": 200,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "body": "{\"success\":true,\"message\":null,\"limit\":null,\"offset\":null,\"total\":null,\"data\":{\"run_key\":\"01a18c70-2b4e-7d11-9f3a-5c0e8a1b2c3d|two_stem|music.separate.roformer|1.0.0+melband_roformer_inst_v2.htdemucs_6s|5c00463001794b14\",\"state\":\"completed\",\"result\":{\"stem_set\":\"two_stem\",\"separator\":\"music.separate.roformer\",\"separator_version\":\"1.0.0+melband_roformer_inst_v2.htdemucs_6s\",\"params_digest\":\"5c00463001794b14\",\"separated_seconds\":212.48,\"all_silent\":false,\"stems\":[{\"name\":\"vocals\",\"media_ref\":\"01a18c71-0a01-7000-8000-000000000001\",\"peak_dbfs\":-1.2,\"rms_dbfs\":-17.8,\"relative_db\":-2.9,\"silent\":false},{\"name\":\"instrumental\",\"media_ref\":\"01a18c71-0a01-7000-8000-000000000002\",\"peak_dbfs\":-0.4,\"rms_dbfs\":-14.9,\"relative_db\":0,\"silent\":false}],\"wall_seconds\":141.7},\"error\":null,\"at\":\"2026-10-30T14:04:33+00:00\"}}"
+}
