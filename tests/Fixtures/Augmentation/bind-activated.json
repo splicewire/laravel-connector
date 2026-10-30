@@ -1,0 +1,8 @@
+{
+    "provenance": "HAND-BUILT, not recorded: issue 34 is source-only and no host has answered this route. Shape = 34's (32's for the bind calls) declared Data rendered as the host renders it (evidence/35-fixtures.php); values invented.",
+    "status": 200,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "body": "{\"success\":true,\"message\":null,\"limit\":null,\"offset\":null,\"total\":null,\"data\":{\"conduitId\":\"01a18d02-7c3e-7a41-9b0d-2f6e1c4a8b90\",\"capability\":\"music.render.midi\",\"endpoint\":\"https:\\/\\/audiostud.test\\/api\\/splicewire\\/invocables\\/music.render.midi\",\"state\":\"active\",\"secret\":null,\"expiresAt\":null,\"revision\":\"01JBK7Q3M5V8XWZ2C4D6F8H0JK\",\"verifiedAt\":\"2026-10-30T15:00:41+00:00\"}}"
+}

@@ -3,11 +3,16 @@
 namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
+use Splicewire\Client\Data\AugmentationDispatchData;
+use Splicewire\Client\Data\AugmentationRunData;
 use Splicewire\Client\Data\Composition;
 use Splicewire\Client\Data\ExportResult;
 use Splicewire\Client\Data\NotationDispatchData;
 use Splicewire\Client\Data\NotationRunData;
 use Splicewire\Client\Data\StructuredExport;
+use Splicewire\Client\Exceptions\AugmentationErrorDataException;
+use Splicewire\Client\Requests\Compositions\AugmentationComposition;
+use Splicewire\Client\Requests\Compositions\AugmentComposition;
 use Splicewire\Client\Requests\Compositions\CreateComposition;
 use Splicewire\Client\Requests\Compositions\GenerateComposition;
 use Splicewire\Client\Requests\Compositions\GetComposition;
@@ -18,6 +23,7 @@ use Splicewire\Client\Requests\Compositions\RenderComposition;
 use Splicewire\Client\Requests\Compositions\UpdateComposition;
 use Splicewire\Client\Requests\Renderings\ExportComposition;
 use Splicewire\Client\Resource;
+use Splicewire\Composition\Music\Augmentation\AugmentationErrorData as SpineAugmentationErrorData;
 
 class Compositions extends Resource
 {
@@ -164,5 +170,67 @@ class Compositions extends Resource
     public function notation(string $id, ?string $requestDigest = null, ?string $binding = null): NotationRunData
     {
         return NotationRunData::fromResponse($this->notationComposition($id, $requestDigest, $binding));
+    }
+
+    public function augmentComposition(string $id, array $brief): Response
+    {
+        return $this->connector->send(new AugmentComposition($id, $brief, true));
+    }
+
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function augment(string $id, array $brief): AugmentationDispatchData
+    {
+        $response = $this->augmentComposition($id, $brief);
+        if ($response->status() === 422) {
+            $body = $response->json();
+            if (is_array($body) && array_key_exists('code', $body) && array_key_exists('detail', $body) && array_key_exists('stage', $body) && array_key_exists('attempts', $body) && array_key_exists('refusal_reason', $body) && array_key_exists('members', $body)) {
+                try {
+                    $error = SpineAugmentationErrorData::from($body);
+                } catch (\Throwable) {
+                    $error = null;
+                }
+                if ($error !== null) {
+                    throw new AugmentationErrorDataException($response, $error, 422);
+                }
+            }
+        }
+
+        return AugmentationDispatchData::fromResponse($response);
+    }
+
+    public function augmentationComposition(
+        string $id,
+        ?string $briefDigest = null,
+        ?string $bindingRevision = null,
+    ): Response {
+        return $this->connector->send(new AugmentationComposition($id, $briefDigest, $bindingRevision));
+    }
+
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function augmentation(
+        string $id,
+        ?string $briefDigest = null,
+        ?string $bindingRevision = null,
+    ): AugmentationRunData {
+        $response = $this->augmentationComposition($id, $briefDigest, $bindingRevision);
+        if ($response->status() === 422) {
+            $body = $response->json();
+            if (is_array($body) && array_key_exists('code', $body) && array_key_exists('detail', $body) && array_key_exists('stage', $body) && array_key_exists('attempts', $body) && array_key_exists('refusal_reason', $body) && array_key_exists('members', $body)) {
+                try {
+                    $error = SpineAugmentationErrorData::from($body);
+                } catch (\Throwable) {
+                    $error = null;
+                }
+                if ($error !== null) {
+                    throw new AugmentationErrorDataException($response, $error, 422);
+                }
+            }
+        }
+
+        return AugmentationRunData::fromResponse($response);
     }
 }

@@ -13,6 +13,7 @@ use Splicewire\Client\Resource\Grounding;
 use Splicewire\Client\Resource\Intake;
 use Splicewire\Client\Resource\Media;
 use Splicewire\Client\Resource\Models;
+use Splicewire\Client\Resource\SatelliteInvocables;
 use Splicewire\Client\Resource\Schemas;
 use Splicewire\Client\Resource\Studio;
 use Splicewire\Client\Resource\Tags;
@@ -49,6 +50,11 @@ class GeneratedConnector extends Connector
     public function intake(): Intake
     {
         return new Intake($this);
+    }
+
+    public function satelliteInvocables(): SatelliteInvocables
+    {
+        return new SatelliteInvocables($this);
     }
 
     public function grounding(): Grounding

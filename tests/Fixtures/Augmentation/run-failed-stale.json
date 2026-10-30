@@ -1,0 +1,8 @@
+{
+    "provenance": "HAND-BUILT, not recorded: issue 34 is source-only and no host has answered this route. Shape = 34's (32's for the bind calls) declared Data rendered as the host renders it (evidence/35-fixtures.php); values invented.",
+    "status": 200,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "body": "{\"success\":true,\"message\":null,\"limit\":null,\"offset\":null,\"total\":null,\"data\":{\"run_key\":\"36c72652c9a94f9090631d5f21b572257b2e099734bd087b9e9f2bccf0d7a225\",\"brief_digest\":\"16a6a603cbc4d95bfeb3ea315a2a850c5f6e43e0d5338da01f9d324dc88f9cfa\",\"binding_revision\":\"01JBK7Q3M5V8XWZ2C4D6F8H0JK\",\"state\":\"failed\",\"result\":null,\"error\":{\"code\":\"stale\",\"detail\":\"The run's lock expired before it completed; POST again to retry.\",\"stage\":null,\"attempts\":null,\"refusal_reason\":null,\"members\":[]},\"at\":\"2026-10-30T15:02:11+00:00\"}}"
+}

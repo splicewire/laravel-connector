@@ -1,0 +1,8 @@
+{
+    "provenance": "HAND-BUILT, not recorded: issue 34 is source-only and no host has answered this route. Shape = 34's (32's for the bind calls) declared Data rendered as the host renders it (evidence/35-fixtures.php); values invented.",
+    "status": 422,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "body": "{\"code\":\"budget_exceeded\",\"detail\":\"The brief's worst case is 2091 s (max_iterations 3, with the AI listener), over the augmentation job's runner budget of 1800 s (job timeout 1900 s). Lower max_iterations or turn the AI listener off.\",\"stage\":null,\"attempts\":null,\"refusal_reason\":null,\"members\":[]}"
+}

@@ -1,0 +1,41 @@
+{
+    "intent": {
+        "key": {
+            "tonic": "F",
+            "mode": "major"
+        },
+        "sections": [
+            {
+                "tag": "VERSE",
+                "chords": [
+                    "F",
+                    "Bb"
+                ],
+                "roles": [],
+                "melody": [
+                    {
+                        "pitch": 65,
+                        "start": 0,
+                        "duration": 1
+                    }
+                ]
+            },
+            {
+                "tag": "CHORUS",
+                "chords": [
+                    "C",
+                    "F"
+                ],
+                "roles": [
+                    "drums",
+                    "bass"
+                ]
+            }
+        ],
+        "tempo": 78,
+        "meter": "4/4"
+    },
+    "max_iterations": 2,
+    "mix": null,
+    "ai_listener": false
+}

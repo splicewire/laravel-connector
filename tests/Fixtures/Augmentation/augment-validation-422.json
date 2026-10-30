@@ -1,0 +1,8 @@
+{
+    "provenance": "HAND-BUILT, not recorded: issue 34 is source-only and no host has answered this route. Shape = 34's (32's for the bind calls) declared Data rendered as the host renders it (evidence/35-fixtures.php); values invented.",
+    "status": 422,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "body": "{\"success\":false,\"message\":\"The brief.max_iterations field must be between 1 and 3.\",\"limit\":null,\"offset\":null,\"total\":null,\"data\":null,\"errors\":{\"brief.max_iterations\":[\"The brief.max_iterations field must be between 1 and 3.\"]}}"
+}
