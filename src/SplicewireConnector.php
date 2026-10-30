@@ -88,10 +88,14 @@ class SplicewireConnector extends GeneratedConnector
         return env($env);
     }
 
+    /**
+     * No connector-wide Content-Type: each request's body trait (HasJsonBody, HasMultipartBody) sets its own, and saloon
+     * merges these headers over it, so a default here relabelled every multipart upload as JSON (the platform then
+     * answered `fragments()->attach()` with 422 "The file field is required.").
+     */
     protected function defaultHeaders(): array
     {
         return [
-            'Content-Type' => 'application/json',
             'Accept' => 'application/json',
         ];
     }
