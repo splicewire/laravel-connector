@@ -1,0 +1,7 @@
+{
+    "status": 200,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "body": "{\"success\":true,\"message\":null,\"limit\":null,\"offset\":null,\"total\":null,\"data\":{\"run_key\":\"bc3e09467776b57f155ac72cb8f202b51621c5f122f4643f631b4cb36bc28b17\",\"request_digest\":\"c1656fab4963eabd3f52b5f5e0645aa71724666c4721d0ada109dfec9d754858\",\"state\":\"failed\",\"result\":null,\"error\":\"chord_symbol_unreadable: Notation refused (chord_symbol_unreadable): music.runner.music21 op: notate ended non_zero_exit: [music21] notate refused: chord_symbol_unreadable: 'Qx7' (Chord Qx7 does not begin with a valid root note.)\",\"at\":\"2026-10-30T10:27:36+00:00\"}}"
+}

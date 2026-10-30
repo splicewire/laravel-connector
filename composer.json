@@ -81,6 +81,7 @@
     },
     "require-dev": {
         "laravel/pint": "^1.0",
+        "orchestra/testbench": "^11.3",
         "pestphp/pest": "^4.0",
         "vlucas/phpdotenv": "^5.6.1",
         "wikimedia/composer-merge-plugin": "^2.1"

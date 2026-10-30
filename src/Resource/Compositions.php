@@ -5,10 +5,14 @@ namespace Splicewire\Client\Resource;
 use Saloon\Http\Response;
 use Splicewire\Client\Data\Composition;
 use Splicewire\Client\Data\ExportResult;
+use Splicewire\Client\Data\NotationDispatchData;
+use Splicewire\Client\Data\NotationRunData;
 use Splicewire\Client\Data\StructuredExport;
 use Splicewire\Client\Requests\Compositions\CreateComposition;
 use Splicewire\Client\Requests\Compositions\GenerateComposition;
 use Splicewire\Client\Requests\Compositions\GetComposition;
+use Splicewire\Client\Requests\Compositions\NotateComposition;
+use Splicewire\Client\Requests\Compositions\NotationComposition;
 use Splicewire\Client\Requests\Compositions\PublishComposition;
 use Splicewire\Client\Requests\Compositions\RenderComposition;
 use Splicewire\Client\Requests\Compositions\UpdateComposition;
@@ -134,5 +138,31 @@ class Compositions extends Resource
         ?string $requestToken = null,
     ): Composition {
         return Composition::fromResponse($this->triggerRenderComposition($id, $webhook, $preparedVideo, $expectedHead, $requestToken));
+    }
+
+    public function notateComposition(string $id, array $request = []): Response
+    {
+        return $this->connector->send(new NotateComposition($id, $request, true));
+    }
+
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function notate(string $id, array $request = []): NotationDispatchData
+    {
+        return NotationDispatchData::fromResponse($this->notateComposition($id, $request));
+    }
+
+    public function notationComposition(string $id, ?string $requestDigest = null, ?string $binding = null): Response
+    {
+        return $this->connector->send(new NotationComposition($id, $requestDigest, $binding));
+    }
+
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function notation(string $id, ?string $requestDigest = null, ?string $binding = null): NotationRunData
+    {
+        return NotationRunData::fromResponse($this->notationComposition($id, $requestDigest, $binding));
     }
 }
