@@ -1,0 +1,8 @@
+{
+    "provenance": "HAND-BUILT, not recorded: issue 20 is source-only and no host has answered this route. Shape = 20's declared Data rendered as the host renders it (evidence/21-fixtures.php); values invented.",
+    "status": 422,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "body": "{\"success\":false,\"message\":\"Transcription is unavailable: gate: no candidate qualified.\",\"limit\":null,\"offset\":null,\"total\":null,\"data\":null,\"errors\":{\"binding\":[\"Transcription is unavailable: gate: no candidate qualified.\"]}}"
+}

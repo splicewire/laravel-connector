@@ -1,0 +1,8 @@
+{
+    "provenance": "HAND-BUILT, not recorded: issue 20 is source-only and no host has answered this route. Shape = 20's declared Data rendered as the host renders it (evidence/21-fixtures.php); values invented.",
+    "status": 200,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "body": "{\"success\":true,\"message\":null,\"limit\":null,\"offset\":null,\"total\":null,\"data\":{\"run_key\":\"01a18c70-2b4e-7d11-9f3a-5c0e8a1b2c3d|music.transcribe.pipeline|1.0.0+prior-beta.phase-activation|08617f077857bdd708e0074eb4e86cfd57d6142d689e473cb5b5782a1df588f0\",\"state\":\"pending\",\"result\":null,\"error\":null,\"at\":\"2026-10-30T16:02:11+00:00\"}}"
+}

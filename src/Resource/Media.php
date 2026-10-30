@@ -6,10 +6,14 @@ use Saloon\Http\Response;
 use Splicewire\Client\Data\AnalysisResult;
 use Splicewire\Client\Data\SeparationDispatchData;
 use Splicewire\Client\Data\SeparationRunData;
+use Splicewire\Client\Data\TranscriptionDispatchData;
+use Splicewire\Client\Data\TranscriptionRunData;
 use Splicewire\Client\Requests\Media\AnalyzeMedium;
 use Splicewire\Client\Requests\Media\DownloadMedium;
 use Splicewire\Client\Requests\Media\SeparateMedium;
 use Splicewire\Client\Requests\Media\SeparationMedium;
+use Splicewire\Client\Requests\Media\TranscribeMedium;
+use Splicewire\Client\Requests\Media\TranscriptionMedium;
 use Splicewire\Client\Resource;
 
 class Media extends Resource
@@ -80,5 +84,57 @@ class Media extends Resource
         ?string $binding = null,
     ): SeparationRunData {
         return SeparationRunData::fromResponse($this->separationMedium($id, $stemSet, $params, $binding));
+    }
+
+    public function transcribeMedium(
+        string $id,
+        ?string $binding = null,
+        array $stages = [],
+        ?int $tempoPrior = null,
+        array $params = [],
+        ?string $plan = null,
+    ): Response {
+        return $this->connector->send(new TranscribeMedium($id, $binding, $stages, $tempoPrior, $params, $plan, true));
+    }
+
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function transcribe(
+        string $id,
+        ?string $binding = null,
+        array $stages = [],
+        ?int $tempoPrior = null,
+        array $params = [],
+        ?string $plan = null,
+    ): TranscriptionDispatchData {
+        return TranscriptionDispatchData::fromResponse($this->transcribeMedium($id, $binding, $stages, $tempoPrior, $params, $plan));
+    }
+
+    public function transcriptionMedium(
+        string $id,
+        ?string $runKey = null,
+        ?string $binding = null,
+        ?string $stages = null,
+        ?int $tempoPrior = null,
+        ?string $params = null,
+        ?string $plan = null,
+    ): Response {
+        return $this->connector->send(new TranscriptionMedium($id, $runKey, $binding, $stages, $tempoPrior, $params, $plan));
+    }
+
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function transcription(
+        string $id,
+        ?string $runKey = null,
+        ?string $binding = null,
+        ?string $stages = null,
+        ?int $tempoPrior = null,
+        ?string $params = null,
+        ?string $plan = null,
+    ): TranscriptionRunData {
+        return TranscriptionRunData::fromResponse($this->transcriptionMedium($id, $runKey, $binding, $stages, $tempoPrior, $params, $plan));
     }
 }

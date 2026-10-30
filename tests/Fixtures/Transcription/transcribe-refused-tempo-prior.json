@@ -1,0 +1,8 @@
+{
+    "provenance": "HAND-BUILT, not recorded: issue 20 is source-only and no host has answered this route. Shape = 20's declared Data rendered as the host renders it (evidence/21-fixtures.php); values invented.",
+    "status": 422,
+    "headers": {
+        "Content-Type": "application/json"
+    },
+    "body": "{\"success\":false,\"message\":\"tempo prior unsupported: band [326.6, 489.9] outside [6.75, 287.11] of music.transcribe.stage.beats.librosa@1.0.0+librosa-1.0.0.range-6.75-287.11\",\"limit\":null,\"offset\":null,\"total\":null,\"data\":null,\"errors\":{\"tempo_prior\":[\"tempo prior unsupported: band [326.6, 489.9] outside [6.75, 287.11] of music.transcribe.stage.beats.librosa@1.0.0+librosa-1.0.0.range-6.75-287.11\"]}}"
+}
