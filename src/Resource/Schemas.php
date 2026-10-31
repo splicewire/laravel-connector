@@ -12,14 +12,14 @@ use Splicewire\Client\Resource;
 
 class Schemas extends Resource
 {
-    public function storeResponse(array $schema = []): Response
+    public function storeResponse(array $schema = [], ?array $registrationConfirmation = null): Response
     {
-        return $this->connector->send(new CreateSchema($schema));
+        return $this->connector->send(new CreateSchema($schema, $registrationConfirmation));
     }
 
-    public function store(array $schema = []): string
+    public function store(array $schema = [], ?array $registrationConfirmation = null): string
     {
-        $data = $this->storeResponse($schema)->throw()->json('data.$id');
+        $data = $this->storeResponse($schema, $registrationConfirmation)->throw()->json('data.$id');
         if (! is_string($data) || $data === '') {
             throw new \UnexpectedValueException('The schema registry answered without a data.$id — the registration cannot be trusted.');
         }

@@ -13,8 +13,7 @@ class TenantBroker extends Resource
 {
     public function createResponse(array $payload): Response
     {
-        return $this->connector->send(new CreateTenant($payload['slug'], $payload['name'] ?? null, $payload['ownerEmail'] ?? null, $payload['planSlug'] ?? null, $payload['storage'] ?? null, $payload['scaffoldPackSlugs'] ?? [
-        ], $payload['commitmentMonths'] ?? null, $payload['callbackUrl'] ?? null, $payload['callbackToken'] ?? null, $payload['parentTenantId'] ?? null));
+        return $this->connector->send(new CreateTenant($payload['slug'], $payload['name'] ?? null, $payload['ownerEmail'] ?? null, $payload['planSlug'] ?? null, $payload['storage'] ?? null, $payload['scaffoldPackSlugs'] ?? null, $payload['commitmentMonths'] ?? null, $payload['callbackUrl'] ?? null, $payload['callbackToken'] ?? null, $payload['parentTenantId'] ?? null));
     }
 
     /**

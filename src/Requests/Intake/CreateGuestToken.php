@@ -31,7 +31,7 @@ class CreateGuestToken extends Request implements HasBody
         protected ?string $section = null,
         protected ?string $label = null,
         protected ?string $expiresAt = null,
-        protected array $params = [],
+        protected ?array $params = null,
     ) {}
 
     public function resolveEndpoint(): string

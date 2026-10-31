@@ -10,7 +10,7 @@ use Splicewire\Client\Resource;
 
 class Studio extends Resource
 {
-    public function createIdea(?string $profile = null, array $payload = []): Response
+    public function createIdea(?string $profile = null, ?array $payload = null): Response
     {
         return $this->connector->send(new CreateIdea($profile, $payload));
     }
@@ -20,7 +20,7 @@ class Studio extends Resource
         return $this->connector->send(new GenerateComposition($ideaId, $options));
     }
 
-    public function createBrief(?string $ideaId = null, array $payload = []): Response
+    public function createBrief(?string $ideaId = null, ?array $payload = null): Response
     {
         return $this->connector->send(new CreateBrief($ideaId, $payload));
     }

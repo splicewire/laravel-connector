@@ -68,7 +68,7 @@ class Intake extends Resource
         ?string $section = null,
         ?string $label = null,
         ?string $expiresAt = null,
-        array $params = [],
+        ?array $params = null,
     ): Response {
         return $this->connector->send(new CreateGuestToken($entityId, $section, $label, $expiresAt, $params));
     }
@@ -78,7 +78,7 @@ class Intake extends Resource
         ?string $section = null,
         ?string $label = null,
         ?string $expiresAt = null,
-        array $params = [],
+        ?array $params = null,
     ): array {
         $data = $this->issueSectionLinkResponse($entityId, $section, $label, $expiresAt, $params)->throw()->json('data');
         if (! is_string($data['token'] ?? null) || $data['token'] === '') {
@@ -88,7 +88,7 @@ class Intake extends Resource
         return is_array($data) ? $data : [];
     }
 
-    public function submitSection(string $entityId, string $section, array $fields = []): Response
+    public function submitSection(string $entityId, string $section, ?array $fields = null): Response
     {
         return $this->connector->send(new UpdateSection($entityId, $section, $fields));
     }

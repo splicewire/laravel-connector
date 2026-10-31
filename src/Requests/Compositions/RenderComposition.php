@@ -31,8 +31,8 @@ class RenderComposition extends Request implements HasBody
      */
     public function __construct(
         protected string $id,
-        protected array $webhook = [],
-        protected array $preparedVideo = [],
+        protected ?array $webhook = null,
+        protected ?array $preparedVideo = null,
         protected ?string $expectedHead = null,
         protected ?string $requestToken = null,
     ) {}

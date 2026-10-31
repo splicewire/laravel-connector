@@ -125,8 +125,8 @@ class Compositions extends Resource
 
     public function triggerRenderComposition(
         string $id,
-        array $webhook = [],
-        array $preparedVideo = [],
+        ?array $webhook = null,
+        ?array $preparedVideo = null,
         ?string $expectedHead = null,
         ?string $requestToken = null,
     ): Response {
@@ -138,8 +138,8 @@ class Compositions extends Resource
      */
     public function triggerRender(
         string $id,
-        array $webhook = [],
-        array $preparedVideo = [],
+        ?array $webhook = null,
+        ?array $preparedVideo = null,
         ?string $expectedHead = null,
         ?string $requestToken = null,
     ): Composition {

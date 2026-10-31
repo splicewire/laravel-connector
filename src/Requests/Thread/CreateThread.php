@@ -31,14 +31,14 @@ class CreateThread extends Request implements HasBody
         protected ?string $agentId = null,
         protected ?string $title = null,
         protected ?string $model = null,
-        protected array $modelParams = [],
-        protected array $tools = [],
-        protected array $tags = [],
-        protected array $silos = [],
-        protected array $contextScopes = [],
-        protected array $instructionFragments = [],
-        protected array $fileFragments = [],
-        protected array $messages = [],
+        protected ?array $modelParams = null,
+        protected ?array $tools = null,
+        protected ?array $tags = null,
+        protected ?array $silos = null,
+        protected ?array $contextScopes = null,
+        protected ?array $instructionFragments = null,
+        protected ?array $fileFragments = null,
+        protected ?array $messages = null,
     ) {}
 
     public function resolveEndpoint(): string

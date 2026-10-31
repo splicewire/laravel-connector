@@ -25,7 +25,7 @@ class CreateBrief extends Request implements HasBody
      */
     public function __construct(
         protected ?string $ideaId = null,
-        protected array $payload = [],
+        protected ?array $payload = null,
     ) {}
 
     public function resolveEndpoint(): string

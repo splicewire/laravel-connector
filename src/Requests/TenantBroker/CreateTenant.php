@@ -41,7 +41,7 @@ class CreateTenant extends Request implements HasBody
         protected ?string $ownerEmail = null,
         protected ?string $planSlug = null,
         protected ?string $storage = null,
-        protected array $scaffoldPackSlugs = [],
+        protected ?array $scaffoldPackSlugs = null,
         protected ?int $commitmentMonths = null,
         protected ?string $callbackUrl = null,
         protected ?string $callbackToken = null,

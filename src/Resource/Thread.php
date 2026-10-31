@@ -31,14 +31,14 @@ class Thread extends Resource
         ?string $agentId = null,
         ?string $title = null,
         ?string $model = null,
-        array $modelParams = [],
-        array $tools = [],
-        array $tags = [],
-        array $silos = [],
-        array $contextScopes = [],
-        array $instructionFragments = [],
-        array $fileFragments = [],
-        array $messages = [],
+        ?array $modelParams = null,
+        ?array $tools = null,
+        ?array $tags = null,
+        ?array $silos = null,
+        ?array $contextScopes = null,
+        ?array $instructionFragments = null,
+        ?array $fileFragments = null,
+        ?array $messages = null,
     ): Response {
         return $this->connector->send(new CreateThread($id, $agentId, $title, $model, $modelParams, $tools, $tags, $silos, $contextScopes, $instructionFragments, $fileFragments, $messages));
     }
@@ -58,14 +58,14 @@ class Thread extends Resource
         ?string $agentId = null,
         ?string $title = null,
         ?string $model = null,
-        array $modelParams = [],
-        array $tools = [],
-        array $tags = [],
-        array $silos = [],
-        array $contextScopes = [],
-        array $instructionFragments = [],
-        array $fileFragments = [],
-        array $messages = [],
+        ?array $modelParams = null,
+        ?array $tools = null,
+        ?array $tags = null,
+        ?array $silos = null,
+        ?array $contextScopes = null,
+        ?array $instructionFragments = null,
+        ?array $fileFragments = null,
+        ?array $messages = null,
     ): Response {
         return $this->connector->send(new UpdateThread($id, $agentId, $title, $model, $modelParams, $tools, $tags, $silos, $contextScopes, $instructionFragments, $fileFragments, $messages));
     }
@@ -85,7 +85,7 @@ class Thread extends Resource
         ?string $role = null,
         ?string $content = null,
         ?string $userId = null,
-        array $attachments = [],
+        ?array $attachments = null,
     ): Response {
         return $this->connector->send(new CreateCompletion($id, $threadId, $temperature, $distanceThreshold, $clear, $threadMessageId, $role, $content, $userId, $attachments));
     }

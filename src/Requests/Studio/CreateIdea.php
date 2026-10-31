@@ -25,7 +25,7 @@ class CreateIdea extends Request implements HasBody
      */
     public function __construct(
         protected ?string $profile = null,
-        protected array $payload = [],
+        protected ?array $payload = null,
     ) {}
 
     public function resolveEndpoint(): string

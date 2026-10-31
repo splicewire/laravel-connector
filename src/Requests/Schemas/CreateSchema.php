@@ -25,9 +25,11 @@ class CreateSchema extends Request implements HasBody
 
     /**
      * @param  array<string, mixed>  $schema  The full JSON Schema document (MUST carry an absolute versioned `$id`).
+     * @param  array<string, mixed>  $registrationConfirmation
      */
     public function __construct(
         protected array $schema = [],
+        protected ?array $registrationConfirmation = null,
     ) {}
 
     public function resolveEndpoint(): string
@@ -39,6 +41,7 @@ class CreateSchema extends Request implements HasBody
     {
         return [
             'schema' => $this->schema,
+            'registrationConfirmation' => $this->registrationConfirmation,
         ];
     }
 }

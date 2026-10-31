@@ -32,7 +32,7 @@ class CreateCompletion extends Request implements HasBody
         protected ?string $role = null,
         protected ?string $content = null,
         protected ?string $userId = null,
-        protected array $attachments = [],
+        protected ?array $attachments = null,
     ) {}
 
     public function resolveEndpoint(): string
