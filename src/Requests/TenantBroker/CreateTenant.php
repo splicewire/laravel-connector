@@ -24,9 +24,9 @@ class CreateTenant extends Request implements HasBody
     protected Method $method = Method::POST;
 
     /**
-     * @param  string  $slug  The local workspace slug. Brokered requests are prefixed with the parent slug by the server.
+     * @param  string  $slug  The local workspace slug: one lowercase DNS label (letters, numbers and hyphens, starting and ending with a letter or number, at most 56 characters; case is folded). Brokered requests are prefixed with the parent slug by the server, and the prefixed slug must fit the same rule.
      * @param  string  $name  The workspace display name; defaults to a name derived from the local slug.
-     * @param  string  $ownerEmail  Email address of the user who will own the provisioned workspace.
+     * @param  string  $ownerEmail  Email address of the user who will own the provisioned workspace. On a brokered request it must name an active member of the broker's own workspace.
      * @param  string  $planSlug  Slug of the commerce plan to attach to the workspace.
      * @param  string  $storage  Storage state to provision into: 'pooled' or 'schema'. Omit to let the plan (or the host default) decide; Isolated Database is never a creation-time choice.
      * @param  array<string, mixed>  $scaffoldPackSlugs  Slugs of existing scaffold packs to apply during provisioning.

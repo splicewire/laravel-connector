@@ -10,14 +10,14 @@ use Splicewire\Client\Resource;
 
 class SatelliteInvocables extends Resource
 {
-    public function createSatelliteInvocable(string $capability, string $endpoint): Response
+    public function createSatelliteInvocable(string $capability, string $endpoint, ?string $alias = null): Response
     {
-        return $this->connector->send(new CreateSatelliteInvocable($capability, $endpoint));
+        return $this->connector->send(new CreateSatelliteInvocable($capability, $endpoint, $alias));
     }
 
-    public function bind(string $capability, string $endpoint): array
+    public function bind(string $capability, string $endpoint, ?string $alias = null): array
     {
-        $data = $this->createSatelliteInvocable($capability, $endpoint)->throw()->json('data');
+        $data = $this->createSatelliteInvocable($capability, $endpoint, $alias)->throw()->json('data');
         if (! is_string($data['conduitId'] ?? null) || $data['conduitId'] === '') {
             throw new \UnexpectedValueException('The platform did not return the new binding with its one-time secret.');
         }
