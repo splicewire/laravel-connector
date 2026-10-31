@@ -25,7 +25,7 @@ class CreateSchema extends Request implements HasBody
 
     /**
      * @param  array<string, mixed>  $schema  The full JSON Schema document (MUST carry an absolute versioned `$id`).
-     * @param  array<string, mixed>  $registrationConfirmation
+     * @param  array<string, mixed>  $registrationConfirmation  Optional confirmation of the exact proposed schema fingerprint and published entry/version pins returned by the registration impact check.
      */
     public function __construct(
         protected array $schema = [],
