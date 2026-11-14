@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "81de63881c2c137edf753b13531a9b95",
+    "content-hash": "2ab70def8637462b61678817a31e02ba",
     "packages": [
         {
             "name": "brick/math",
@@ -3701,6 +3701,71 @@
             "time": "2026-09-01T01:10:01+00:00"
         },
         {
+            "name": "rushing/laravel-timeline-schema",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/stephenr85/laravel-timeline-schema.git",
+                "reference": "5a94fcf878cdfeef7297739c7729271b4e5ccec8"
+            },
+            "require": {
+                "illuminate/contracts": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "php": "^8.3",
+                "rushing/laravel-popcorn": "dev-main",
+                "schemastud/laravel-data-schemas": "^1.0",
+                "spatie/laravel-data": "^4.9",
+                "spatie/laravel-package-tools": "^1.16"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.0",
+                "orchestra/testbench": "^10.0|^11.0",
+                "pestphp/pest": "^3.0",
+                "pestphp/pest-plugin-laravel": "^3.0",
+                "wikimedia/composer-merge-plugin": "^2.1"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Rushing\\TimelineSchema\\TimelineSchemaServiceProvider"
+                    ]
+                },
+                "merge-plugin": {
+                    "include": [
+                        "composer.local.json"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Rushing\\TimelineSchema\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "Rushing\\TimelineSchema\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "pint": [
+                    "@php -d memory_limit=512M vendor/bin/pint"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Stephen Rushing",
+                    "email": "stephenr85@gmail.com"
+                }
+            ],
+            "description": "A faithful OpenTimelineIO (OTIO) document model for Laravel: typed Data node objects discriminated by OTIO_SCHEMA, lossless .otio JSON round-trip, and JSON Schema projection. Medium- and app-agnostic; extension metadata rides a configurable namespace.",
+            "time": "2026-11-05T11:36:39+00:00"
+        },
+        {
             "name": "rushing/php-popcorn",
             "version": "dev-main",
             "source": {
@@ -4246,11 +4311,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/splicewire/laravel-composition-music-spine.git",
-                "reference": "13c95fb3b8594cec7ed7ad2a353b3c1d4924478b"
+                "reference": "5587424423d370383c06d18c706838fb5d4bb1ac"
             },
             "require": {
                 "illuminate/support": "^11.0|^12.0|^13.0",
                 "php": "^8.2",
+                "rushing/laravel-timeline-schema": "*",
                 "schemastud/laravel-data-schemas": "*",
                 "spatie/laravel-data": "^4.0|^5.0"
             },
@@ -4290,7 +4356,7 @@
             },
             "scripts": {
                 "test": [
-                    "vendor/bin/pest"
+                    "@php vendor/bin/pest"
                 ],
                 "pint": [
                     "@php -d memory_limit=512M vendor/bin/pint"
@@ -4316,7 +4382,7 @@
                 "music",
                 "schema"
             ],
-            "time": "2026-08-28T18:40:44+00:00"
+            "time": "2026-11-08T20:03:29+00:00"
         },
         {
             "name": "splicewire/laravel-composition-spine",
@@ -4324,7 +4390,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/splicewire/laravel-composition-spine.git",
-                "reference": "9528fefd8f2334c5c79d2cd402ebc4dc3e36207e"
+                "reference": "897b62d93aec9c5c4e35c91d0a20b0e0a9f922e5"
             },
             "require": {
                 "galbar/jsonpath": "^3.0",
@@ -4338,6 +4404,7 @@
                 "laravel/pint": "^1.0",
                 "orchestra/testbench": "^10.0",
                 "pestphp/pest": "^3.0",
+                "rushing/php-package-topology": "dev-main",
                 "wikimedia/composer-merge-plugin": "^2.1"
             },
             "default-branch": true,
@@ -4354,6 +4421,25 @@
                 "merge-plugin": {
                     "include": [
                         "composer.local.json"
+                    ],
+                    "merge-dev": true
+                },
+                "package-topology": {
+                    "because": "the spine keeps its noun VOs; it must never reach up into the engine process subtrees (B8-2 adoption, 2026-10-18 — Contracts is deliberately absent: both packages contribute to it under the shared root)",
+                    "downOnly": [
+                        "splicewire/laravel-composition-engine"
+                    ],
+                    "sourceNeverReferences": [
+                        "Splicewire\\Composition\\Auditing\\",
+                        "Splicewire\\Composition\\Correcting\\",
+                        "Splicewire\\Composition\\Generation\\",
+                        "Splicewire\\Composition\\Grounding\\",
+                        "Splicewire\\Composition\\Kernel\\",
+                        "Splicewire\\Composition\\Overlay\\",
+                        "Splicewire\\Composition\\Persistence\\",
+                        "Splicewire\\Composition\\Pipeline\\",
+                        "Splicewire\\Composition\\Profiles\\",
+                        "Splicewire\\Composition\\Rendering\\"
                     ]
                 }
             },
@@ -4379,7 +4465,7 @@
                 "proprietary"
             ],
             "description": "The composition spine's shared Data/DTO + schema authoring vocabulary: generation attributes, the data-schemas projection strategy, the angle layer, the BeatGrammar projector, and the structured-export I/O DTOs with 1:1 hydration. The heavy composition engine stays private; this is the surface satellites and the client share without it.",
-            "time": "2026-09-05T22:31:01+00:00"
+            "time": "2026-10-18T16:38:33+00:00"
         },
         {
             "name": "splicewire/laravel-grounding-spine",

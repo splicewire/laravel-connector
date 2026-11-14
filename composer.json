@@ -62,6 +62,10 @@
         {
             "type": "git",
             "url": "https://github.com/schemastud/php-json-ns.git"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/stephenr85/laravel-timeline-schema.git"
         }
     ],
     "extra": {
