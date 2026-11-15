@@ -257,7 +257,9 @@ test('bind creates a pending binding and returns it with the one-time secret', f
         && $sent->getMethod()->value === 'POST'
         && $sent->resolveEndpoint() === '/api/v1/conduits/satellite-invocables'
         && $sent->query()->all() === []
-        && $sent->body()->all() === ['capability' => 'music.render.midi', 'endpoint' => AUGMENTATION_ENDPOINT]);
+        // The generated request (85fa949) always sends `alias`, null for a capability that is not aliased; the server
+        // reads null and absent the same (tower SatelliteInvocableBindingInputData: `public ?string $alias = null`).
+        && $sent->body()->all() === ['capability' => 'music.render.midi', 'endpoint' => AUGMENTATION_ENDPOINT, 'alias' => null]);
 });
 
 test('bind refuses an answer without the one-time secret', function () {
