@@ -6,6 +6,7 @@ use Saloon\Http\Connector;
 use Splicewire\Client\Resource\Auth;
 use Splicewire\Client\Resource\Compositions;
 use Splicewire\Client\Resource\ContextScopes;
+use Splicewire\Client\Resource\Determination;
 use Splicewire\Client\Resource\Embeddings;
 use Splicewire\Client\Resource\Extensions;
 use Splicewire\Client\Resource\Fragments;
@@ -41,6 +42,11 @@ class GeneratedConnector extends Connector
     public function compositions(): Compositions
     {
         return new Compositions($this);
+    }
+
+    public function determination(): Determination
+    {
+        return new Determination($this);
     }
 
     public function auth(): Auth
