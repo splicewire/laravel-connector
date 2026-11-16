@@ -16,6 +16,8 @@ use Saloon\Traits\Body\HasJsonBody;
  * The child is attributed to the token's own tenant and its slug is prefixed with yours, so you
  * supply only the local part. Provisioning is asynchronous: this returns `202`, and the terminal
  * status is delivered to `callback_url` if you supply one.
+ *
+ * The answer carries the child's `satelliteToken` once; it is never shown again.
  */
 class CreateTenant extends Request implements HasBody
 {

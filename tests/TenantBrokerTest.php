@@ -149,3 +149,40 @@ test('a full server-shaped tenant envelope deserializes into an active typed rec
         ->and($tenant->parentTenantId)->toBe('acme')
         ->and($tenant->host)->toBe('acme-shop.app.splicewire.test');
 });
+
+// gap-assessment-build 02/03: the broker create 202 is BrokeredTenantAckData, which hands the brokered child's
+// per-child satellite token over once. The typed view is the Tenant spine, so the token rides `attributes`.
+test('tenants()->create carries the once-only satelliteToken from the 202 ack', function () {
+    $connector = brokerConnector([
+        CreateTenant::class => MockResponse::make([
+            'data' => [
+                'id' => 'acme-shop',
+                'slug' => 'acme-shop',
+                'provisioningStatus' => 'pending',
+                'satelliteToken' => '17|child-scoped-plaintext',
+            ],
+        ], 202),
+    ]);
+
+    $tenant = $connector->tenants()->create(['slug' => 'shop']);
+
+    expect($tenant)->toBeInstanceOf(Tenant::class)
+        ->and($tenant->get('satelliteToken'))->toBe('17|child-scoped-plaintext')
+        ->and($tenant->attributes)->toHaveKey('satelliteToken')
+        ->and($tenant->status)->toBe('pending');
+});
+
+test('tenants()->create leaves satelliteToken null when the ack carries none', function () {
+    $connector = brokerConnector([
+        CreateTenant::class => MockResponse::make([
+            'data' => [
+                'id' => 'direct',
+                'slug' => 'direct',
+                'provisioningStatus' => 'pending',
+                'satelliteToken' => null,
+            ],
+        ], 202),
+    ]);
+
+    expect($connector->tenants()->create(['slug' => 'direct'])->get('satelliteToken'))->toBeNull();
+});
