@@ -8,6 +8,7 @@ use Splicewire\Client\Resource\Compositions;
 use Splicewire\Client\Resource\ContextScopes;
 use Splicewire\Client\Resource\Determination;
 use Splicewire\Client\Resource\Embeddings;
+use Splicewire\Client\Resource\EntityGovernanceRules;
 use Splicewire\Client\Resource\Extensions;
 use Splicewire\Client\Resource\Fragments;
 use Splicewire\Client\Resource\Grounding;
@@ -42,6 +43,11 @@ class GeneratedConnector extends Connector
     public function compositions(): Compositions
     {
         return new Compositions($this);
+    }
+
+    public function entityGovernanceRules(): EntityGovernanceRules
+    {
+        return new EntityGovernanceRules($this);
     }
 
     public function determination(): Determination
