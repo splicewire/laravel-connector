@@ -11,6 +11,7 @@ use Splicewire\Client\Requests\Determination\ExportDisclosure;
 use Splicewire\Client\Requests\Determination\GetDeclaration;
 use Splicewire\Client\Requests\Determination\RecheckDeclaration;
 use Splicewire\Client\Requests\Determination\ResultDeclaration;
+use Splicewire\Client\Requests\Determination\ReviseDeclaration;
 
 /*
  * gap-assessment-build 03 (PN01): the Determination domain. A satellite reaches every platform-sourced verdict,
@@ -62,6 +63,7 @@ dataset('determination requests', [
     'declarations.result' => [fn (): Request => new ResultDeclaration('d1'), 'GET', '/api/v1/declarations/d1/result'],
     'declarations.show' => [fn (): Request => new GetDeclaration('d1'), 'GET', '/api/v1/declarations/d1'],
     'disclosures.export' => [fn (): Request => new ExportDisclosure('x1'), 'GET', '/api/v1/disclosures/x1/export'],
+    'declarations.revise' => [fn (): Request => new ReviseDeclaration('d1', []), 'POST', '/api/v1/declarations/d1/revise'],
 ]);
 
 test('each Determination request sends the method and path of its flagship route', function (Closure $make, string $method, string $endpoint) {
@@ -111,6 +113,32 @@ test('recheckDeclaration sends no body and returns the recheck answer', function
     $sent = $connector->getMockClient()->getLastPendingRequest();
     expect($sent->getUrl())->toEndWith('/api/v1/declarations/'.DETERMINATION_DECLARATION.'/recheck')
         ->and($sent->getRequest())->not->toBeInstanceOf(Saloon\Contracts\Body\HasBody::class);
+});
+
+test('reviseDeclaration posts the whole revised facts and returns the answer with its facts revision', function () {
+    // gap-assessment-build 26 (PN09): a rescan's fresh facts for a declaration the satellite already added.
+    $connector = determinationConnector([
+        ReviseDeclaration::class => MockResponse::make(['data' => complianceCheck([
+            'changed' => true,
+            'checks' => 4,
+            'factsRevisionId' => '5d2c7a10-1b3e-4f6a-9c8d-7e6f5a4b3c2d',
+            'declarationHash' => str_repeat('e', 64),
+        ])], 200),
+    ]);
+
+    $facts = ['listings' => ['Vitamin C'], 'mccs' => [5122], 'labeling' => 'other', 'acceptsCrypto' => false];
+    $check = $connector->determination()->reviseDeclaration(DETERMINATION_DECLARATION, $facts);
+
+    expect($check['id'])->toBe(DETERMINATION_DECLARATION)
+        ->and($check['changed'])->toBeTrue()
+        ->and($check['factsRevisionId'])->toBe('5d2c7a10-1b3e-4f6a-9c8d-7e6f5a4b3c2d')
+        ->and($check['declarationHash'])->toBe(str_repeat('e', 64));
+
+    $sent = $connector->getMockClient()->getLastPendingRequest();
+    expect($sent->getRequest())->toBeInstanceOf(ReviseDeclaration::class)
+        ->and($sent->getUrl())->toEndWith('/api/v1/declarations/'.DETERMINATION_DECLARATION.'/revise')
+        ->and($sent->body()->all())->toBe(['declaration' => $facts])
+        ->and($sent->headers()->get('Authorization'))->toBe('Bearer satellite-child-token');
 });
 
 test('declarationResult reads the latest answer', function () {
@@ -190,6 +218,7 @@ test('a typed Determination view throws on a refusal', function (string $request
 })->with([
     'check 403' => [CreateCheck::class, fn ($d) => $d->checkDeclaration('Acme', []), ForbiddenException::class],
     'recheck 404' => [RecheckDeclaration::class, fn ($d) => $d->recheckDeclaration('d1'), NotFoundException::class],
+    'revise 403' => [ReviseDeclaration::class, fn ($d) => $d->reviseDeclaration('d1', []), ForbiddenException::class],
     'result 404' => [ResultDeclaration::class, fn ($d) => $d->declarationResult('d1'), NotFoundException::class],
     'show 404' => [GetDeclaration::class, fn ($d) => $d->getDeclaration('d1'), NotFoundException::class],
     'export 404' => [ExportDisclosure::class, fn ($d) => $d->exportDisclosure('x1'), NotFoundException::class],
@@ -202,6 +231,8 @@ test('a typed Determination view refuses an answer missing its identity', functi
 })->with([
     'check without disclosureId' => [CreateCheck::class, ['data' => complianceCheck(['disclosureId' => null])], fn ($d) => $d->checkDeclaration('Acme', [])],
     'recheck without id' => [RecheckDeclaration::class, ['data' => complianceCheck(['id' => ''])], fn ($d) => $d->recheckDeclaration('d1')],
+    'revise without factsRevisionId' => [ReviseDeclaration::class, ['data' => complianceCheck(['declarationHash' => str_repeat('e', 64)])], fn ($d) => $d->reviseDeclaration('d1', [])],
+    'revise without declarationHash' => [ReviseDeclaration::class, ['data' => complianceCheck(['factsRevisionId' => 'r2'])], fn ($d) => $d->reviseDeclaration('d1', [])],
     'result without data' => [ResultDeclaration::class, [], fn ($d) => $d->declarationResult('d1')],
     'show without declarationHash' => [GetDeclaration::class, ['data' => ['id' => 'd1']], fn ($d) => $d->getDeclaration('d1')],
     'export without asOf' => [ExportDisclosure::class, ['verdicts' => []], fn ($d) => $d->exportDisclosure('x1')],

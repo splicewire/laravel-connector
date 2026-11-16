@@ -8,6 +8,7 @@ use Splicewire\Client\Requests\Determination\ExportDisclosure;
 use Splicewire\Client\Requests\Determination\GetDeclaration;
 use Splicewire\Client\Requests\Determination\RecheckDeclaration;
 use Splicewire\Client\Requests\Determination\ResultDeclaration;
+use Splicewire\Client\Requests\Determination\ReviseDeclaration;
 use Splicewire\Client\Resource;
 
 class Determination extends Resource
@@ -99,6 +100,30 @@ class Determination extends Resource
         }
         if (! is_string($data['disclosureId'] ?? null) || $data['disclosureId'] === '') {
             throw new \UnexpectedValueException('The platform did not return the declaration\'s latest answer.');
+        }
+
+        return is_array($data) ? $data : [];
+    }
+
+    public function reviseDeclarationResponse(string $declarationId, array $declaration): Response
+    {
+        return $this->connector->send(new ReviseDeclaration($declarationId, $declaration));
+    }
+
+    public function reviseDeclaration(string $declarationId, array $declaration): array
+    {
+        $data = $this->reviseDeclarationResponse($declarationId, $declaration)->throw()->json('data');
+        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the revised declaration with its facts revision and Disclosure.');
+        }
+        if (! is_string($data['disclosureId'] ?? null) || $data['disclosureId'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the revised declaration with its facts revision and Disclosure.');
+        }
+        if (! is_string($data['factsRevisionId'] ?? null) || $data['factsRevisionId'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the revised declaration with its facts revision and Disclosure.');
+        }
+        if (! is_string($data['declarationHash'] ?? null) || $data['declarationHash'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the revised declaration with its facts revision and Disclosure.');
         }
 
         return is_array($data) ? $data : [];
