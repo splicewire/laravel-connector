@@ -18,6 +18,7 @@ use Splicewire\Client\Resource\Media;
 use Splicewire\Client\Resource\Models;
 use Splicewire\Client\Resource\SatelliteInvocables;
 use Splicewire\Client\Resource\Schemas;
+use Splicewire\Client\Resource\SectionRevisions;
 use Splicewire\Client\Resource\Studio;
 use Splicewire\Client\Resource\Tags;
 use Splicewire\Client\Resource\TenantBroker;
@@ -63,6 +64,11 @@ class GeneratedConnector extends Connector
     public function fragments(): Fragments
     {
         return new Fragments($this);
+    }
+
+    public function sectionRevisions(): SectionRevisions
+    {
+        return new SectionRevisions($this);
     }
 
     public function intake(): Intake
