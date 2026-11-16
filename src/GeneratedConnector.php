@@ -10,6 +10,7 @@ use Splicewire\Client\Resource\Embeddings;
 use Splicewire\Client\Resource\Extensions;
 use Splicewire\Client\Resource\Fragments;
 use Splicewire\Client\Resource\Grounding;
+use Splicewire\Client\Resource\GuestTokens;
 use Splicewire\Client\Resource\Intake;
 use Splicewire\Client\Resource\Media;
 use Splicewire\Client\Resource\Models;
@@ -30,6 +31,11 @@ class GeneratedConnector extends Connector
     public function extensions(): Extensions
     {
         return new Extensions($this);
+    }
+
+    public function guestTokens(): GuestTokens
+    {
+        return new GuestTokens($this);
     }
 
     public function compositions(): Compositions

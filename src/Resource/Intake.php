@@ -7,6 +7,7 @@ use Splicewire\Client\Data\IntakeEntity;
 use Splicewire\Client\Requests\Intake\CompletenessEntity;
 use Splicewire\Client\Requests\Intake\CreateEntity;
 use Splicewire\Client\Requests\Intake\CreateGuestToken;
+use Splicewire\Client\Requests\Intake\FormSection;
 use Splicewire\Client\Requests\Intake\ListRun;
 use Splicewire\Client\Requests\Intake\ReassessEntity;
 use Splicewire\Client\Requests\Intake\UpdateSection;
@@ -88,8 +89,44 @@ class Intake extends Resource
         return is_array($data) ? $data : [];
     }
 
+    public function sectionFormResponse(string $entityId, string $section): Response
+    {
+        return $this->connector->send(new FormSection($entityId, $section));
+    }
+
+    public function sectionForm(string $entityId, string $section): array
+    {
+        $data = $this->sectionFormResponse($entityId, $section)->throw()->json();
+
+        return is_array($data) ? $data : [];
+    }
+
+    public function guestSectionFormResponse(string $entityId, string $section): Response
+    {
+        return $this->connector->send(new FormSection($entityId, $section));
+    }
+
+    public function guestSectionForm(string $entityId, string $section): array
+    {
+        $data = $this->guestSectionFormResponse($entityId, $section)->throw()->json();
+
+        return is_array($data) ? $data : [];
+    }
+
     public function submitSection(string $entityId, string $section, ?array $fields = null): Response
     {
         return $this->connector->send(new UpdateSection($entityId, $section, $fields));
+    }
+
+    public function guestSubmitSectionResponse(string $entityId, string $section, ?array $fields = null): Response
+    {
+        return $this->connector->send(new UpdateSection($entityId, $section, $fields));
+    }
+
+    public function guestSubmitSection(string $entityId, string $section, ?array $fields = null): array
+    {
+        $data = $this->guestSubmitSectionResponse($entityId, $section, $fields)->throw()->json();
+
+        return is_array($data) ? $data : [];
     }
 }

@@ -4,6 +4,9 @@ namespace Splicewire\Client;
 
 use Illuminate\Container\Container;
 use Illuminate\Contracts\Cache\Repository;
+use InvalidArgumentException;
+use LogicException;
+use Saloon\Contracts\Authenticator;
 use Saloon\RateLimitPlugin\Contracts\RateLimitStore;
 use Saloon\RateLimitPlugin\Limit;
 use Saloon\RateLimitPlugin\Stores\LaravelCacheStore;
@@ -13,6 +16,12 @@ use Saloon\RateLimitPlugin\Traits\HasRateLimits;
 class SplicewireConnector extends GeneratedConnector
 {
     use HasRateLimits;
+
+    /** The header a guest-only request carries its platform guest token in. */
+    public const GUEST_TOKEN_HEADER = 'X-Guest-Token';
+
+    /** Set only by {@see guest()}: this instance speaks as a guest link and can never carry a bearer. */
+    protected bool $guestOnly = false;
 
     /**
      * Token-only connector.
@@ -28,6 +37,45 @@ class SplicewireConnector extends GeneratedConnector
         if ($token) {
             $this->withTokenAuth($token);
         }
+    }
+
+    /**
+     * Guest-only connector: a second instance that speaks as a platform guest link (ADR-0031), never as the satellite.
+     *
+     * It is built with a null token, so no `Authorization` bearer is installed, and every call carries the link in
+     * `X-Guest-Token` and nothing else. Keep it separate from the service connector: with a bearer present the platform
+     * unions the service principal's authority with the link, so an expired or revoked link stops refusing and the
+     * write is attributed to the service principal instead of the guest. For the same reason the guest header is never
+     * added to a service connector, and this instance refuses any authenticator.
+     *
+     * `$tenantBaseUrl` is the tenant's own host (`https://{tenant}.app.splicewire.test`): with no bearer the platform
+     * resolves the tenant from the subdomain, so a central base URL cannot reach the guest leg.
+     */
+    public static function guest(string $tenantBaseUrl, string $guestToken, Repository $cache): static
+    {
+        if (trim($guestToken) === '') {
+            throw new InvalidArgumentException('A guest-only connector needs a guest token.');
+        }
+
+        $connector = new static($tenantBaseUrl, null, $cache);
+        $connector->guestOnly = true;
+        $connector->headers()->add(self::GUEST_TOKEN_HEADER, $guestToken);
+
+        return $connector;
+    }
+
+    public function isGuestOnly(): bool
+    {
+        return $this->guestOnly;
+    }
+
+    public function authenticate(Authenticator $authenticator): static
+    {
+        if ($this->guestOnly) {
+            throw new LogicException('A guest-only connector never carries a bearer: the platform would union it with the guest link.');
+        }
+
+        return parent::authenticate($authenticator);
     }
 
     public function resolveBaseUrl(): string
