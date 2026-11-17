@@ -1,0 +1,84 @@
+<?php
+
+namespace Splicewire\Client\Resource;
+
+use Saloon\Http\Response;
+use Splicewire\Client\Requests\Obligations\GetEntityObligation;
+use Splicewire\Client\Requests\Obligations\ListEntityObligation;
+use Splicewire\Client\Requests\Obligations\RecordReceipt;
+use Splicewire\Client\Resource;
+
+class Obligations extends Resource
+{
+    public function listResponse(
+        ?string $sort = null,
+        ?int $page = null,
+        ?int $perPage = null,
+        ?string $filterVariant = null,
+        ?string $cursor = null,
+        array $filter = [],
+    ): Response {
+        return $this->connector->send(new ListEntityObligation($sort, $page, $perPage, $filterVariant, $cursor, $filter));
+    }
+
+    public function list(
+        ?string $sort = null,
+        ?int $page = null,
+        ?int $perPage = null,
+        ?string $filterVariant = null,
+        ?string $cursor = null,
+        array $filter = [],
+    ): array {
+        $data = $this->listResponse($sort, $page, $perPage, $filterVariant, $cursor, $filter)->throw()->json('data');
+
+        return is_array($data) ? $data : [];
+    }
+
+    public function showResponse(string $obligationId): Response
+    {
+        return $this->connector->send(new GetEntityObligation($obligationId));
+    }
+
+    public function show(string $obligationId): array
+    {
+        $data = $this->showResponse($obligationId)->throw()->json('data');
+        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the obligation.');
+        }
+        if (! is_string($data['status'] ?? null) || $data['status'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the obligation.');
+        }
+
+        return is_array($data) ? $data : [];
+    }
+
+    public function recordReceiptResponse(
+        string $obligationId,
+        string $receiptRef,
+        string $filedOn,
+        string $filedBy,
+        ?string $note = null,
+        ?string $mediaId = null,
+    ): Response {
+        return $this->connector->send(new RecordReceipt($obligationId, $receiptRef, $filedOn, $filedBy, $note, $mediaId));
+    }
+
+    public function recordReceipt(
+        string $obligationId,
+        string $receiptRef,
+        string $filedOn,
+        string $filedBy,
+        ?string $note = null,
+        ?string $mediaId = null,
+    ): array {
+        $data = $this->recordReceiptResponse($obligationId, $receiptRef, $filedOn, $filedBy, $note, $mediaId)->throw()->json('data');
+        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the filing receipt.');
+        }
+        if (! is_string($data['category'] ?? null) || $data['category'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the filing receipt.');
+        }
+
+        return is_array($data) ? $data : [];
+    }
+}
