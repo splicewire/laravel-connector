@@ -11,12 +11,14 @@ use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\Obligations\ExportEntityObligation;
 use Splicewire\Client\Requests\Obligations\GetEntityObligation;
 use Splicewire\Client\Requests\Obligations\ListEntityObligation;
+use Splicewire\Client\Requests\Obligations\ListPreview;
 use Splicewire\Client\Requests\Obligations\RecordReceipt;
 
 /*
- * entity-management-build 15 (PL-02, PL-05) and 21 (PL-04): the Obligations domain. An entity's obligations,
+ * entity-management-build 15 (PL-02, PL-05), 21 (PL-04) and 25 (PL-03): the Obligations domain. An entity's obligations,
  * registration × rule × period, with their read-time status, recording that one was filed elsewhere (a filing receipt,
- * returned as the entity-evidence row it wrote), and exporting one obligation's determination (json|pdf). The platform files and pays nothing. The typed views are checked JSON projections of
+ * returned as the entity-evidence row it wrote), exporting one obligation's determination (json|pdf), and previewing what
+ * one section edit would do to them (written nowhere). The platform files and pays nothing. The typed views are checked JSON projections of
  * tower's EntityObligationData and EntityEvidenceData; no package the connector depends on declares those classes.
  */
 
@@ -101,6 +103,7 @@ dataset('obligations requests', [
     'entity-obligations.index' => [fn (): Request => new ListEntityObligation, 'GET', '/api/v1/entity-obligations'],
     'entity-obligations.show' => [fn (): Request => new GetEntityObligation(OBLIGATION_ID), 'GET', '/api/v1/entity-obligations/'.OBLIGATION_ID],
     'entity-obligations.record-receipt' => [fn (): Request => new RecordReceipt(OBLIGATION_ID, 'TN-AR-0042', '2026-11-10', 'provider'), 'POST', '/api/v1/entity-obligations/'.OBLIGATION_ID.'/record-receipt'],
+    'entity-obligations.preview' => [fn (): Request => new ListPreview(OBLIGATION_ENTITY, 'tn_annual_report', ['member_count' => 12]), 'GET', '/api/v1/entity-obligations/preview'],
 ]);
 
 test('each Obligations request sends the method and path of its flagship route', function (Closure $make, string $method, string $endpoint) {
@@ -178,6 +181,9 @@ test('a typed Obligations view throws on a non-2xx answer', function (string $re
     'record-receipt 403' => [RecordReceipt::class, 403, fn ($r) => $r->recordReceipt(OBLIGATION_ID, 'R-1', '2026-11-10', 'provider'), ForbiddenException::class],
     'export 404' => [ExportEntityObligation::class, 404, fn ($r) => $r->export(OBLIGATION_ID), NotFoundException::class],
     'export 403' => [ExportEntityObligation::class, 403, fn ($r) => $r->export(OBLIGATION_ID), ForbiddenException::class],
+    'preview 403' => [ListPreview::class, 403, fn ($r) => $r->preview(OBLIGATION_ENTITY, 'tn_annual_report', ['member_count' => 12]), ForbiddenException::class],
+    'preview 404' => [ListPreview::class, 404, fn ($r) => $r->preview(OBLIGATION_ENTITY, 'tn_annual_report', ['member_count' => 12]), NotFoundException::class],
+    'preview 422' => [ListPreview::class, 422, fn ($r) => $r->preview(OBLIGATION_ENTITY, 'no_such_section', []), UnprocessableEntityException::class],
 ]);
 
 test('the typed views refuse an answer missing its identity', function (string $request, array $body, Closure $call) {
@@ -191,7 +197,38 @@ test('the typed views refuse an answer missing its identity', function (string $
     'receipt, no category' => [RecordReceipt::class, ['data' => ['id' => 'ent-1']], fn ($r) => $r->recordReceipt(OBLIGATION_ID, 'R-1', '2026-11-10', 'provider')],
     'export, no data' => [ExportEntityObligation::class, [], fn ($r) => $r->export(OBLIGATION_ID)],
     'export, no run' => [ExportEntityObligation::class, ['data' => obligationExport(['runId' => ''])], fn ($r) => $r->export(OBLIGATION_ID)],
+    'preview, no data' => [ListPreview::class, [], fn ($r) => $r->preview(OBLIGATION_ENTITY, 'tn_annual_report', ['member_count' => 12])],
+    'preview, no outcome' => [ListPreview::class, ['data' => ['after' => []]], fn ($r) => $r->preview(OBLIGATION_ENTITY, 'tn_annual_report', ['member_count' => 12])],
 ]);
+
+test('preview sends the section edit as query input and returns the before/after band', function () {
+    $connector = obligationsConnector([ListPreview::class => MockResponse::make(['data' => [
+        'entityId' => OBLIGATION_ENTITY,
+        'sectionKey' => 'tn_annual_report',
+        'asOf' => '2027-01-01',
+        'outcome' => 'undetermined',
+        'pausedBy' => [],
+        'before' => [['obligationKey' => OBLIGATION_ENTITY.':TN:domestic:TN-ANN-0001', 'amount' => ['kind' => 'fee_by_rule', 'cents' => 40_000, 'display' => '$400.00']]],
+        'after' => [['obligationKey' => OBLIGATION_ENTITY.':TN:domestic:TN-ANN-0001', 'amount' => ['kind' => 'fee_by_rule', 'cents' => 60_000, 'display' => '$600.00'], 'deltaKind' => 'fee_increase']],
+        'annualCostBefore' => ['kind' => 'tax_withheld', 'cents' => null, 'display' => 'CPA determines'],
+        'annualCostAfter' => ['kind' => 'tax_withheld', 'cents' => null, 'display' => 'CPA determines'],
+        'netDelta' => ['kind' => 'tax_withheld', 'cents' => null, 'display' => 'CPA determines'],
+    ]], 200)]);
+
+    $preview = $connector->obligations()->preview(OBLIGATION_ENTITY, 'tn_annual_report', ['member_count' => 12], '2027-01-01');
+
+    expect($preview['outcome'])->toBe('undetermined')
+        ->and($preview['after'][0]['deltaKind'])->toBe('fee_increase')
+        ->and($preview['netDelta']['display'])->toBe('CPA determines');
+
+    $sent = $connector->getMockClient()->getLastPendingRequest();
+    expect($sent->getRequest())->toBeInstanceOf(ListPreview::class)
+        ->and($sent->getRequest()->getMethod()->value)->toBe('GET')
+        ->and($sent->query()->all())->toBe(['entityId' => OBLIGATION_ENTITY, 'sectionKey' => 'tn_annual_report', 'fields' => ['member_count' => 12], 'effectiveDate' => '2027-01-01'])
+        ->and($sent->body()?->all() ?? [])->toBe([])
+        ->and($sent->headers()->get('Authorization'))->toBe('Bearer tenant-token')
+        ->and($sent->getUri()->getQuery())->toBe(http_build_query(['entityId' => OBLIGATION_ENTITY, 'sectionKey' => 'tn_annual_report', 'fields' => ['member_count' => 12], 'effectiveDate' => '2027-01-01'], '', '&', PHP_QUERY_RFC3986));
+});
 
 function obligationExport(array $overrides = []): array
 {

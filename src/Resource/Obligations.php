@@ -6,11 +6,35 @@ use Saloon\Http\Response;
 use Splicewire\Client\Requests\Obligations\ExportEntityObligation;
 use Splicewire\Client\Requests\Obligations\GetEntityObligation;
 use Splicewire\Client\Requests\Obligations\ListEntityObligation;
+use Splicewire\Client\Requests\Obligations\ListPreview;
 use Splicewire\Client\Requests\Obligations\RecordReceipt;
 use Splicewire\Client\Resource;
 
 class Obligations extends Resource
 {
+    public function previewResponse(
+        ?string $entityId = null,
+        ?string $sectionKey = null,
+        array $fields = [],
+        ?string $effectiveDate = null,
+    ): Response {
+        return $this->connector->send(new ListPreview($entityId, $sectionKey, $fields, $effectiveDate));
+    }
+
+    public function preview(
+        ?string $entityId = null,
+        ?string $sectionKey = null,
+        array $fields = [],
+        ?string $effectiveDate = null,
+    ): array {
+        $data = $this->previewResponse($entityId, $sectionKey, $fields, $effectiveDate)->throw()->json('data');
+        if (! is_string($data['outcome'] ?? null) || $data['outcome'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the change preview.');
+        }
+
+        return is_array($data) ? $data : [];
+    }
+
     public function listResponse(
         ?string $sort = null,
         ?int $page = null,
