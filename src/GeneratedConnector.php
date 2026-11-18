@@ -3,6 +3,7 @@
 namespace Splicewire\Client;
 
 use Saloon\Http\Connector;
+use Splicewire\Client\Resource\Assessments;
 use Splicewire\Client\Resource\Auth;
 use Splicewire\Client\Resource\Compositions;
 use Splicewire\Client\Resource\ContextScopes;
@@ -67,6 +68,11 @@ class GeneratedConnector extends Connector
     public function registrations(): Registrations
     {
         return new Registrations($this);
+    }
+
+    public function assessments(): Assessments
+    {
+        return new Assessments($this);
     }
 
     public function determination(): Determination
