@@ -7,6 +7,7 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\Request;
 use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\Determination\CreateCheck;
+use Splicewire\Client\Requests\Determination\CreateRecordDiligence;
 use Splicewire\Client\Requests\Determination\ExportDisclosure;
 use Splicewire\Client\Requests\Determination\GetDeclaration;
 use Splicewire\Client\Requests\Determination\RecheckDeclaration;
@@ -64,6 +65,7 @@ dataset('determination requests', [
     'declarations.show' => [fn (): Request => new GetDeclaration('d1'), 'GET', '/api/v1/declarations/d1'],
     'disclosures.export' => [fn (): Request => new ExportDisclosure('x1'), 'GET', '/api/v1/disclosures/x1/export'],
     'declarations.revise' => [fn (): Request => new ReviseDeclaration('d1', []), 'POST', '/api/v1/declarations/d1/revise'],
+    'disclosures.record-diligence' => [fn (): Request => new CreateRecordDiligence('e1', ['TX']), 'POST', '/api/v1/disclosures/record-diligence'],
 ]);
 
 test('each Determination request sends the method and path of its flagship route', function (Closure $make, string $method, string $endpoint) {
@@ -198,6 +200,30 @@ test('exportDisclosure binds format=json and returns the unenveloped Disclosure'
         ->and($sent->getUrl())->toEndWith('/api/v1/disclosures/'.DETERMINATION_DISCLOSURE.'/export');
 });
 
+/*
+ * entreport entity-management-build 27 (PL-09): record an entity's diligence dossier as an immutable Disclosure, then
+ * export it with exportDisclosure* (PL-22). A record, never a filing.
+ */
+test('recordDiligenceDisclosure posts the entity and states and returns the recorded Disclosure', function () {
+    $recorded = [
+        'id' => DETERMINATION_DISCLOSURE,
+        'entityId' => 'e1',
+        'recordedAt' => '2026-11-16T12:00:00+00:00',
+        'contentHash' => 'sha256:'.str_repeat('f', 64),
+        'sections' => ['charter', 'tax_and_standing', 'equity'],
+    ];
+    $connector = determinationConnector([
+        CreateRecordDiligence::class => MockResponse::make(['data' => $recorded], 201),
+    ]);
+
+    expect($connector->determination()->recordDiligenceDisclosure('e1', ['TX', 'TN']))->toBe($recorded);
+
+    $sent = $connector->getMockClient()->getLastPendingRequest();
+    expect($sent->getUrl())->toEndWith('/api/v1/disclosures/record-diligence')
+        ->and($sent->body()->all())->toBe(['entityId' => 'e1', 'jurisdictions' => ['TX', 'TN'], 'asOf' => null])
+        ->and($sent->headers()->get('Authorization'))->toBe('Bearer satellite-child-token');
+});
+
 test('the raw export keeps the html default and every status', function () {
     $connector = determinationConnector([
         ExportDisclosure::class => MockResponse::make('<html>disclosure</html>', 200, ['Content-Type' => 'text/html']),
@@ -222,6 +248,7 @@ test('a typed Determination view throws on a refusal', function (string $request
     'result 404' => [ResultDeclaration::class, fn ($d) => $d->declarationResult('d1'), NotFoundException::class],
     'show 404' => [GetDeclaration::class, fn ($d) => $d->getDeclaration('d1'), NotFoundException::class],
     'export 404' => [ExportDisclosure::class, fn ($d) => $d->exportDisclosure('x1'), NotFoundException::class],
+    'record-diligence 403' => [CreateRecordDiligence::class, fn ($d) => $d->recordDiligenceDisclosure('e1', ['TX']), ForbiddenException::class],
 ]);
 
 test('a typed Determination view refuses an answer missing its identity', function (string $request, array $body, Closure $call) {
@@ -236,4 +263,5 @@ test('a typed Determination view refuses an answer missing its identity', functi
     'result without data' => [ResultDeclaration::class, [], fn ($d) => $d->declarationResult('d1')],
     'show without declarationHash' => [GetDeclaration::class, ['data' => ['id' => 'd1']], fn ($d) => $d->getDeclaration('d1')],
     'export without asOf' => [ExportDisclosure::class, ['verdicts' => []], fn ($d) => $d->exportDisclosure('x1')],
+    'record-diligence without contentHash' => [CreateRecordDiligence::class, ['data' => ['id' => 'x1', 'recordedAt' => '2026-11-16T12:00:00+00:00']], fn ($d) => $d->recordDiligenceDisclosure('e1', ['TX'])],
 ]);

@@ -4,6 +4,7 @@ namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
 use Splicewire\Client\Requests\Determination\CreateCheck;
+use Splicewire\Client\Requests\Determination\CreateRecordDiligence;
 use Splicewire\Client\Requests\Determination\ExportDisclosure;
 use Splicewire\Client\Requests\Determination\GetDeclaration;
 use Splicewire\Client\Requests\Determination\RecheckDeclaration;
@@ -13,6 +14,30 @@ use Splicewire\Client\Resource;
 
 class Determination extends Resource
 {
+    public function recordDiligenceDisclosureResponse(
+        string $entityId,
+        array $jurisdictions,
+        ?string $asOf = null,
+    ): Response {
+        return $this->connector->send(new CreateRecordDiligence($entityId, $jurisdictions, $asOf));
+    }
+
+    public function recordDiligenceDisclosure(string $entityId, array $jurisdictions, ?string $asOf = null): array
+    {
+        $data = $this->recordDiligenceDisclosureResponse($entityId, $jurisdictions, $asOf)->throw()->json('data');
+        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the recorded diligence Disclosure.');
+        }
+        if (! is_string($data['recordedAt'] ?? null) || $data['recordedAt'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the recorded diligence Disclosure.');
+        }
+        if (! is_string($data['contentHash'] ?? null) || $data['contentHash'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the recorded diligence Disclosure.');
+        }
+
+        return is_array($data) ? $data : [];
+    }
+
     public function exportDisclosureResponse(string $disclosureId, ?string $format = 'html'): Response
     {
         return $this->connector->send(new ExportDisclosure($disclosureId, $format));
