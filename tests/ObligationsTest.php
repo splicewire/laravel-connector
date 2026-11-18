@@ -8,14 +8,15 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\Request;
 use Splicewire\Client\GeneratedConnector;
+use Splicewire\Client\Requests\Obligations\ExportEntityObligation;
 use Splicewire\Client\Requests\Obligations\GetEntityObligation;
 use Splicewire\Client\Requests\Obligations\ListEntityObligation;
 use Splicewire\Client\Requests\Obligations\RecordReceipt;
 
 /*
- * entity-management-build 15 (PL-02, PL-05): the Obligations domain. An entity's obligations, registration × rule ×
- * period, with their read-time status, and recording that one was filed elsewhere (a filing receipt, returned as the
- * entity-evidence row it wrote). The platform files and pays nothing. The typed views are checked JSON projections of
+ * entity-management-build 15 (PL-02, PL-05) and 21 (PL-04): the Obligations domain. An entity's obligations,
+ * registration × rule × period, with their read-time status, recording that one was filed elsewhere (a filing receipt,
+ * returned as the entity-evidence row it wrote), and exporting one obligation's determination (json|pdf). The platform files and pays nothing. The typed views are checked JSON projections of
  * tower's EntityObligationData and EntityEvidenceData; no package the connector depends on declares those classes.
  */
 
@@ -175,6 +176,8 @@ test('a typed Obligations view throws on a non-2xx answer', function (string $re
     'show 404' => [GetEntityObligation::class, 404, fn ($r) => $r->show(OBLIGATION_ID), NotFoundException::class],
     'record-receipt not_determined 422' => [RecordReceipt::class, 422, fn ($r) => $r->recordReceipt(OBLIGATION_ID, 'R-1', '2026-11-10', 'provider'), UnprocessableEntityException::class],
     'record-receipt 403' => [RecordReceipt::class, 403, fn ($r) => $r->recordReceipt(OBLIGATION_ID, 'R-1', '2026-11-10', 'provider'), ForbiddenException::class],
+    'export 404' => [ExportEntityObligation::class, 404, fn ($r) => $r->export(OBLIGATION_ID), NotFoundException::class],
+    'export 403' => [ExportEntityObligation::class, 403, fn ($r) => $r->export(OBLIGATION_ID), ForbiddenException::class],
 ]);
 
 test('the typed views refuse an answer missing its identity', function (string $request, array $body, Closure $call) {
@@ -186,4 +189,49 @@ test('the typed views refuse an answer missing its identity', function (string $
     'show, no status' => [GetEntityObligation::class, ['data' => obligationRecord(['status' => null])], fn ($r) => $r->show(OBLIGATION_ID)],
     'receipt, no id' => [RecordReceipt::class, ['data' => ['id' => '', 'category' => 'filing_receipt']], fn ($r) => $r->recordReceipt(OBLIGATION_ID, 'R-1', '2026-11-10', 'provider')],
     'receipt, no category' => [RecordReceipt::class, ['data' => ['id' => 'ent-1']], fn ($r) => $r->recordReceipt(OBLIGATION_ID, 'R-1', '2026-11-10', 'provider')],
+    'export, no data' => [ExportEntityObligation::class, [], fn ($r) => $r->export(OBLIGATION_ID)],
+    'export, no run' => [ExportEntityObligation::class, ['data' => obligationExport(['runId' => ''])], fn ($r) => $r->export(OBLIGATION_ID)],
 ]);
+
+function obligationExport(array $overrides = []): array
+{
+    return array_merge([
+        'obligation' => obligationRecord(),
+        'entity' => ['id' => OBLIGATION_ENTITY, 'legalName' => 'Volunteer Holdings LLC'],
+        'facts' => [['sectionKey' => 'tn-annual-report', 'fieldKey' => 'member_count', 'label' => 'Member count', 'value' => 8]],
+        'determinedAt' => '2026-11-16T12:00:00+00:00',
+        'runId' => '9f1c2d3e-4b5a-6c7d-8e9f-0a1b2c3d4e5f',
+        'disclosureId' => null,
+        'notice' => 'Decision support only. Your provider owns drafting, filing and billing.',
+        'coverage' => ['TX', 'TN'],
+    ], $overrides);
+}
+
+test('export reads one obligation\'s determination as json, the format bound, with the bearer', function () {
+    $connector = obligationsConnector([ExportEntityObligation::class => MockResponse::make(['data' => obligationExport()], 200)]);
+
+    $export = $connector->obligations()->export(OBLIGATION_ID);
+
+    expect($export['runId'])->toBe('9f1c2d3e-4b5a-6c7d-8e9f-0a1b2c3d4e5f')
+        ->and($export['obligation']['id'])->toBe(OBLIGATION_ID)
+        ->and($export['facts'][0]['value'])->toBe(8)
+        ->and($export['notice'])->toBe('Decision support only. Your provider owns drafting, filing and billing.');
+
+    $sent = $connector->getMockClient()->getLastPendingRequest();
+    expect($sent->getRequest())->toBeInstanceOf(ExportEntityObligation::class)
+        ->and($sent->getUrl())->toEndWith('/api/v1/entity-obligations/'.OBLIGATION_ID.'/export')
+        ->and($sent->query()->all())->toBe(['format' => 'json'])
+        ->and($sent->headers()->get('Authorization'))->toBe('Bearer tenant-token');
+});
+
+test('the raw export keeps the pdf format and every status', function () {
+    $connector = obligationsConnector([ExportEntityObligation::class => MockResponse::make('%PDF-1.4', 200, ['Content-Type' => 'application/pdf'])]);
+
+    $response = $connector->obligations()->exportResponse(OBLIGATION_ID, 'pdf');
+    expect($response->status())->toBe(200)
+        ->and($response->body())->toBe('%PDF-1.4')
+        ->and($connector->getMockClient()->getLastPendingRequest()->query()->all())->toBe(['format' => 'pdf']);
+
+    $refused = obligationsConnector([ExportEntityObligation::class => MockResponse::make(['message' => 'format'], 422)]);
+    expect($refused->obligations()->exportResponse(OBLIGATION_ID, 'xml')->status())->toBe(422);
+});
