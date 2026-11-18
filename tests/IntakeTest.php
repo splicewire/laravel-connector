@@ -7,6 +7,7 @@ use Splicewire\Client\GeneratedConnector;
 use Splicewire\Client\Requests\Intake\CompletenessEntity;
 use Splicewire\Client\Requests\Intake\CreateEntity;
 use Splicewire\Client\Requests\Intake\CreateGuestToken;
+use Splicewire\Client\Requests\Intake\DefinitionEntity;
 use Splicewire\Client\Requests\Intake\ListRun;
 use Splicewire\Client\Requests\Intake\ReassessEntity;
 use Splicewire\Client\Requests\Intake\UpdateSection;
@@ -184,3 +185,47 @@ test('intake()->issueSectionLink throws on a 201 that carries no token', functio
     expect(fn () => $connector->intake()->issueSectionLink('ent_1', 'tax-posture'))
         ->toThrow(RuntimeException::class, 'did not return an issued guest link');
 });
+
+/*
+ * entity-management-build 11 (PL-10): re-point an entity's composed definition. The flagship pins the route to the
+ * string in the Intake domain (splicewire/splicewire-app tests/Boot/SdkIntakeRedefineRouteContractTest.php).
+ */
+test('intake()->redefine posts the new definition ref and returns the re-pointed record', function () {
+    $record = [
+        'id' => 'ent_1',
+        'name' => 'Acme LLC',
+        'definitionRef' => 'https://acme.app.splicewire.com/schemas/entity-management/llc-tn-foreign-tx',
+        'siloId' => 'silo_1',
+    ];
+    $connector = intakeConnector([
+        DefinitionEntity::class => MockResponse::make(['data' => $record], 200),
+    ]);
+
+    $entity = $connector->intake()->redefine('ent_1', $record['definitionRef']);
+
+    // The typed view is the provision adapter; its field mapping is the composition spine's.
+    expect($entity)->toBeInstanceOf(IntakeEntity::class)
+        ->and($entity->id)->toBe('ent_1')
+        ->and($entity->name)->toBe('Acme LLC')
+        ->and($connector->intake()->redefineResponse('ent_1', $record['definitionRef'])->json('data'))->toBe($record);
+
+    $connector->getMockClient()->assertSent(function ($request) use ($record): bool {
+        return $request instanceof DefinitionEntity
+            && $request->getMethod()->value === 'POST'
+            && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/definition'
+            && $request->body()->all() === ['definitionRef' => $record['definitionRef']];
+    });
+});
+
+test('intake()->redefine throws on a refused re-point instead of returning an empty record', function (int $status, string $exception) {
+    $connector = intakeConnector([
+        DefinitionEntity::class => MockResponse::make(['message' => 'refused'], $status),
+    ]);
+
+    expect(fn () => $connector->intake()->redefine('ent_1', 'https://acme.app.splicewire.com/schemas/entity-management/unknown'))
+        ->toThrow($exception);
+})->with([
+    'unknown definition' => [422, Saloon\Exceptions\Request\Statuses\UnprocessableEntityException::class],
+    'no update on the entity' => [403, Saloon\Exceptions\Request\Statuses\ForbiddenException::class],
+    'no session' => [401, Saloon\Exceptions\Request\Statuses\UnauthorizedException::class],
+]);
