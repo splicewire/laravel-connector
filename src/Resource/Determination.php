@@ -7,6 +7,7 @@ use Splicewire\Client\Requests\Determination\CreateCheck;
 use Splicewire\Client\Requests\Determination\CreateRecordDiligence;
 use Splicewire\Client\Requests\Determination\ExportDisclosure;
 use Splicewire\Client\Requests\Determination\GetDeclaration;
+use Splicewire\Client\Requests\Determination\GetResource;
 use Splicewire\Client\Requests\Determination\RecheckDeclaration;
 use Splicewire\Client\Requests\Determination\ResultDeclaration;
 use Splicewire\Client\Requests\Determination\ReviseDeclaration;
@@ -150,6 +151,26 @@ class Determination extends Resource
         if (! is_string($data['declarationHash'] ?? null) || $data['declarationHash'] === '') {
             throw new \UnexpectedValueException('The platform did not return the revised declaration with its facts revision and Disclosure.');
         }
+
+        return is_array($data) ? $data : [];
+    }
+
+    public function listRulesResponse(
+        ?string $filterVariant = null,
+        ?int $page = null,
+        ?int $perPage = null,
+        ?string $cursor = null,
+    ): Response {
+        return $this->connector->send(new GetResource('rules', $filterVariant, $page, $perPage, $cursor));
+    }
+
+    public function listRules(
+        ?string $filterVariant = null,
+        ?int $page = null,
+        ?int $perPage = null,
+        ?string $cursor = null,
+    ): array {
+        $data = $this->listRulesResponse($filterVariant, $page, $perPage, $cursor)->throw()->json('data');
 
         return is_array($data) ? $data : [];
     }

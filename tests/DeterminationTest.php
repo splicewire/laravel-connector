@@ -10,6 +10,7 @@ use Splicewire\Client\Requests\Determination\CreateCheck;
 use Splicewire\Client\Requests\Determination\CreateRecordDiligence;
 use Splicewire\Client\Requests\Determination\ExportDisclosure;
 use Splicewire\Client\Requests\Determination\GetDeclaration;
+use Splicewire\Client\Requests\Determination\GetResource;
 use Splicewire\Client\Requests\Determination\RecheckDeclaration;
 use Splicewire\Client\Requests\Determination\ResultDeclaration;
 use Splicewire\Client\Requests\Determination\ReviseDeclaration;
@@ -66,6 +67,7 @@ dataset('determination requests', [
     'disclosures.export' => [fn (): Request => new ExportDisclosure('x1'), 'GET', '/api/v1/disclosures/x1/export'],
     'declarations.revise' => [fn (): Request => new ReviseDeclaration('d1', []), 'POST', '/api/v1/declarations/d1/revise'],
     'disclosures.record-diligence' => [fn (): Request => new CreateRecordDiligence('e1', ['TX']), 'POST', '/api/v1/disclosures/record-diligence'],
+    'stud.frame.resources.index' => [fn (): Request => new GetResource('rules'), 'GET', '/api/v1/stud/frame/resources/rules'],
 ]);
 
 test('each Determination request sends the method and path of its flagship route', function (Closure $make, string $method, string $endpoint) {
@@ -235,6 +237,29 @@ test('the raw export keeps the html default and every status', function () {
         ->and($connector->getMockClient()->getLastPendingRequest()->query()->all())->toBe(['format' => 'html']);
 });
 
+test('listRules reads one page of the rules index, the key bound once and the paging sent as query', function () {
+    $rule = ['id' => 'r1', 'requirementKey' => 'fda.labeling', 'ruleKey' => 'FDA-0001', 'versionId' => 'v1', 'sourceAuthority' => 'fda'];
+    $connector = determinationConnector([
+        GetResource::class => MockResponse::make(['data' => [$rule], 'page' => 2, 'perPage' => 100, 'total' => 101], 200),
+    ]);
+
+    expect($connector->determination()->listRules(page: 2, perPage: 100))->toBe([$rule]);
+
+    $connector->getMockClient()->assertSent(function (Request $request): bool {
+        return $request instanceof GetResource
+            && $request->resolveEndpoint() === '/api/v1/stud/frame/resources/rules'
+            && $request->query()->all() === ['page' => 2, 'per_page' => 100];
+    });
+});
+
+test('the raw listRules keeps the frame list\'s page, perPage and total', function () {
+    // The flagship's frame list answers `{data, page, perPage, total}` (measured, gap-assessment-build 35).
+    $connector = determinationConnector([GetResource::class => MockResponse::make(['data' => [], 'page' => 1, 'perPage' => 25, 'total' => 17], 200)]);
+
+    $response = $connector->determination()->listRulesResponse(page: 1);
+    expect($response->json('total'))->toBe(17)->and($response->json('perPage'))->toBe(25);
+});
+
 test('a typed Determination view throws on a refusal', function (string $request, Closure $call, string $exception) {
     $connector = determinationConnector([
         $request => MockResponse::make(['message' => 'refused'], $exception === ForbiddenException::class ? 403 : 404),
@@ -249,6 +274,7 @@ test('a typed Determination view throws on a refusal', function (string $request
     'show 404' => [GetDeclaration::class, fn ($d) => $d->getDeclaration('d1'), NotFoundException::class],
     'export 404' => [ExportDisclosure::class, fn ($d) => $d->exportDisclosure('x1'), NotFoundException::class],
     'record-diligence 403' => [CreateRecordDiligence::class, fn ($d) => $d->recordDiligenceDisclosure('e1', ['TX']), ForbiddenException::class],
+    'rules 403' => [GetResource::class, fn ($d) => $d->listRules(), ForbiddenException::class],
 ]);
 
 test('a typed Determination view refuses an answer missing its identity', function (string $request, array $body, Closure $call) {
