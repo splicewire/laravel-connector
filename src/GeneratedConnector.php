@@ -37,19 +37,9 @@ class GeneratedConnector extends Connector
         return new Auth($this);
     }
 
-    public function embeddings(): Embeddings
-    {
-        return new Embeddings($this);
-    }
-
     public function fragments(): Fragments
     {
         return new Fragments($this);
-    }
-
-    public function grounding(): Grounding
-    {
-        return new Grounding($this);
     }
 
     public function intake(): Intake
@@ -60,6 +50,11 @@ class GeneratedConnector extends Connector
     public function satelliteInvocables(): SatelliteInvocables
     {
         return new SatelliteInvocables($this);
+    }
+
+    public function grounding(): Grounding
+    {
+        return new Grounding($this);
     }
 
     public function extensions(): Extensions
@@ -80,6 +75,11 @@ class GeneratedConnector extends Connector
     public function schemas(): Schemas
     {
         return new Schemas($this);
+    }
+
+    public function embeddings(): Embeddings
+    {
+        return new Embeddings($this);
     }
 
     public function studio(): Studio

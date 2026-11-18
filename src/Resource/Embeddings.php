@@ -10,11 +10,6 @@ use Splicewire\Client\Resource;
 
 class Embeddings extends Resource
 {
-    public function listSimilar(): Response
-    {
-        return $this->connector->send(new ListSimilar);
-    }
-
     public function createEmbedding(?string $input = null, ?string $model = null): Response
     {
         return $this->connector->send(new CreateEmbedding($input, $model));
@@ -23,5 +18,10 @@ class Embeddings extends Resource
     public function listEmbedding(): Response
     {
         return $this->connector->send(new ListEmbedding);
+    }
+
+    public function listSimilar(): Response
+    {
+        return $this->connector->send(new ListSimilar);
     }
 }

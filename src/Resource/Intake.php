@@ -63,11 +63,6 @@ class Intake extends Resource
         return is_array($data) ? $data : [];
     }
 
-    public function submitSection(string $entityId, string $section, ?array $fields = null): Response
-    {
-        return $this->connector->send(new UpdateSection($entityId, $section, $fields));
-    }
-
     public function issueSectionLinkResponse(
         string $entityId,
         ?string $section = null,
@@ -91,5 +86,10 @@ class Intake extends Resource
         }
 
         return is_array($data) ? $data : [];
+    }
+
+    public function submitSection(string $entityId, string $section, ?array $fields = null): Response
+    {
+        return $this->connector->send(new UpdateSection($entityId, $section, $fields));
     }
 }
