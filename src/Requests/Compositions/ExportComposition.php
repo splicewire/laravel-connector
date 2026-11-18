@@ -25,7 +25,7 @@ class ExportComposition extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/splice/compositions/{$this->id}/export";
+        return "/splice/tower/compositions/{$this->id}/export";
     }
 
     protected function defaultQuery(): array

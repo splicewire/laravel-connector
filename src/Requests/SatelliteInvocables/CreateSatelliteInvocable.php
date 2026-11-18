@@ -31,7 +31,7 @@ class CreateSatelliteInvocable extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/conduits/satellite-invocables';
+        return '/splice/tower/conduits/satellite-invocables';
     }
 
     protected function defaultBody(): array

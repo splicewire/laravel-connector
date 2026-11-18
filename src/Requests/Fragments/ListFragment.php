@@ -31,7 +31,7 @@ class ListFragment extends Request
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/fragments';
+        return '/splice/tower/fragments';
     }
 
     protected function defaultQuery(): array

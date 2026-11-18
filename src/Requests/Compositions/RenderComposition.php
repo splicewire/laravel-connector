@@ -39,7 +39,7 @@ class RenderComposition extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/splice/compositions/{$this->id}/render";
+        return "/splice/tower/compositions/{$this->id}/render";
     }
 
     protected function defaultBody(): array

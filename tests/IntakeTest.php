@@ -43,7 +43,7 @@ test('intake()->provisionEntity provisions a durable Entity and returns a typed 
 
     $connector->getMockClient()->assertSent(function ($request): bool {
         return $request instanceof CreateEntity
-            && $request->resolveEndpoint() === '/api/v1/intake/entities'
+            && $request->resolveEndpoint() === '/splice/tower/intake/entities'
             && $request->body()->all() === ['name' => 'Acme LLC', 'definitionRef' => 'merchant.v1'];
     });
 
@@ -79,7 +79,7 @@ test('intake()->completeness reads the completeness report', function () {
     expect($report)->toBe(['sections' => ['ownership' => 'satisfied', 'banking' => 'missing']]);
 
     $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof CompletenessEntity
-        && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/completeness');
+        && $request->resolveEndpoint() === '/splice/tower/intake/entities/ent_1/completeness');
 });
 
 test('intake()->runs returns the lifecycle timeline rows', function () {
@@ -98,7 +98,7 @@ test('intake()->runs returns the lifecycle timeline rows', function () {
         ->and($runs[0]['id'])->toBe('run_2');
 
     $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof ListRun
-        && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/runs');
+        && $request->resolveEndpoint() === '/splice/tower/intake/entities/ent_1/runs');
 });
 
 test('intake()->reassess dispatches a re-run and returns the accepted body', function () {
@@ -111,7 +111,7 @@ test('intake()->reassess dispatches a re-run and returns the accepted body', fun
     expect($body)->toBe(['entityId' => 'ent_1', 'latestRunId' => 'run_3']);
 
     $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof ReassessEntity
-        && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/reassess');
+        && $request->resolveEndpoint() === '/splice/tower/intake/entities/ent_1/reassess');
 });
 
 // beam-facade ticket 71 retired `relaySection` and the central shared-secret door behind it. The
@@ -159,7 +159,7 @@ test('intake()->issueSectionLink mints a link narrowed to one section, naming no
         // The subject is in the PATH and the grant is derived from it server-side — a `scope` or a
         // `role` in the body would be the client naming its own authority.
         return $request instanceof CreateGuestToken
-            && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/guest-tokens'
+            && $request->resolveEndpoint() === '/splice/tower/intake/entities/ent_1/guest-tokens'
             && $body['section'] === 'tax-posture'
             && $body['label'] === 'For our CPA'
             && ! array_key_exists('scope', $body)

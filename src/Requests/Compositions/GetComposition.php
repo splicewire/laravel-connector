@@ -21,6 +21,6 @@ class GetComposition extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/splice/compositions/{$this->id}";
+        return "/splice/tower/compositions/{$this->id}";
     }
 }

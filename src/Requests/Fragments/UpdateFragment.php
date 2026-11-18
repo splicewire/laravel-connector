@@ -49,7 +49,7 @@ class UpdateFragment extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/fragments/{$this->id}";
+        return "/splice/tower/fragments/{$this->id}";
     }
 
     protected function defaultBody(): array

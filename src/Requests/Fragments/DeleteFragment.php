@@ -21,6 +21,6 @@ class DeleteFragment extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/fragments/{$this->id}";
+        return "/splice/tower/fragments/{$this->id}";
     }
 }

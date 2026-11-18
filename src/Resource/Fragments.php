@@ -16,6 +16,11 @@ use Splicewire\Client\Resource;
 
 class Fragments extends Resource
 {
+    public function getIngestRun(string $id): Response
+    {
+        return $this->connector->send(new GetIngestRun($id));
+    }
+
     public function ingestFile(
         mixed $file,
         string $fileName,
@@ -103,10 +108,5 @@ class Fragments extends Resource
     public function deleteFragment(string $id): Response
     {
         return $this->connector->send(new DeleteFragment($id));
-    }
-
-    public function getIngestRun(string $id): Response
-    {
-        return $this->connector->send(new GetIngestRun($id));
     }
 }

@@ -20,6 +20,6 @@ class ListModel extends Request
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/system/models';
+        return '/splice/tower/system/models';
     }
 }

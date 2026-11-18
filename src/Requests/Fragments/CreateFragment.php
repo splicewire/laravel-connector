@@ -49,7 +49,7 @@ class CreateFragment extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/fragments';
+        return '/splice/tower/fragments';
     }
 
     protected function defaultBody(): array

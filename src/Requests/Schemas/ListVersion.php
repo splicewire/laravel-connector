@@ -24,6 +24,6 @@ class ListVersion extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/beam/schemas/{$this->stem}/versions";
+        return "/beam/schemas/{$this->stem}/versions";
     }
 }

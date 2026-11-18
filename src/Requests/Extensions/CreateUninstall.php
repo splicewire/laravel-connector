@@ -25,7 +25,7 @@ class CreateUninstall extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/beam-market/reporting/uninstall';
+        return '/beam/market/reporting/uninstall';
     }
 
     protected function defaultBody(): array

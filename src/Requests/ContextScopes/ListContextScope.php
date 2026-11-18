@@ -29,7 +29,7 @@ class ListContextScope extends Request
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/context-scopes';
+        return '/api/context-scopes';
     }
 
     protected function defaultQuery(): array

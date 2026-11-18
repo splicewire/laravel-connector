@@ -27,11 +27,6 @@ class GeneratedConnector extends Connector
         return 'https://app.splicewire.test';
     }
 
-    public function extensions(): Extensions
-    {
-        return new Extensions($this);
-    }
-
     public function compositions(): Compositions
     {
         return new Compositions($this);
@@ -42,9 +37,19 @@ class GeneratedConnector extends Connector
         return new Auth($this);
     }
 
+    public function embeddings(): Embeddings
+    {
+        return new Embeddings($this);
+    }
+
     public function fragments(): Fragments
     {
         return new Fragments($this);
+    }
+
+    public function grounding(): Grounding
+    {
+        return new Grounding($this);
     }
 
     public function intake(): Intake
@@ -57,9 +62,9 @@ class GeneratedConnector extends Connector
         return new SatelliteInvocables($this);
     }
 
-    public function grounding(): Grounding
+    public function extensions(): Extensions
     {
-        return new Grounding($this);
+        return new Extensions($this);
     }
 
     public function media(): Media
@@ -77,24 +82,19 @@ class GeneratedConnector extends Connector
         return new Schemas($this);
     }
 
-    public function embeddings(): Embeddings
-    {
-        return new Embeddings($this);
-    }
-
     public function studio(): Studio
     {
         return new Studio($this);
     }
 
-    public function tags(): Tags
-    {
-        return new Tags($this);
-    }
-
     public function contextScopes(): ContextScopes
     {
         return new ContextScopes($this);
+    }
+
+    public function tags(): Tags
+    {
+        return new Tags($this);
     }
 
     public function tenants(): TenantBroker

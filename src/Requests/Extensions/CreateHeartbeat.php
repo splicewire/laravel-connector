@@ -33,7 +33,7 @@ class CreateHeartbeat extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/beam-market/reporting/heartbeat';
+        return '/beam/market/reporting/heartbeat';
     }
 
     protected function defaultBody(): array

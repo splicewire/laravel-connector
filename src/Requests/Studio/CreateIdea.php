@@ -30,7 +30,7 @@ class CreateIdea extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/studio/ideas';
+        return '/splice/tower/studio/ideas';
     }
 
     protected function defaultBody(): array

@@ -23,6 +23,6 @@ class CompletenessEntity extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/intake/entities/{$this->entity}/completeness";
+        return "/splice/tower/intake/entities/{$this->entity}/completeness";
     }
 }

@@ -31,7 +31,7 @@ class GenerateComposition extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/splice/compositions/{$this->id}/generate";
+        return "/splice/tower/compositions/{$this->id}/generate";
     }
 
     protected function defaultBody(): array

@@ -23,6 +23,6 @@ class DownloadMedium extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/media/{$this->id}/download";
+        return "/beam/media/{$this->id}/download";
     }
 }

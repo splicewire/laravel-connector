@@ -89,7 +89,7 @@ test('notate posts the request as the body, always with async=true, and decodes 
         ->and($dispatch->queued)->toBeTrue();
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof NotateComposition
         && $sent->getMethod()->value === 'POST'
-        && $sent->resolveEndpoint() === '/api/v1/splice/compositions/'.NOTATION_COMPOSITION.'/notate'
+        && $sent->resolveEndpoint() === '/splice/tower/compositions/'.NOTATION_COMPOSITION.'/notate'
         && $sent->query()->all() === ['async' => true]
         && $sent->body()->all() === $request);
 })->with('host input mappers');
@@ -125,7 +125,7 @@ test('notation reads the exact run by request_digest and decodes each recorded s
         ->and($run->at)->toBe($wire['at']);
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof NotationComposition
         && $sent->getMethod()->value === 'GET'
-        && $sent->resolveEndpoint() === '/api/v1/splice/compositions/'.NOTATION_COMPOSITION.'/notation'
+        && $sent->resolveEndpoint() === '/splice/tower/compositions/'.NOTATION_COMPOSITION.'/notation'
         && $sent->query()->all() === ['request_digest' => $digest]);
 
     match ($state) {

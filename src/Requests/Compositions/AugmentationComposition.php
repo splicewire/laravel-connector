@@ -27,7 +27,7 @@ class AugmentationComposition extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/splice/compositions/{$this->id}/augmentation";
+        return "/splice/tower/compositions/{$this->id}/augmentation";
     }
 
     protected function defaultQuery(): array

@@ -21,6 +21,6 @@ class DeleteThread extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/threads/{$this->id}";
+        return "/splice/tower/threads/{$this->id}";
     }
 }

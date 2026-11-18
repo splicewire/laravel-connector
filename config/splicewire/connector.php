@@ -9,7 +9,7 @@ return [
     |
     | Canonical configuration for a Splicewire "antenna" app. An antenna drives
     | a Splicewire tenant API (subdomain = tenant, `auth:sanctum` bearer token,
-    | `api/v1` prefix) to run the Studio + Compositions lifecycle, and answers
+    | requests at their tier and host roots) to run the Studio + Compositions lifecycle, and answers
     | an INBOUND grounding/publish webhook the platform calls back into.
     |
     | This namespace (`config('splicewire.connector.*')`) is the canonical and

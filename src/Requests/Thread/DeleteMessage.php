@@ -21,6 +21,6 @@ class DeleteMessage extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/threads/{$this->id}/messages";
+        return "/splice/tower/threads/{$this->id}/messages";
     }
 }

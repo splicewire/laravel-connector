@@ -24,6 +24,6 @@ class GetSchema extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/beam/schemas/{$this->id}";
+        return "/beam/schemas/{$this->id}";
     }
 }

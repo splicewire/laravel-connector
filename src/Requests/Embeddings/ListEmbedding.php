@@ -24,6 +24,6 @@ class ListEmbedding extends Request
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/embeddings';
+        return '/splice/tower/embeddings';
     }
 }

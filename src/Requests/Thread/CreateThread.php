@@ -43,7 +43,7 @@ class CreateThread extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/threads';
+        return '/splice/tower/threads';
     }
 
     protected function defaultBody(): array

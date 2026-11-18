@@ -31,7 +31,7 @@ class NotateComposition extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/splice/compositions/{$this->id}/notate";
+        return "/splice/tower/compositions/{$this->id}/notate";
     }
 
     protected function defaultBody(): array

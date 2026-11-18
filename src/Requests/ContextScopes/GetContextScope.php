@@ -21,6 +21,6 @@ class GetContextScope extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/context-scopes/{$this->id}";
+        return "/api/context-scopes/{$this->id}";
     }
 }

@@ -30,7 +30,7 @@ class CreateBrief extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/studio/briefs';
+        return '/splice/tower/studio/briefs';
     }
 
     protected function defaultBody(): array

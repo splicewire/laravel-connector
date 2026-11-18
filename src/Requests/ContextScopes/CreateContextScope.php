@@ -30,7 +30,7 @@ class CreateContextScope extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/context-scopes';
+        return '/api/context-scopes';
     }
 
     protected function defaultBody(): array

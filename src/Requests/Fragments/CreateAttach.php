@@ -39,7 +39,7 @@ class CreateAttach extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/fragments/attach';
+        return '/splice/tower/fragments/attach';
     }
 
     protected function defaultBody(): array
