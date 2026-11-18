@@ -20,7 +20,8 @@ use Saloon\Traits\Body\HasJsonBody;
  * and counted, and comes back with its answer if a later re-point names it again. The new ref must be registered
  * (422 otherwise). The caller needs `update` on the entity; a guest link cannot re-point (the route sits in the
  * authenticated intake group). An entity with no lifecycle template gets the one its new definition selects; an
- * attached template is never replaced.
+ * attached template is never replaced. A re-point to another ref re-runs the entity's lifecycle assessment, recorded
+ * with trigger origin `repointed` (entity-management-build 36); a re-point to the ref it already has runs nothing.
  */
 class DefinitionEntity extends Request implements HasBody
 {
