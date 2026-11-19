@@ -37,7 +37,7 @@ class CreateCoherence extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/grounding/coherence';
+        return '/splice/tower/grounding/coherence';
     }
 
     protected function defaultBody(): array

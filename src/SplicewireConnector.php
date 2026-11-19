@@ -89,13 +89,13 @@ class SplicewireConnector extends GeneratedConnector
             // TLS verification by posture (fail-closed-guards ticket 03, A6-6): the old unconditional
             // `false` shipped TLS-off to all 13 declaring consumers. See verifiesTls().
             'verify' => static::verifiesTls(
-                static::setting('app.env', 'APP_ENV'),
-                static::setting('splicewire.connector.http_verify', 'SPLICEWIRE_HTTP_VERIFY'),
+                static::setting('app.env'),
+                static::setting('splicewire.connector.http_verify'),
             ),
             // Generation is synchronous and can fan out into many LLM calls (a model-decided,
             // multi-section article with embeds), so the request can legitimately run well past
-            // Saloon's 30s default. Allow a long ceiling; override via SPLICEWIRE_HTTP_TIMEOUT.
-            'timeout' => (int) env('SPLICEWIRE_HTTP_TIMEOUT', 180),
+            // Saloon's 30s default. Allow a long ceiling: `splicewire.connector.http_timeout`.
+            'timeout' => (int) static::setting('splicewire.connector.http_timeout', 180),
             'connect_timeout' => 10,
         ];
     }
@@ -123,17 +123,19 @@ class SplicewireConnector extends GeneratedConnector
     }
 
     /**
-     * A setting from the booted container's config, which survives `config:cache` (where env() outside a config file
-     * reads null and takes a production host for a non-production one), else env(): this class is also constructed in
-     * harnesses with no booted container.
+     * A setting from the booted container's config, which survives `config:cache`. env() is read only in
+     * `config/splicewire/connector.php` (env-inventory 03): under `config:cache` an env() call anywhere else reads null
+     * and takes a production host for a non-production one. A harness with no booted container gets `$default`, the
+     * same value an unset key gives: TLS by non-production posture (off), the 180 s ceiling, no Xdebug. The old env()
+     * fallback for that case is gone; a harness that needs a value binds a `config` repository on the container.
      */
-    protected static function setting(string $config, string $env): mixed
+    protected static function setting(string $config, mixed $default = null): mixed
     {
         if (class_exists(Container::class) && Container::getInstance()->bound('config')) {
-            return Container::getInstance()->make('config')->get($config, env($env));
+            return Container::getInstance()->make('config')->get($config, $default);
         }
 
-        return env($env);
+        return $default;
     }
 
     /**
@@ -152,8 +154,8 @@ class SplicewireConnector extends GeneratedConnector
     {
         // Only trigger a platform-side Xdebug session when explicitly debugging. Sending it on every
         // call forces Xdebug on the platform (and stalls when no debugger is listening), which made
-        // multi-call generation time out. Opt in via SPLICEWIRE_XDEBUG=1.
-        if (filter_var(env('SPLICEWIRE_XDEBUG', false), FILTER_VALIDATE_BOOL)) {
+        // multi-call generation time out. Opt in via `splicewire.connector.xdebug` (SPLICEWIRE_XDEBUG=1).
+        if (filter_var(static::setting('splicewire.connector.xdebug', false), FILTER_VALIDATE_BOOL)) {
             return ['XDEBUG_SESSION_START' => 'SPLICEWIRECONNECTOR'];
         }
 

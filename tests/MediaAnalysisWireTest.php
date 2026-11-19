@@ -84,7 +84,7 @@ test('the sidecar comes back BY REFERENCE: artifactRef is a media uuid the exist
     expect($body)->toBe('{"anchor":{"hop":0.01},"series":[220.0,221.5]}');
 
     $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof DownloadMedium
-        && $request->resolveEndpoint() === '/api/v1/media/01a06380-2a02-7a1b-9c8f-0c3f86262a60/download');
+        && $request->resolveEndpoint() === '/beam/media/01a06380-2a02-7a1b-9c8f-0c3f86262a60/download');
 });
 
 test('an empty envelope hydrates to nothing rather than a half-result', function () {

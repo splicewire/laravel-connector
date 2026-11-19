@@ -25,7 +25,7 @@ class ExportDisclosure extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/disclosures/{$this->id}/export";
+        return "/api/disclosures/{$this->id}/export";
     }
 
     protected function defaultQuery(): array

@@ -63,8 +63,8 @@ dataset('determination requests', [
     'declarations.check' => [fn (): Request => new CreateCheck('Acme', []), 'POST', '/api/v1/declarations/check'],
     'declarations.recheck' => [fn (): Request => new RecheckDeclaration('d1'), 'POST', '/api/v1/declarations/d1/recheck'],
     'declarations.result' => [fn (): Request => new ResultDeclaration('d1'), 'GET', '/api/v1/declarations/d1/result'],
-    'declarations.show' => [fn (): Request => new GetDeclaration('d1'), 'GET', '/api/v1/declarations/d1'],
-    'disclosures.export' => [fn (): Request => new ExportDisclosure('x1'), 'GET', '/api/v1/disclosures/x1/export'],
+    'declarations.show' => [fn (): Request => new GetDeclaration('d1'), 'GET', '/api/declarations/d1'],
+    'disclosures.export' => [fn (): Request => new ExportDisclosure('x1'), 'GET', '/api/disclosures/x1/export'],
     'declarations.revise' => [fn (): Request => new ReviseDeclaration('d1', []), 'POST', '/api/v1/declarations/d1/revise'],
     'disclosures.record-diligence' => [fn (): Request => new CreateRecordDiligence('e1', ['TX']), 'POST', '/api/v1/disclosures/record-diligence'],
     'stud.frame.resources.index' => [fn (): Request => new GetResource('rules'), 'GET', '/api/v1/stud/frame/resources/rules'],
@@ -199,7 +199,7 @@ test('exportDisclosure binds format=json and returns the unenveloped Disclosure'
 
     $sent = $connector->getMockClient()->getLastPendingRequest();
     expect($sent->query()->all())->toBe(['format' => 'json'])
-        ->and($sent->getUrl())->toEndWith('/api/v1/disclosures/'.DETERMINATION_DISCLOSURE.'/export');
+        ->and($sent->getUrl())->toEndWith('/api/disclosures/'.DETERMINATION_DISCLOSURE.'/export');
 });
 
 /*

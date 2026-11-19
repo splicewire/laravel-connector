@@ -23,6 +23,6 @@ class ActivateSatelliteInvocable extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/conduits/satellite-invocables/{$this->id}/activate";
+        return "/splice/tower/conduits/satellite-invocables/{$this->id}/activate";
     }
 }

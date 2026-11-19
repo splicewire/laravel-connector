@@ -37,7 +37,7 @@ class CreateCompletion extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/threads/{$this->id}/completions";
+        return "/splice/tower/threads/{$this->id}/completions";
     }
 
     protected function defaultBody(): array

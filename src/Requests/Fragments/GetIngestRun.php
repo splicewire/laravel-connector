@@ -23,6 +23,6 @@ class GetIngestRun extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/ingest-runs/{$this->id}";
+        return "/api/ingest-runs/{$this->id}";
     }
 }

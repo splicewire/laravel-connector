@@ -29,7 +29,7 @@ class ListThread extends Request
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/threads';
+        return '/splice/tower/threads';
     }
 
     protected function defaultQuery(): array

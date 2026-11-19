@@ -130,7 +130,7 @@ test('augment posts the brief as the body, always with async=true, and decodes t
         ->and($dispatch->queued)->toBeTrue();
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof AugmentComposition
         && $sent->getMethod()->value === 'POST'
-        && $sent->resolveEndpoint() === '/api/v1/splice/compositions/'.AUGMENTATION_COMPOSITION.'/augment'
+        && $sent->resolveEndpoint() === '/splice/tower/compositions/'.AUGMENTATION_COMPOSITION.'/augment'
         && $sent->query()->all() === ['async' => true]
         && $sent->body()->all() === ['brief' => $brief]);
 })->with('augmentation host input mappers');
@@ -168,7 +168,7 @@ test('augmentation reads the exact run by brief digest and decodes each state', 
         ->and($run->at)->toBe($wire['at']);
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof AugmentationComposition
         && $sent->getMethod()->value === 'GET'
-        && $sent->resolveEndpoint() === '/api/v1/splice/compositions/'.AUGMENTATION_COMPOSITION.'/augmentation'
+        && $sent->resolveEndpoint() === '/splice/tower/compositions/'.AUGMENTATION_COMPOSITION.'/augmentation'
         && $sent->query()->all() === array_filter(['brief_digest' => $digest, 'binding_revision' => $revision]));
 
     match ($state) {
@@ -255,9 +255,11 @@ test('bind creates a pending binding and returns it with the one-time secret', f
         ->and(array_keys($binding))->toBe(['conduitId', 'capability', 'endpoint', 'state', 'secret', 'expiresAt', 'revision', 'verifiedAt']);
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof CreateSatelliteInvocable
         && $sent->getMethod()->value === 'POST'
-        && $sent->resolveEndpoint() === '/api/v1/conduits/satellite-invocables'
+        && $sent->resolveEndpoint() === '/splice/tower/conduits/satellite-invocables'
         && $sent->query()->all() === []
-        && $sent->body()->all() === ['capability' => 'music.render.midi', 'endpoint' => AUGMENTATION_ENDPOINT]);
+        // The generated request (85fa949) always sends `alias`, null for a capability that is not aliased; the server
+        // reads null and absent the same (tower SatelliteInvocableBindingInputData: `public ?string $alias = null`).
+        && $sent->body()->all() === ['capability' => 'music.render.midi', 'endpoint' => AUGMENTATION_ENDPOINT, 'alias' => null]);
 });
 
 test('bind refuses an answer without the one-time secret', function () {
@@ -278,7 +280,7 @@ test('activate returns the active binding with its revision and no secret', func
         ->and($binding['verifiedAt'])->not->toBeNull();
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof ActivateSatelliteInvocable
         && $sent->getMethod()->value === 'POST'
-        && $sent->resolveEndpoint() === '/api/v1/conduits/satellite-invocables/'.AUGMENTATION_CONDUIT.'/activate');
+        && $sent->resolveEndpoint() === '/splice/tower/conduits/satellite-invocables/'.AUGMENTATION_CONDUIT.'/activate');
 });
 
 test('unbind deletes the binding and returns its id', function () {
@@ -288,7 +290,7 @@ test('unbind deletes the binding and returns its id', function () {
         ->toBe(['conduitId' => AUGMENTATION_CONDUIT, 'unbound' => true]);
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof UnbindSatelliteInvocable
         && $sent->getMethod()->value === 'DELETE'
-        && $sent->resolveEndpoint() === '/api/v1/conduits/satellite-invocables/'.AUGMENTATION_CONDUIT.'/unbind');
+        && $sent->resolveEndpoint() === '/splice/tower/conduits/satellite-invocables/'.AUGMENTATION_CONDUIT.'/unbind');
 });
 
 test('a refused bind call is the generic RequestException; its code is on the response', function (string $request, string $fixture, string $code, ?string $reason) {

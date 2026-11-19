@@ -83,7 +83,7 @@ test('guestTokens()->revoke deletes the link by id under the service bearer', fu
 
     $sent = lastSent($connector);
     expect($sent->getMethod()->value)->toBe('DELETE')
-        ->and($sent->getUrl())->toBe(GUEST_TENANT_HOST.'/api/v1/guest-tokens/8d0f1f0e-3c1b-4b8e-9a51-1f6f1c0d2a11')
+        ->and($sent->getUrl())->toBe(GUEST_TENANT_HOST.'/splice/tower/guest-tokens/8d0f1f0e-3c1b-4b8e-9a51-1f6f1c0d2a11')
         ->and($sent->headers()->get('Authorization'))->toBe('Bearer service-token')
         ->and($sent->headers()->get(SplicewireConnector::GUEST_TOKEN_HEADER))->toBeNull();
 });

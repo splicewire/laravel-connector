@@ -53,7 +53,7 @@ class CreateIngest extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/fragments/ingest';
+        return '/splice/tower/fragments/ingest';
     }
 
     protected function defaultBody(): array

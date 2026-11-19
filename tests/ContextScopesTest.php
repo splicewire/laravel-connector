@@ -36,7 +36,7 @@ test('contextScopes()->createContextScope posts the scope attributes', function 
 
     $connector->getMockClient()->assertSent(function ($request): bool {
         return $request instanceof CreateContextScope
-            && $request->resolveEndpoint() === '/api/v1/context-scopes'
+            && $request->resolveEndpoint() === '/api/context-scopes'
             && $request->body()->all() === [
                 'name' => 'HotD facts',
                 'silos' => ['house-of-the-dragon'],
@@ -55,7 +55,7 @@ test('contextScopes()->getContextScope fetches by id', function () {
 
     $connector->getMockClient()->assertSent(function ($request): bool {
         return $request instanceof GetContextScope
-            && $request->resolveEndpoint() === '/api/v1/context-scopes/scope_1';
+            && $request->resolveEndpoint() === '/api/context-scopes/scope_1';
     });
 });
 
@@ -68,6 +68,6 @@ test('contextScopes()->listContextScope hits the index', function () {
 
     $connector->getMockClient()->assertSent(function ($request): bool {
         return $request instanceof ListContextScope
-            && $request->resolveEndpoint() === '/api/v1/context-scopes';
+            && $request->resolveEndpoint() === '/api/context-scopes';
     });
 });

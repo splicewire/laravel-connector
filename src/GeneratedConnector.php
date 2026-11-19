@@ -35,11 +35,6 @@ class GeneratedConnector extends Connector
         return 'https://app.splicewire.test';
     }
 
-    public function extensions(): Extensions
-    {
-        return new Extensions($this);
-    }
-
     public function guestTokens(): GuestTokens
     {
         return new GuestTokens($this);
@@ -110,6 +105,11 @@ class GeneratedConnector extends Connector
         return new Grounding($this);
     }
 
+    public function extensions(): Extensions
+    {
+        return new Extensions($this);
+    }
+
     public function media(): Media
     {
         return new Media($this);
@@ -135,14 +135,14 @@ class GeneratedConnector extends Connector
         return new Studio($this);
     }
 
-    public function tags(): Tags
-    {
-        return new Tags($this);
-    }
-
     public function contextScopes(): ContextScopes
     {
         return new ContextScopes($this);
+    }
+
+    public function tags(): Tags
+    {
+        return new Tags($this);
     }
 
     public function tenants(): TenantBroker

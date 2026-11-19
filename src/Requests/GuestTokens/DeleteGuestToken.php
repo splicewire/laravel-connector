@@ -24,6 +24,6 @@ class DeleteGuestToken extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/guest-tokens/{$this->id}";
+        return "/splice/tower/guest-tokens/{$this->id}";
     }
 }

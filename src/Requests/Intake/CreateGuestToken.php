@@ -36,7 +36,7 @@ class CreateGuestToken extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/intake/entities/{$this->entity}/guest-tokens";
+        return "/splice/tower/intake/entities/{$this->entity}/guest-tokens";
     }
 
     protected function defaultBody(): array

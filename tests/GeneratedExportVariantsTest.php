@@ -39,7 +39,7 @@ test('generated export methods deliver the selected raw or typed representation'
     $mock->assertSentCount(1);
     $mock->assertSent(fn ($request): bool => $request instanceof ExportComposition
         && $request->getMethod() === Method::GET
-        && $request->resolveEndpoint() === '/api/v1/splice/compositions/comp-export/export'
+        && $request->resolveEndpoint() === '/splice/tower/compositions/comp-export/export'
         && $request->query()->all() === ['format' => $format]);
 
     if (! $typed) {
@@ -85,7 +85,7 @@ test('the legacy rendering request alias sends the canonical export wire', funct
     $mock->assertSentCount(1);
     $mock->assertSent(fn ($request): bool => $request instanceof ExportComposition
         && $request->getMethod() === Method::GET
-        && $request->resolveEndpoint() === '/api/v1/splice/compositions/comp-alias/export'
+        && $request->resolveEndpoint() === '/splice/tower/compositions/comp-alias/export'
         && $request->query()->all() === ['format' => $format]);
 })->with(['html', 'structured']);
 

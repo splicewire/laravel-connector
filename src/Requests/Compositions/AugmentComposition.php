@@ -31,7 +31,7 @@ class AugmentComposition extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/splice/compositions/{$this->id}/augment";
+        return "/splice/tower/compositions/{$this->id}/augment";
     }
 
     protected function defaultBody(): array

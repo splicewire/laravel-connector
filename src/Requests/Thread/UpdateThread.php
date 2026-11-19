@@ -44,7 +44,7 @@ class UpdateThread extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/threads/{$this->id}";
+        return "/splice/tower/threads/{$this->id}";
     }
 
     protected function defaultBody(): array

@@ -33,7 +33,7 @@ class ListTag extends Request
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/tags';
+        return '/beam/taxonomy/tags';
     }
 
     protected function defaultQuery(): array

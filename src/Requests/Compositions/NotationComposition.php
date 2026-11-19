@@ -27,7 +27,7 @@ class NotationComposition extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/splice/compositions/{$this->id}/notation";
+        return "/splice/tower/compositions/{$this->id}/notation";
     }
 
     protected function defaultQuery(): array

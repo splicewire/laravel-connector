@@ -25,7 +25,7 @@ class CreateEmbedding extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/embeddings';
+        return '/splice/tower/embeddings';
     }
 
     protected function defaultBody(): array

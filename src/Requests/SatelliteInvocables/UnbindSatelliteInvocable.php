@@ -23,6 +23,6 @@ class UnbindSatelliteInvocable extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/conduits/satellite-invocables/{$this->id}/unbind";
+        return "/splice/tower/conduits/satellite-invocables/{$this->id}/unbind";
     }
 }

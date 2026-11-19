@@ -1,7 +1,7 @@
 # laravel-connector
 
 The PHP API client for Splicewire (`Splicewire\Client\SplicewireConnector`) — a Saloon connector
-over the `/api/v1` tenant HTTP surface, generated from the host's OpenAPI spec (see README). This
+over the tenant HTTP API, each request at its own root (tier `splice/tower/*` and `beam/*`, host `api/*`; `api/v1` only where its row has no twin yet), generated from the host's OpenAPI spec (see README). This
 file carries hand-authored vocabulary that isn't itself spec-derived: how a beam site first obtains
 the bearer token the generated SDK then carries on every call.
 

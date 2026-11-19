@@ -16,6 +16,19 @@ use Splicewire\Client\Resource;
 
 class Intake extends Resource
 {
+    public function redefineResponse(string $entityId, ?string $definitionRef = null): Response
+    {
+        return $this->connector->send(new DefinitionEntity($entityId, $definitionRef));
+    }
+
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function redefine(string $entityId, ?string $definitionRef = null): IntakeEntity
+    {
+        return IntakeEntity::fromResponse($this->redefineResponse($entityId, $definitionRef));
+    }
+
     public function provisionEntityResponse(?string $name = null, ?string $definitionRef = null): Response
     {
         return $this->connector->send(new CreateEntity($name, $definitionRef));
@@ -63,19 +76,6 @@ class Intake extends Resource
         $data = $this->reassessResponse($entityId)->throw()->json();
 
         return is_array($data) ? $data : [];
-    }
-
-    public function redefineResponse(string $entityId, ?string $definitionRef = null): Response
-    {
-        return $this->connector->send(new DefinitionEntity($entityId, $definitionRef));
-    }
-
-    /**
-     * Typed response view through the generated transport adapter.
-     */
-    public function redefine(string $entityId, ?string $definitionRef = null): IntakeEntity
-    {
-        return IntakeEntity::fromResponse($this->redefineResponse($entityId, $definitionRef));
     }
 
     public function issueSectionLinkResponse(

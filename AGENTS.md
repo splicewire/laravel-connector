@@ -1,7 +1,7 @@
 > You are in **splicewire/laravel-connector** — API Client for Splicewire.
 
 This is the PHP API client for Splicewire: a [Saloon](https://docs.saloon.dev) connector over the
-`/api/v1` HTTP surface, with domain-grouped request classes, resource accessors, and typed DTOs.
+HTTP API, each request at its own root (tier `splice/tower/*` and `beam/*`, host `api/*`; `api/v1` only where its row has no twin yet), with domain-grouped request classes, resource accessors, and typed DTOs.
 The request/resource surface is generated from the app's OpenAPI spec, not hand-maintained — see
 the README for the regen path.
 

@@ -9,7 +9,7 @@ return [
     |
     | Canonical configuration for a Splicewire "antenna" app. An antenna drives
     | a Splicewire tenant API (subdomain = tenant, `auth:sanctum` bearer token,
-    | `api/v1` prefix) to run the Studio + Compositions lifecycle, and answers
+    | requests at their tier and host roots) to run the Studio + Compositions lifecycle, and answers
     | an INBOUND grounding/publish webhook the platform calls back into.
     |
     | This namespace (`config('splicewire.connector.*')`) is the canonical and
@@ -44,6 +44,14 @@ return [
 
     // Master switch — antennas short-circuit while this is false (the default).
     'enabled' => env('SPLICEWIRE_ENABLED', false),
+
+    // Outbound request ceiling, in seconds. Generation is synchronous and can fan out into many LLM calls, so a
+    // request can legitimately run well past Saloon's 30 s default.
+    'http_timeout' => (int) env('SPLICEWIRE_HTTP_TIMEOUT', 180),
+
+    // Opt in to a platform-side Xdebug session on every call (XDEBUG_SESSION_START). Off by default: sending it
+    // always forces Xdebug on the platform and stalls when no debugger is listening.
+    'xdebug' => filter_var(env('SPLICEWIRE_XDEBUG', false), FILTER_VALIDATE_BOOL),
 
     /*
     |--------------------------------------------------------------------------

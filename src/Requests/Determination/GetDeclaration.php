@@ -21,6 +21,6 @@ class GetDeclaration extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/declarations/{$this->id}";
+        return "/api/declarations/{$this->id}";
     }
 }

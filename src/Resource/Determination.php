@@ -39,26 +39,6 @@ class Determination extends Resource
         return is_array($data) ? $data : [];
     }
 
-    public function exportDisclosureResponse(string $disclosureId, ?string $format = 'html'): Response
-    {
-        return $this->connector->send(new ExportDisclosure($disclosureId, $format));
-    }
-
-    public function exportDisclosureJsonResponse(string $disclosureId): Response
-    {
-        return $this->connector->send(new ExportDisclosure($disclosureId, 'json'));
-    }
-
-    public function exportDisclosure(string $disclosureId): array
-    {
-        $data = $this->exportDisclosureJsonResponse($disclosureId)->throw()->json(null);
-        if (! is_string($data['asOf'] ?? null) || $data['asOf'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the Disclosure as JSON.');
-        }
-
-        return is_array($data) ? $data : [];
-    }
-
     public function checkDeclarationResponse(string $name, array $declaration): Response
     {
         return $this->connector->send(new CreateCheck($name, $declaration));
@@ -72,24 +52,6 @@ class Determination extends Resource
         }
         if (! is_string($data['disclosureId'] ?? null) || $data['disclosureId'] === '') {
             throw new \UnexpectedValueException('The platform did not return the checked declaration with its Disclosure.');
-        }
-
-        return is_array($data) ? $data : [];
-    }
-
-    public function getDeclarationResponse(string $declarationId): Response
-    {
-        return $this->connector->send(new GetDeclaration($declarationId));
-    }
-
-    public function getDeclaration(string $declarationId): array
-    {
-        $data = $this->getDeclarationResponse($declarationId)->throw()->json('data');
-        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the declaration.');
-        }
-        if (! is_string($data['declarationHash'] ?? null) || $data['declarationHash'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the declaration.');
         }
 
         return is_array($data) ? $data : [];
@@ -150,6 +112,44 @@ class Determination extends Resource
         }
         if (! is_string($data['declarationHash'] ?? null) || $data['declarationHash'] === '') {
             throw new \UnexpectedValueException('The platform did not return the revised declaration with its facts revision and Disclosure.');
+        }
+
+        return is_array($data) ? $data : [];
+    }
+
+    public function exportDisclosureResponse(string $disclosureId, ?string $format = 'html'): Response
+    {
+        return $this->connector->send(new ExportDisclosure($disclosureId, $format));
+    }
+
+    public function exportDisclosureJsonResponse(string $disclosureId): Response
+    {
+        return $this->connector->send(new ExportDisclosure($disclosureId, 'json'));
+    }
+
+    public function exportDisclosure(string $disclosureId): array
+    {
+        $data = $this->exportDisclosureJsonResponse($disclosureId)->throw()->json(null);
+        if (! is_string($data['asOf'] ?? null) || $data['asOf'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the Disclosure as JSON.');
+        }
+
+        return is_array($data) ? $data : [];
+    }
+
+    public function getDeclarationResponse(string $declarationId): Response
+    {
+        return $this->connector->send(new GetDeclaration($declarationId));
+    }
+
+    public function getDeclaration(string $declarationId): array
+    {
+        $data = $this->getDeclarationResponse($declarationId)->throw()->json('data');
+        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the declaration.');
+        }
+        if (! is_string($data['declarationHash'] ?? null) || $data['declarationHash'] === '') {
+            throw new \UnexpectedValueException('The platform did not return the declaration.');
         }
 
         return is_array($data) ? $data : [];

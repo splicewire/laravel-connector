@@ -39,7 +39,7 @@ test('extensions()->reportHeartbeat posts the site id and installed-extension pa
     $connector->getMockClient()->assertSent(function (ReportExtensionsHeartbeat $request): bool {
         $body = $request->body()->all();
 
-        return $request->resolveEndpoint() === '/api/beam-market/reporting/heartbeat'
+        return $request->resolveEndpoint() === '/beam/market/reporting/heartbeat'
             && $body['site_id'] === 'acme-site'
             && $body['extensions'][0]['product_id'] === 42;
     });
@@ -55,7 +55,7 @@ test('extensions()->reportUninstall posts the immediate-decay payload to its own
     $connector->getMockClient()->assertSent(function (ReportExtensionUninstall $request): bool {
         $body = $request->body()->all();
 
-        return $request->resolveEndpoint() === '/api/beam-market/reporting/uninstall'
+        return $request->resolveEndpoint() === '/beam/market/reporting/uninstall'
             && $body === ['site_id' => 'acme-site', 'product_id' => 42];
     });
 });
