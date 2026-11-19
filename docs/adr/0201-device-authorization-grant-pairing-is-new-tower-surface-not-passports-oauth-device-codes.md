@@ -96,3 +96,14 @@ in `laravel-beam-market-packages`'s own suite (`ComposerRegistryProtocolTest.php
   deliberate scope limitation (no "return to `/device` after login" intended-URL wiring through the
   SPA's own auth flow). Acceptable because pairing is a rare, operator-initiated action, not a
   day-to-day surface; revisit if that changes.
+
+---
+
+## Amended 2026-11-19 by a fleet ADR (the pairing decision stands)
+
+`rushing/splicewire-beam-runbook docs/adr/0006-a-credential-scope-fails-closed-and-machine-tokens-are-never-unscoped.md`
+generalizes this ADR's "never `['*']`" from the device-flow token to every non-login token. It also changes what the
+snapshot must contain: under its fail-closed rule, a token carrying only `getAllPermissions()` names is refused at the
+decisions its user reaches through ownership or membership. The device-flow token therefore moves onto the
+machine-token issuer's widest-set computation (credential-scope tickets 03 and 04), and its consumer proof is that
+map's ticket 06.
