@@ -91,9 +91,9 @@ test('checkDeclaration posts the business and its facts and returns the complian
 
     $check = $connector->determination()->checkDeclaration('Acme Botanicals', ['vertical' => 'cbd', 'states' => ['TX']]);
 
-    expect($check['id'])->toBe(DETERMINATION_DECLARATION)
-        ->and($check['disclosureId'])->toBe(DETERMINATION_DISCLOSURE)
-        ->and($check['claims'][0]['claim'])->toBe('cbd.thc_limit');
+    expect($check->id)->toBe(DETERMINATION_DECLARATION)
+        ->and($check->disclosureId)->toBe(DETERMINATION_DISCLOSURE)
+        ->and($check->claims[0]['claim'])->toBe('cbd.thc_limit');
 
     $sent = $connector->getMockClient()->getLastPendingRequest();
     expect($sent->getRequest())->toBeInstanceOf(CreateCheck::class)
@@ -111,8 +111,8 @@ test('recheckDeclaration sends no body and returns the recheck answer', function
 
     $check = $connector->determination()->recheckDeclaration(DETERMINATION_DECLARATION);
 
-    expect($check['changed'])->toBeFalse()
-        ->and($check['recheckedAt'])->toBe('2026-11-15T22:00:00Z');
+    expect($check->changed)->toBeFalse()
+        ->and($check->recheckedAt)->toBe('2026-11-15T22:00:00Z');
 
     $sent = $connector->getMockClient()->getLastPendingRequest();
     expect($sent->getUrl())->toEndWith('/api/v1/declarations/'.DETERMINATION_DECLARATION.'/recheck')
@@ -133,10 +133,10 @@ test('reviseDeclaration posts the whole revised facts and returns the answer wit
     $facts = ['listings' => ['Vitamin C'], 'mccs' => [5122], 'labeling' => 'other', 'acceptsCrypto' => false];
     $check = $connector->determination()->reviseDeclaration(DETERMINATION_DECLARATION, $facts);
 
-    expect($check['id'])->toBe(DETERMINATION_DECLARATION)
-        ->and($check['changed'])->toBeTrue()
-        ->and($check['factsRevisionId'])->toBe('5d2c7a10-1b3e-4f6a-9c8d-7e6f5a4b3c2d')
-        ->and($check['declarationHash'])->toBe(str_repeat('e', 64));
+    expect($check->id)->toBe(DETERMINATION_DECLARATION)
+        ->and($check->changed)->toBeTrue()
+        ->and($check->factsRevisionId)->toBe('5d2c7a10-1b3e-4f6a-9c8d-7e6f5a4b3c2d')
+        ->and($check->declarationHash)->toBe(str_repeat('e', 64));
 
     $sent = $connector->getMockClient()->getLastPendingRequest();
     expect($sent->getRequest())->toBeInstanceOf(ReviseDeclaration::class)
@@ -150,7 +150,7 @@ test('declarationResult reads the latest answer', function () {
         ResultDeclaration::class => MockResponse::make(['data' => complianceCheck()], 200),
     ]);
 
-    expect($connector->determination()->declarationResult(DETERMINATION_DECLARATION)['disclosureId'])
+    expect($connector->determination()->declarationResult(DETERMINATION_DECLARATION)->disclosureId)
         ->toBe(DETERMINATION_DISCLOSURE);
     expect($connector->getMockClient()->getLastPendingRequest()->getUrl())
         ->toEndWith('/api/v1/declarations/'.DETERMINATION_DECLARATION.'/result');
@@ -175,9 +175,9 @@ test('getDeclaration returns the detail with its Disclosure timeline', function 
 
     $detail = $connector->determination()->getDeclaration(DETERMINATION_DECLARATION);
 
-    expect($detail['declarationHash'])->toBe(str_repeat('a', 64))
-        ->and($detail['subVertical'])->toBe('cbd')
-        ->and($detail['disclosures'][0]['id'])->toBe(DETERMINATION_DISCLOSURE);
+    expect($detail->declarationHash)->toBe(str_repeat('a', 64))
+        ->and($detail->subVertical)->toBe('cbd')
+        ->and($detail->disclosures[0]['id'])->toBe(DETERMINATION_DISCLOSURE);
 });
 
 test('exportDisclosure binds format=json and returns the unenveloped Disclosure', function () {
@@ -194,8 +194,8 @@ test('exportDisclosure binds format=json and returns the unenveloped Disclosure'
 
     $disclosure = $connector->determination()->exportDisclosure(DETERMINATION_DISCLOSURE);
 
-    expect($disclosure['referenceHash'])->toBe(str_repeat('c', 64))
-        ->and($disclosure['awareness'][0]['kind'])->toBe('not_examined');
+    expect($disclosure->referenceHash)->toBe(str_repeat('c', 64))
+        ->and($disclosure->awareness[0]['kind'])->toBe('not_examined');
 
     $sent = $connector->getMockClient()->getLastPendingRequest();
     expect($sent->query()->all())->toBe(['format' => 'json'])
