@@ -3,6 +3,10 @@
 namespace Splicewire\Client\Resource;
 
 use Saloon\Http\Response;
+use Splicewire\Client\Data\ComplianceCheck;
+use Splicewire\Client\Data\ComplianceCheckRevised;
+use Splicewire\Client\Data\DeclarationDetail;
+use Splicewire\Client\Data\Disclosure;
 use Splicewire\Client\Requests\Determination\CreateCheck;
 use Splicewire\Client\Requests\Determination\CreateRecordDiligence;
 use Splicewire\Client\Requests\Determination\ExportDisclosure;
@@ -44,17 +48,12 @@ class Determination extends Resource
         return $this->connector->send(new CreateCheck($name, $declaration));
     }
 
-    public function checkDeclaration(string $name, array $declaration): array
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function checkDeclaration(string $name, array $declaration): ComplianceCheck
     {
-        $data = $this->checkDeclarationResponse($name, $declaration)->throw()->json('data');
-        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the checked declaration with its Disclosure.');
-        }
-        if (! is_string($data['disclosureId'] ?? null) || $data['disclosureId'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the checked declaration with its Disclosure.');
-        }
-
-        return is_array($data) ? $data : [];
+        return ComplianceCheck::fromResponse($this->checkDeclarationResponse($name, $declaration));
     }
 
     public function recheckDeclarationResponse(string $declarationId): Response
@@ -62,17 +61,12 @@ class Determination extends Resource
         return $this->connector->send(new RecheckDeclaration($declarationId));
     }
 
-    public function recheckDeclaration(string $declarationId): array
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function recheckDeclaration(string $declarationId): ComplianceCheck
     {
-        $data = $this->recheckDeclarationResponse($declarationId)->throw()->json('data');
-        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the rechecked declaration with its Disclosure.');
-        }
-        if (! is_string($data['disclosureId'] ?? null) || $data['disclosureId'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the rechecked declaration with its Disclosure.');
-        }
-
-        return is_array($data) ? $data : [];
+        return ComplianceCheck::fromResponse($this->recheckDeclarationResponse($declarationId));
     }
 
     public function declarationResultResponse(string $declarationId): Response
@@ -80,17 +74,12 @@ class Determination extends Resource
         return $this->connector->send(new ResultDeclaration($declarationId));
     }
 
-    public function declarationResult(string $declarationId): array
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function declarationResult(string $declarationId): ComplianceCheck
     {
-        $data = $this->declarationResultResponse($declarationId)->throw()->json('data');
-        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the declaration\'s latest answer.');
-        }
-        if (! is_string($data['disclosureId'] ?? null) || $data['disclosureId'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the declaration\'s latest answer.');
-        }
-
-        return is_array($data) ? $data : [];
+        return ComplianceCheck::fromResponse($this->declarationResultResponse($declarationId));
     }
 
     public function reviseDeclarationResponse(string $declarationId, array $declaration): Response
@@ -98,23 +87,12 @@ class Determination extends Resource
         return $this->connector->send(new ReviseDeclaration($declarationId, $declaration));
     }
 
-    public function reviseDeclaration(string $declarationId, array $declaration): array
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function reviseDeclaration(string $declarationId, array $declaration): ComplianceCheckRevised
     {
-        $data = $this->reviseDeclarationResponse($declarationId, $declaration)->throw()->json('data');
-        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the revised declaration with its facts revision and Disclosure.');
-        }
-        if (! is_string($data['disclosureId'] ?? null) || $data['disclosureId'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the revised declaration with its facts revision and Disclosure.');
-        }
-        if (! is_string($data['factsRevisionId'] ?? null) || $data['factsRevisionId'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the revised declaration with its facts revision and Disclosure.');
-        }
-        if (! is_string($data['declarationHash'] ?? null) || $data['declarationHash'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the revised declaration with its facts revision and Disclosure.');
-        }
-
-        return is_array($data) ? $data : [];
+        return ComplianceCheckRevised::fromResponse($this->reviseDeclarationResponse($declarationId, $declaration));
     }
 
     public function exportDisclosureResponse(string $disclosureId, ?string $format = 'html'): Response
@@ -127,14 +105,12 @@ class Determination extends Resource
         return $this->connector->send(new ExportDisclosure($disclosureId, 'json'));
     }
 
-    public function exportDisclosure(string $disclosureId): array
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function exportDisclosure(string $disclosureId): Disclosure
     {
-        $data = $this->exportDisclosureJsonResponse($disclosureId)->throw()->json(null);
-        if (! is_string($data['asOf'] ?? null) || $data['asOf'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the Disclosure as JSON.');
-        }
-
-        return is_array($data) ? $data : [];
+        return Disclosure::fromResponse($this->exportDisclosureJsonResponse($disclosureId));
     }
 
     public function getDeclarationResponse(string $declarationId): Response
@@ -142,17 +118,12 @@ class Determination extends Resource
         return $this->connector->send(new GetDeclaration($declarationId));
     }
 
-    public function getDeclaration(string $declarationId): array
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function getDeclaration(string $declarationId): DeclarationDetail
     {
-        $data = $this->getDeclarationResponse($declarationId)->throw()->json('data');
-        if (! is_string($data['id'] ?? null) || $data['id'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the declaration.');
-        }
-        if (! is_string($data['declarationHash'] ?? null) || $data['declarationHash'] === '') {
-            throw new \UnexpectedValueException('The platform did not return the declaration.');
-        }
-
-        return is_array($data) ? $data : [];
+        return DeclarationDetail::fromResponse($this->getDeclarationResponse($declarationId));
     }
 
     public function listRulesResponse(
