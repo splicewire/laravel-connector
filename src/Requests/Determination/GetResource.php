@@ -29,7 +29,7 @@ class GetResource extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/stud/frame/resources/{$this->resource}";
+        return "/stud/frame/resources/{$this->resource}";
     }
 
     protected function defaultQuery(): array

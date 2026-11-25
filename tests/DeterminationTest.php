@@ -67,7 +67,7 @@ dataset('determination requests', [
     'disclosures.export' => [fn (): Request => new ExportDisclosure('x1'), 'GET', '/api/disclosures/x1/export'],
     'declarations.revise' => [fn (): Request => new ReviseDeclaration('d1', []), 'POST', '/api/v1/declarations/d1/revise'],
     'disclosures.record-diligence' => [fn (): Request => new CreateRecordDiligence('e1', ['TX']), 'POST', '/api/v1/disclosures/record-diligence'],
-    'stud.frame.resources.index' => [fn (): Request => new GetResource('rules'), 'GET', '/api/v1/stud/frame/resources/rules'],
+    'stud.frame.resources.index' => [fn (): Request => new GetResource('rules'), 'GET', '/stud/frame/resources/rules'],
 ]);
 
 test('each Determination request sends the method and path of its flagship route', function (Closure $make, string $method, string $endpoint) {
@@ -247,7 +247,7 @@ test('listRules reads one page of the rules index, the key bound once and the pa
 
     $connector->getMockClient()->assertSent(function (Request $request): bool {
         return $request instanceof GetResource
-            && $request->resolveEndpoint() === '/api/v1/stud/frame/resources/rules'
+            && $request->resolveEndpoint() === '/stud/frame/resources/rules'
             && $request->query()->all() === ['page' => 2, 'per_page' => 100];
     });
 });
