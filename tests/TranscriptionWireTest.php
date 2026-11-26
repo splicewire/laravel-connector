@@ -125,7 +125,7 @@ test('transcribe posts binding, stages, tempo_prior, params and plan as the body
         ->and($dispatch->queued)->toBeTrue();
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof TranscribeMedium
         && $sent->getMethod()->value === 'POST'
-        && $sent->resolveEndpoint() === '/api/v1/media/'.TRANSCRIPTION_MEDIA.'/transcribe'
+        && $sent->resolveEndpoint() === '/beam/media/'.TRANSCRIPTION_MEDIA.'/transcribe'
         && $sent->query()->all() === ['async' => true]
         && $sent->body()->all() === [
             'binding' => null,
@@ -169,7 +169,7 @@ test('transcription reads the exact run with stages and params JSON-encoded and 
         ->and($run->at)->toBe($wire['at']);
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof TranscriptionMedium
         && $sent->getMethod()->value === 'GET'
-        && $sent->resolveEndpoint() === '/api/v1/media/'.TRANSCRIPTION_MEDIA.'/transcription'
+        && $sent->resolveEndpoint() === '/beam/media/'.TRANSCRIPTION_MEDIA.'/transcription'
         && $sent->query()->all() === [
             'stages' => '{"notes.bass":"music.transcribe.stage.notes.basic_pitch"}',
             'tempo_prior' => 96,

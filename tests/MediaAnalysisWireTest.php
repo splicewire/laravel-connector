@@ -56,7 +56,7 @@ test('media()->analyze posts the measurement to the op, in-band, and returns the
         ->and($result->wallSeconds)->toBe(1.25);
 
     $connector->getMockClient()->assertSent(fn ($request): bool => $request instanceof AnalyzeMedium
-        && $request->resolveEndpoint() === '/api/v1/media/11111111-2222-7333-8444-555555555555/analyze'
+        && $request->resolveEndpoint() === '/beam/media/11111111-2222-7333-8444-555555555555/analyze'
         && $request->query()->get('async') === false
         && $request->body()->all() === ['measurement' => 'f0_range', 'params' => ['f0min' => 60], 'binding' => null]);
 });

@@ -35,7 +35,7 @@ class SeparateMedium extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/media/{$this->id}/separate";
+        return "/beam/media/{$this->id}/separate";
     }
 
     protected function defaultBody(): array

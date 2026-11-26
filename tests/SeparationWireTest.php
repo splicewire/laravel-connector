@@ -98,7 +98,7 @@ test('separate posts stem_set, params and binding as the body, always with async
         ->and($dispatch->queued)->toBeTrue();
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof SeparateMedium
         && $sent->getMethod()->value === 'POST'
-        && $sent->resolveEndpoint() === '/api/v1/media/'.SEPARATION_MEDIA.'/separate'
+        && $sent->resolveEndpoint() === '/beam/media/'.SEPARATION_MEDIA.'/separate'
         && $sent->query()->all() === ['async' => true]
         && $sent->body()->all() === ['stem_set' => 'six_stem', 'params' => SEPARATION_PARAMS, 'binding' => null]
         // The JSON body keeps params typed: the host digests 8, not "8".
@@ -137,7 +137,7 @@ test('separation reads the exact run with params JSON-encoded and decodes each s
         ->and($run->at)->toBe($wire['at']);
     $connector->getMockClient()->assertSent(fn ($sent): bool => $sent instanceof SeparationMedium
         && $sent->getMethod()->value === 'GET'
-        && $sent->resolveEndpoint() === '/api/v1/media/'.SEPARATION_MEDIA.'/separation'
+        && $sent->resolveEndpoint() === '/beam/media/'.SEPARATION_MEDIA.'/separation'
         && $sent->query()->all() === ['stem_set' => $stemSet, 'params' => '{"segment":8}']);
 
     match ($state) {

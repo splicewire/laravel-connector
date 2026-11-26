@@ -25,7 +25,7 @@ class ListSynthesi extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/media/{$this->id}/synthesis";
+        return "/beam/media/{$this->id}/synthesis";
     }
 
     protected function defaultQuery(): array

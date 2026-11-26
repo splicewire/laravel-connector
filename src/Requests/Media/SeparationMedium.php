@@ -29,7 +29,7 @@ class SeparationMedium extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/media/{$this->id}/separation";
+        return "/beam/media/{$this->id}/separation";
     }
 
     protected function defaultQuery(): array

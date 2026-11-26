@@ -22,6 +22,11 @@ use Splicewire\Client\Resource;
 
 class Media extends Resource
 {
+    public function downloadMedium(string $id): Response
+    {
+        return $this->connector->send(new DownloadMedium($id));
+    }
+
     public function analyzeMedium(
         string $id,
         string $measurement,
@@ -161,10 +166,5 @@ class Media extends Resource
     public function synthesis(string $id, ?string $runKey = null): SynthesisRunData
     {
         return SynthesisRunData::fromResponse($this->synthesisMedium($id, $runKey));
-    }
-
-    public function downloadMedium(string $id): Response
-    {
-        return $this->connector->send(new DownloadMedium($id));
     }
 }

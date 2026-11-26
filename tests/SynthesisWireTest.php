@@ -88,7 +88,7 @@ test('synthesize sends an empty async202 POST and keeps the admitted key on repl
         $request = $exchange['request'];
         parse_str($request->getUri()->getQuery(), $query);
         expect($request->getMethod())->toBe('POST')
-            ->and($request->getUri()->getPath())->toBe('/api/v1/media/'.SYNTHESIS_MEDIA.'/synthesize')
+            ->and($request->getUri()->getPath())->toBe('/beam/media/'.SYNTHESIS_MEDIA.'/synthesize')
             ->and($query)->toBe(['async' => '1'])
             ->and((string) $request->getBody())->toBe('');
     }
@@ -114,7 +114,7 @@ test('synthesis reads each declared state with only the exact admitted key and e
     $request = $history[0]['request'];
     parse_str($request->getUri()->getQuery(), $query);
     expect($request->getMethod())->toBe('GET')
-        ->and($request->getUri()->getPath())->toBe('/api/v1/media/'.SYNTHESIS_MEDIA.'/synthesis')
+        ->and($request->getUri()->getPath())->toBe('/beam/media/'.SYNTHESIS_MEDIA.'/synthesis')
         ->and($query)->toBe(['run_key' => SYNTHESIS_RUN])
         ->and((string) $request->getBody())->toBe('');
     if ($state === SynthesisRunState::Completed) {

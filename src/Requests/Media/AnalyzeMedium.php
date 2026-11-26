@@ -35,7 +35,7 @@ class AnalyzeMedium extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/media/{$this->id}/analyze";
+        return "/beam/media/{$this->id}/analyze";
     }
 
     protected function defaultBody(): array

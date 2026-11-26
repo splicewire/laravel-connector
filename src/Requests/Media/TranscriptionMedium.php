@@ -35,7 +35,7 @@ class TranscriptionMedium extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/media/{$this->id}/transcription";
+        return "/beam/media/{$this->id}/transcription";
     }
 
     protected function defaultQuery(): array

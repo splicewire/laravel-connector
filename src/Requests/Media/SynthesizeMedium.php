@@ -25,7 +25,7 @@ class SynthesizeMedium extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/media/{$this->id}/synthesize";
+        return "/beam/media/{$this->id}/synthesize";
     }
 
     protected function defaultQuery(): array
