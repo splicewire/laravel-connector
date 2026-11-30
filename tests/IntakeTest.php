@@ -212,7 +212,7 @@ test('intake()->redefine posts the new definition ref and returns the re-pointed
     $connector->getMockClient()->assertSent(function ($request) use ($record): bool {
         return $request instanceof DefinitionEntity
             && $request->getMethod()->value === 'POST'
-            && $request->resolveEndpoint() === '/api/v1/intake/entities/ent_1/definition'
+            && $request->resolveEndpoint() === '/splice/tower/intake/entities/ent_1/definition'
             && $request->body()->all() === ['definitionRef' => $record['definitionRef']];
     });
 });

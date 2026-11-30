@@ -60,12 +60,12 @@ function complianceCheck(array $overrides = []): array
  * tests/Boot/SdkDeterminationRouteContractTest.php registers exactly these strings as the domain).
  */
 dataset('determination requests', [
-    'declarations.check' => [fn (): Request => new CreateCheck('Acme', []), 'POST', '/api/v1/declarations/check'],
-    'declarations.recheck' => [fn (): Request => new RecheckDeclaration('d1'), 'POST', '/api/v1/declarations/d1/recheck'],
-    'declarations.result' => [fn (): Request => new ResultDeclaration('d1'), 'GET', '/api/v1/declarations/d1/result'],
+    'declarations.check' => [fn (): Request => new CreateCheck('Acme', []), 'POST', '/splice/tower/declarations/check'],
+    'declarations.recheck' => [fn (): Request => new RecheckDeclaration('d1'), 'POST', '/splice/tower/declarations/d1/recheck'],
+    'declarations.result' => [fn (): Request => new ResultDeclaration('d1'), 'GET', '/splice/tower/declarations/d1/result'],
     'declarations.show' => [fn (): Request => new GetDeclaration('d1'), 'GET', '/api/declarations/d1'],
     'disclosures.export' => [fn (): Request => new ExportDisclosure('x1'), 'GET', '/api/disclosures/x1/export'],
-    'declarations.revise' => [fn (): Request => new ReviseDeclaration('d1', []), 'POST', '/api/v1/declarations/d1/revise'],
+    'declarations.revise' => [fn (): Request => new ReviseDeclaration('d1', []), 'POST', '/splice/tower/declarations/d1/revise'],
     'disclosures.record-diligence' => [fn (): Request => new CreateRecordDiligence('e1', ['TX']), 'POST', '/api/v1/disclosures/record-diligence'],
     'stud.frame.resources.index' => [fn (): Request => new GetResource('rules'), 'GET', '/stud/frame/resources/rules'],
 ]);
@@ -115,7 +115,7 @@ test('recheckDeclaration sends no body and returns the recheck answer', function
         ->and($check->recheckedAt)->toBe('2026-11-15T22:00:00Z');
 
     $sent = $connector->getMockClient()->getLastPendingRequest();
-    expect($sent->getUrl())->toEndWith('/api/v1/declarations/'.DETERMINATION_DECLARATION.'/recheck')
+    expect($sent->getUrl())->toEndWith('/splice/tower/declarations/'.DETERMINATION_DECLARATION.'/recheck')
         ->and($sent->getRequest())->not->toBeInstanceOf(Saloon\Contracts\Body\HasBody::class);
 });
 
@@ -140,7 +140,7 @@ test('reviseDeclaration posts the whole revised facts and returns the answer wit
 
     $sent = $connector->getMockClient()->getLastPendingRequest();
     expect($sent->getRequest())->toBeInstanceOf(ReviseDeclaration::class)
-        ->and($sent->getUrl())->toEndWith('/api/v1/declarations/'.DETERMINATION_DECLARATION.'/revise')
+        ->and($sent->getUrl())->toEndWith('/splice/tower/declarations/'.DETERMINATION_DECLARATION.'/revise')
         ->and($sent->body()->all())->toBe(['declaration' => $facts])
         ->and($sent->headers()->get('Authorization'))->toBe('Bearer satellite-child-token');
 });
@@ -153,7 +153,7 @@ test('declarationResult reads the latest answer', function () {
     expect($connector->determination()->declarationResult(DETERMINATION_DECLARATION)->disclosureId)
         ->toBe(DETERMINATION_DISCLOSURE);
     expect($connector->getMockClient()->getLastPendingRequest()->getUrl())
-        ->toEndWith('/api/v1/declarations/'.DETERMINATION_DECLARATION.'/result');
+        ->toEndWith('/splice/tower/declarations/'.DETERMINATION_DECLARATION.'/result');
 });
 
 test('getDeclaration returns the detail with its Disclosure timeline', function () {
