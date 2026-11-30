@@ -23,6 +23,6 @@ class ResultDeclaration extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/declarations/{$this->id}/result";
+        return "/splice/tower/declarations/{$this->id}/result";
     }
 }

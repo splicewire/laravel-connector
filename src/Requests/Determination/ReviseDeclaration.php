@@ -29,7 +29,7 @@ class ReviseDeclaration extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/declarations/{$this->id}/revise";
+        return "/splice/tower/declarations/{$this->id}/revise";
     }
 
     protected function defaultBody(): array

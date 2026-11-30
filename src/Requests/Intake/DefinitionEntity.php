@@ -40,7 +40,7 @@ class DefinitionEntity extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/intake/entities/{$this->entity}/definition";
+        return "/splice/tower/intake/entities/{$this->entity}/definition";
     }
 
     protected function defaultBody(): array

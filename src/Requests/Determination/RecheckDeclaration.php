@@ -23,6 +23,6 @@ class RecheckDeclaration extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/v1/declarations/{$this->id}/recheck";
+        return "/splice/tower/declarations/{$this->id}/recheck";
     }
 }

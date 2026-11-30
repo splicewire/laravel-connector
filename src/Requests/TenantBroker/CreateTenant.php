@@ -52,7 +52,7 @@ class CreateTenant extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/broker/tenants';
+        return '/api/broker/tenants';
     }
 
     protected function defaultBody(): array

@@ -11,19 +11,6 @@ use Splicewire\Client\Resource;
 
 class TenantBroker extends Resource
 {
-    public function createResponse(array $payload): Response
-    {
-        return $this->connector->send(new CreateTenant($payload['slug'], $payload['name'] ?? null, $payload['ownerEmail'] ?? null, $payload['planSlug'] ?? null, $payload['storage'] ?? null, $payload['scaffoldPackSlugs'] ?? null, $payload['commitmentMonths'] ?? null, $payload['callbackUrl'] ?? null, $payload['callbackToken'] ?? null, $payload['parentTenantId'] ?? null));
-    }
-
-    /**
-     * Typed response view through the generated transport adapter.
-     */
-    public function create(array $payload): Tenant
-    {
-        return Tenant::fromResponse($this->createResponse($payload));
-    }
-
     public function showResponse(string $id): Response
     {
         return $this->connector->send(new GetTenant($id));
@@ -52,5 +39,18 @@ class TenantBroker extends Resource
         $data = $this->listChildrenResponse($brokerId)->throw()->json('data');
 
         return array_map(static fn (array $row): Tenant => Tenant::fromArray($row), is_array($data) ? $data : []);
+    }
+
+    public function createResponse(array $payload): Response
+    {
+        return $this->connector->send(new CreateTenant($payload['slug'], $payload['name'] ?? null, $payload['ownerEmail'] ?? null, $payload['planSlug'] ?? null, $payload['storage'] ?? null, $payload['scaffoldPackSlugs'] ?? null, $payload['commitmentMonths'] ?? null, $payload['callbackUrl'] ?? null, $payload['callbackToken'] ?? null, $payload['parentTenantId'] ?? null));
+    }
+
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function create(array $payload): Tenant
+    {
+        return Tenant::fromResponse($this->createResponse($payload));
     }
 }

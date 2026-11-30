@@ -43,6 +43,37 @@ class Determination extends Resource
         return is_array($data) ? $data : [];
     }
 
+    public function exportDisclosureResponse(string $disclosureId, ?string $format = 'html'): Response
+    {
+        return $this->connector->send(new ExportDisclosure($disclosureId, $format));
+    }
+
+    public function exportDisclosureJsonResponse(string $disclosureId): Response
+    {
+        return $this->connector->send(new ExportDisclosure($disclosureId, 'json'));
+    }
+
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function exportDisclosure(string $disclosureId): Disclosure
+    {
+        return Disclosure::fromResponse($this->exportDisclosureJsonResponse($disclosureId));
+    }
+
+    public function getDeclarationResponse(string $declarationId): Response
+    {
+        return $this->connector->send(new GetDeclaration($declarationId));
+    }
+
+    /**
+     * Typed response view through the generated transport adapter.
+     */
+    public function getDeclaration(string $declarationId): DeclarationDetail
+    {
+        return DeclarationDetail::fromResponse($this->getDeclarationResponse($declarationId));
+    }
+
     public function checkDeclarationResponse(string $name, array $declaration): Response
     {
         return $this->connector->send(new CreateCheck($name, $declaration));
@@ -93,37 +124,6 @@ class Determination extends Resource
     public function reviseDeclaration(string $declarationId, array $declaration): ComplianceCheckRevised
     {
         return ComplianceCheckRevised::fromResponse($this->reviseDeclarationResponse($declarationId, $declaration));
-    }
-
-    public function exportDisclosureResponse(string $disclosureId, ?string $format = 'html'): Response
-    {
-        return $this->connector->send(new ExportDisclosure($disclosureId, $format));
-    }
-
-    public function exportDisclosureJsonResponse(string $disclosureId): Response
-    {
-        return $this->connector->send(new ExportDisclosure($disclosureId, 'json'));
-    }
-
-    /**
-     * Typed response view through the generated transport adapter.
-     */
-    public function exportDisclosure(string $disclosureId): Disclosure
-    {
-        return Disclosure::fromResponse($this->exportDisclosureJsonResponse($disclosureId));
-    }
-
-    public function getDeclarationResponse(string $declarationId): Response
-    {
-        return $this->connector->send(new GetDeclaration($declarationId));
-    }
-
-    /**
-     * Typed response view through the generated transport adapter.
-     */
-    public function getDeclaration(string $declarationId): DeclarationDetail
-    {
-        return DeclarationDetail::fromResponse($this->getDeclarationResponse($declarationId));
     }
 
     public function listRulesResponse(

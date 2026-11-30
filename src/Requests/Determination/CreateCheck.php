@@ -29,7 +29,7 @@ class CreateCheck extends Request implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/api/v1/declarations/check';
+        return '/splice/tower/declarations/check';
     }
 
     protected function defaultBody(): array
