@@ -16,11 +16,6 @@ use Splicewire\Client\Resource;
 
 class Fragments extends Resource
 {
-    public function getIngestRun(string $id): Response
-    {
-        return $this->connector->send(new GetIngestRun($id));
-    }
-
     public function ingestFile(
         mixed $file,
         string $fileName,
@@ -44,6 +39,11 @@ class Fragments extends Resource
     public function attach(mixed $file, string $fileName, array $tags = []): MediaRef
     {
         return MediaRef::fromResponse($this->attachMedia($file, $fileName, $tags));
+    }
+
+    public function getIngestRun(string $id): Response
+    {
+        return $this->connector->send(new GetIngestRun($id));
     }
 
     public function listFragments(

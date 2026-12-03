@@ -23,6 +23,6 @@ class GetIngestRun extends Request
 
     public function resolveEndpoint(): string
     {
-        return "/api/ingest-runs/{$this->id}";
+        return "/splice/tower/ingest-runs/{$this->id}";
     }
 }
