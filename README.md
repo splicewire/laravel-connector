@@ -31,6 +31,20 @@ XDEBUG_MODE=off php -d memory_limit=1536M artisan codegen:generate --stack=splic
 Review the emitted files, then adopt them into this package's `src/`. The default output directory
 is staging; generation alone does not update this checkout.
 
+One command does both steps and the adoption, from a spec it generates itself:
+
+```bash
+XDEBUG_MODE=off php -d memory_limit=1536M artisan sdk:adopt --env=testing           # what would change
+XDEBUG_MODE=off php -d memory_limit=1536M artisan sdk:adopt --write --env=testing   # change it
+```
+
+It writes every generated file under this checkout's `src/` (hand-written files are left alone) and commits
+nothing: read the diff, run `composer test`, and commit here. The same run regenerates the Go and Rust clients,
+`splicewire/go-connector` and `splicewire/rust-connector`, from the same spec and adopts each into its own
+checkout; `--stack=splicewire-client` keeps it to this package. The host finds the three checkouts beside its
+own under `~/Workspaces`, or where `CODEGEN_POLYGLOT_PHP_REPO`, `CODEGEN_POLYGLOT_GO_REPO` and
+`CODEGEN_POLYGLOT_RUST_REPO` say (`config/codegen-polyglot.php`).
+
 The stack (domains, per-domain op inclusion, DTO spine mapping, PHP compatibility bindings) is configured in
 `config/codegen.php` under `options.splicewire-client`; the spec-hydration source is
 `App\Codegen\OpenApiModelSource`, and the emitter is `Splicewire\Beam\Codegen\SplicewireClientGenerator`.
@@ -60,6 +74,8 @@ Two CI guards in the host keep the committed SDK from silently drifting from the
 - **Regenerate-and-diff** (`tests/Feature/SdkRegenDriftGuardTest.php`) — re-runs the generator into an
   isolated dir, requires every shipped contract file to be emitted, and compares PHP tokens.
   A denied or otherwise omitted contract fails coverage; an emitted file must also be adopted.
+  The same class holds the Go and Rust checkouts to the generated files byte for byte, and their
+  surface to this package's requests and methods.
 - **Endpoint-drift** (`SdkEndpointDriftAudit` / `SdkEndpointDriftGuardTest` in `splicewire/laravel-beam`)
   — asserts each request's `resolveEndpoint()` literal still matches a real host route.
 
