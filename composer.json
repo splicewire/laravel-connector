@@ -1,6 +1,7 @@
 {
     "name": "splicewire/laravel-connector",
     "description": "API Client for Splicewire",
+    "license": "MIT",
     "autoload": {
         "psr-4": {
             "Splicewire\\Client\\": "src/"
