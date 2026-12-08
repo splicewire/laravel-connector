@@ -19,7 +19,7 @@ class ListFragment extends Request
      * @param  string  $include  Comma-separated related resources to load alongside each record. One or more of `silos`, `tags`, `media`, `prompts`, `embeddings`, `lineage`.
      * @param  int  $page  The page of results to return.
      * @param  int  $perPage  Records per page. Defaults to 20.
-     * @param  array<string, mixed>  $filter  Keyed by facet: concept, contentType, externalRef, keywords, media, name, producedByCircuit, silos, source, tags, tags:all.
+     * @param  array<string, mixed>  $filter  Keyed by facet: concept, contentType, externalRef, holdsFile, keywords, media, name, producedByCircuit, silos, source, tags, tags:all.
      */
     public function __construct(
         protected ?string $sort = null,
